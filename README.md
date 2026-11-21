@@ -14,6 +14,12 @@ CAN über MCP2515 ([firmware#73](https://github.com/forge-dsp-community/firmware
 
 **Stand:** Entwürfe, nicht gefertigt, nicht am Gerät geprüft. Die USB-Audio-Platine ist platziert und geroutet (KiCad-DRC ohne Fehler außer den bekannten Überlappungen von X102/X103/X105/SW101), noch ohne Impedanzprüfung beim Fertiger. Die Rekonstruktion des AD/DA-Trägers ist ein unpolierter Zwischenstand und nicht zum Fertigen gedacht.
 
+## Umbauten
+
+| Ordner | Inhalt |
+|---|---|
+| [`mods/spdif-out/`](mods/spdif-out) | Optischer Port 2 als S/PDIF-Ausgang: Sendemodul TOTX147PL, zwei Kondensatoren an Pin 3 auslöten, Lötjumper JP1 auf O. Mit Fotos, am 96ELN PCB 4.0 geprüft ([firmware#82](https://github.com/forge-dsp-community/firmware/issues/82)) |
+
 ## Ansichten
 
 | | Seite F (KiCad vorne) | Seite B (KiCad hinten) |
