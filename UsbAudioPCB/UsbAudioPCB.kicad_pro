@@ -536,6 +536,13 @@
         "wire_width": 6
       },
       {
+        "name": "MB",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 5,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "tuning_profile": ""
+      },
+      {
         "bus_width": 12,
         "clearance": 0.15,
         "diff_pair_gap": 0.15,
@@ -610,10 +617,6 @@
       },
       {
         "netclass": "Power",
-        "pattern": "XMOS.3V3"
-      },
-      {
-        "netclass": "Power",
         "pattern": "XMOS.1V0"
       },
       {
@@ -635,6 +638,74 @@
       {
         "netclass": "Power",
         "pattern": "GND"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+3V3U"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "GNDU"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VBUS.SYS"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "V33U.SW"
+      },
+      {
+        "netclass": "MB",
+        "pattern": "GND"
+      },
+      {
+        "netclass": "MB",
+        "pattern": "+3V3"
+      },
+      {
+        "netclass": "MB",
+        "pattern": "SPI1.*"
+      },
+      {
+        "netclass": "MB",
+        "pattern": "SD.*"
+      },
+      {
+        "netclass": "MB",
+        "pattern": "CARD.SWITCH"
+      },
+      {
+        "netclass": "MB",
+        "pattern": "FIRMWARE.UPDATE"
+      },
+      {
+        "netclass": "MB",
+        "pattern": "SW.UPD"
+      },
+      {
+        "netclass": "MB",
+        "pattern": "EXT.USB.*"
+      },
+      {
+        "netclass": "MB",
+        "pattern": "IN.*"
+      },
+      {
+        "netclass": "MB",
+        "pattern": "MCLK.22M"
+      },
+      {
+        "netclass": "MB",
+        "pattern": "MCLK.24M"
+      },
+      {
+        "netclass": "MB",
+        "pattern": "MCLK.SEL.N"
+      },
+      {
+        "netclass": "MB",
+        "pattern": "ISO.*"
       }
     ]
   },
