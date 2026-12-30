@@ -34,3 +34,9 @@
 (rule "Fläche neben USB-Paaren"
 	(condition "A.Type == 'Zone' && B.NetClass == 'USB90' && B.Type != 'Pad'")
 	(constraint clearance (min 0.4mm)))
+# Galvanische Trennung (hardware#18): Kupfer der USB-Seite gegen Kupfer der Mainboard-Seite, auf jeder Lage.
+# Die Klasse MB enthält alle Netze der Mainboard-Seite (tools/placement.py, MB_NETS), alle übrigen Netze gehören zur USB-Seite.
+(rule "Trennabstand"
+	(condition "A.hasNetclass('MB') && !B.hasNetclass('MB') && B.NetName != '' && !(B.NetName == 'unconnected-*')")
+	(constraint clearance (min 1.0mm))
+	(constraint hole_clearance (min 0.8mm)))

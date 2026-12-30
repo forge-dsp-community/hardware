@@ -21,15 +21,6 @@ MIL = 0.0254
 OUTLINE = [(0, 1070), (100, 1070), (100, 160), (900, 160), (900, 0), (1480, 0), (1480, 60), (1495, 66), (1615, 66),
            (1630, 60), (1630, 0), (1965, 0), (1965, 160), (2500, 160), (2500, 650), (1870, 650), (1770, 750),
            (1770, 1500), (0, 1500)]
-# BOARD_EXT=left20 (2026-11-21): the lower overhang 20 mm wider to the left; its outer 10 mm also upwards, up
-# to 9 mm below the edge at B (y = 160 mil + 9 mm: the cinch jack of analog input 3 sits above it); between them
-# (x -10 .. 2.5 mm, above the overhang) stays a free slot
-BOARD_EXT = os.environ.get('BOARD_EXT', 'left20')
-if BOARD_EXT == 'left20':
-    _e20, _e10, _top = -20 / 0.0254, -10 / 0.0254, 160 + 9 / 0.0254
-    OUTLINE = OUTLINE[:-1] + [(_e20, 1500), (_e20, _top), (_e10, _top), (_e10, 1070)]
-    OUTLINE = [OUTLINE[-1]] + [q for q in OUTLINE[:-1] if q != (0, 1070)]
-
 from placement import PLACE, KEEPOUT_B      # ref -> (x, y, rot, side) in board mm
 # placement variants (tools/place_search.py): JSON {ref: [x, y, rot, side]} on top of placement.py; the board is
 # written into the current directory
@@ -210,6 +201,13 @@ b.Save(f'{PROJ}.kicad_pcb')
 # no model for the ASE oscillator footprint in the KiCad library: same 3225 package as the crystals
 t = open(f'{PROJ}.kicad_pcb').read()
 t = t.replace('Oscillator.3dshapes/Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm.step', 'Crystal.3dshapes/Crystal_SMD_3225-4Pin_3.2x2.5mm.step')
+# parts without a model in the KiCad packages: same body with another pad size, or a simplified body from tools/models3d.py
+t = t.replace('QFN-24-1EP_4x4mm_P0.5mm_EP2.5x2.5mm.step', 'QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm.step')
+for _old, _new in (('Connector_USB.3dshapes/USB_B_OST_USB-B1HSxx_Horizontal', 'USB_B_vereinfacht'), ('Connector_Card.3dshapes/microSD_HC_Hirose_DM3BT-DSF-PEJS', 'microSD_DM3BT_vereinfacht'),
+                   ('Button_Switch_SMD.3dshapes/SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010', 'SW_SKRTLAE010_vereinfacht'), ('Connector_USB.3dshapes/USB_Micro-B_Molex-105017-0001', 'USB_Micro-B_105017_vereinfacht'),
+                   ('Package_DFN_QFN.3dshapes/Texas_UQFN-10_1.5x2mm_P0.5mm', 'UQFN-10_1.5x2mm_vereinfacht')):
+    assert _old in t, _old
+    t = t.replace('${KICAD10_3DMODEL_DIR}/' + _old + '.step', '${KIPRJMOD}/3d/' + _new + '.step')
 # layer stack JLC04161H-7628 (1.6 mm, 4 layers); USB90 = 0.25 mm / 0.15 mm gap over 0.21 mm prepreg: about 91 ohm
 STACK = [('F.SilkS', 'Top Silk Screen'), ('F.Paste', 'Top Solder Paste'), ('F.Mask', 'Top Solder Mask', 0.0152, None, 3.8),
          ('F.Cu', 'copper', 0.035), ('dielectric 1', 'prepreg', 0.2104, '7628', 4.4), ('In1.Cu', 'copper', 0.0152),

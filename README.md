@@ -6,7 +6,7 @@ Hardware-Erweiterungen für Forge DSP 96ELN/96ELN-3/96LN und ETON CORE D8, entwo
 |---|---|---|
 | [`ExtensionPCB/`](ExtensionPCB) | Aufsatzplatine an Position 1 über X-EXT_AUDIO: Modulsteckplatz als Platinenrandstecker Samtec MEC1-120-02-F-D-EM2 (38 Kontakte, Module als 1,6-mm-Steckkarte), U.FL für S/PDIF, liegende FFC-Buchse für X105 (SPI), Lötpad für 12 V vom Meanwell-Netzteil, abgesichert (PTC, TVS) und über Ferrit und Elko gefiltert als VAUX an Kontakt 39/40 | [#1](https://github.com/forge-dsp-community/hardware/issues/1) |
 | [`Modulkarte/`](Modulkarte) | Vorlage für Einschubmodule im Steckplatz der ExtensionPCB: Umriss, Kontaktfinger und Belegung der Steckkarte | [#14](https://github.com/forge-dsp-community/hardware/issues/14) |
-| [`UsbAudioPCB/`](UsbAudioPCB) | Nachbau der USB-Audio/COM-Platine V4.0i des Originals: XMOS XU208 (USB-Audio, I²S/S/PDIF an X104), CP2102N (USB-COM), microSD, QSPI-Flash, Stecker X101/X104 zum Mainboard. Neu: USB-Hub an der USB-B-Buchse (Audio und Seriell über ein Kabel), Seriell schaltet beim Einstecken auf Micro-USB um, Aussparung über X-PDI für einen Dupont-Stecker. Erzeugt aus `tools/` | [#3](https://github.com/forge-dsp-community/hardware/issues/3) |
+| [`UsbAudioPCB/`](UsbAudioPCB) | Nachbau der USB-Audio/COM-Platine V4.0i des Originals: XMOS XU208 (USB-Audio, I²S/S/PDIF an X104), CP2102N (USB-COM), microSD, QSPI-Flash, Stecker X101/X104 zum Mainboard. Neu: USB-Hub an der USB-B-Buchse (Audio und Seriell über ein Kabel), Seriell schaltet beim Einstecken auf Micro-USB um, USB-Seite galvanisch vom Mainboard getrennt, Aussparung über X-PDI für einen Dupont-Stecker. Erzeugt aus `tools/` | [#3](https://github.com/forge-dsp-community/hardware/issues/3) |
 | [`forge_es9018_iv_opa_v30/`](forge_es9018_iv_opa_v30) | KiCad-Rekonstruktion der I/V-Ausgangsplatine V3.0 (96ELN) des Originals aus den Eagle-Renderings: LME49740 (I/V-Wandler) und LME49720 (Differenzverstärker), steckt in J1–J4 der [AD/DA-Trägerplatine](forge_es9018_pcm4202_ad_v40). Netzliste, Platine mit Leiterbahnen, lesbarer Schaltplan | – |
 | [`forge_es9018_pcm4202_ad_v40/`](forge_es9018_pcm4202_ad_v40) | KiCad-Rekonstruktion der AD/DA-Trägerplatine V4.0 (96ELN, CORE D8) aus Eagle- und Gerber-Bildern: 3× PCM4202 (ADC), ES9018 (8-Kanal-DAC), PCA9554. **Unfertiger Zwischenstand:** 6 offene Verbindungen, viele Werte unbekannt | – |
 
@@ -32,8 +32,7 @@ CAN über MCP2515 ([firmware#73](https://github.com/forge-dsp-community/firmware
 
 3D-Renderings aus KiCad (`kicad-cli pcb render`). Die USB-Audio-Platine sitzt im Forge mit **Seite B nach oben**:
 Seite F zeigt zum Mainboard und trägt microSD-Halter, USB-B-Buchse und einen Teil der kleinen Bauteile, die übrigen
-sitzen auf B, die Stiftleisten X101/X104 stecken von B durch die Platine ins Mainboard. Bei der USB-Audio-Platine fehlen noch die Modelle von USB-B-Buchse,
-microSD-Halter, Taster und zwei ICs (Hub IC115, Umschalter IC116).
+sitzen auf B, die Stiftleisten X101/X104 stecken von B durch die Platine ins Mainboard.
 
 ## ExtensionPCB: Einbau und Anschlüsse
 
@@ -54,36 +53,57 @@ microSD-Halter, Taster und zwei ICs (Hub IC115, Umschalter IC116).
 ## USB-Audio-Platine
 
 ```
-USB-B (X102) ─ Drossel ─ Hub USB2422 ─┬─ Port 1 ─ XU208 (USB-Audio, High Speed)
-                                      └─ Port 2 ─┐
-                                                 ├─ Umschalter TS3USB221A ─ CP2102N ─ Mainboard
-Micro-USB (X105) ────────────────────────────────┘
+          USB-Seite, versorgt aus VBUS                                          ║ Mainboard-Seite, 3V3 vom Mainboard
+                                                                                ║
+USB-B (X102) ─ Drossel ─ Hub USB2422 ─┬─ Port 1 ─ XU208 (USB-Audio, High Speed) ╫ IC104: I²S, S/PDIF, Takt ─ X104, Taktwahl
+                                      │                     └─ Flash ───────────╫ IC103: SPI ─ X101
+                                      └─ Port 2 ─┐                              ║
+                                                 ├─ Umschalter ─ CP2102N ───────╫ IC117: Seriell, DTR ─ X101
+Micro-USB (X105) ────────────────────────────────┘                              ║ microSD, Taster ─ X101
 ```
 
 - **Seriell:** ohne Kabel an X105 läuft es über den Hub, mit Kabel über X105. Mit R113/R114 (nicht bestückt) lässt sich eine Seite erzwingen.
-- **Versorgung:** Hub, CP2102N und XMOS hängen an der 3V3 des Mainboards, der XMOS über den Lastschalter IC109.
-  Wie viel Reserve das Mainboard dafür hat, ist nicht gemessen.
-- **Lagenaufbau:** JLC04161H-7628, vier Lagen: F, In1 = GND, In2 = Versorgungen, B. Unter den High-Speed-Paaren ist In2 GND.
+- **Galvanische Trennung ([#18](https://github.com/forge-dsp-community/hardware/issues/18)):** Zwischen USB und Mainboard gibt es keine leitende
+  Verbindung mehr, auch keine gemeinsame Masse. Alle Signale laufen über drei digitale Isolatoren (ISO7761, ISO7741, ISO7742). Auf jeder Lage hält das Kupfer
+  der beiden Seiten mindestens 1,0 mm Abstand (DRC-Regel „Trennabstand“). Nur unter dem microSD-Halter liegen beide Seiten übereinander, dort mit dem
+  1,1 mm dicken Kern dazwischen und zusammen etwa 7 pF. Die Trennung dient der Störarmut und ist **keine Schutztrennung** gegen Netzspannung.
+- **Was die Trennung bewirkt:** Sie unterbricht die Masseschleife über das USB-Kabel und hält Störungen der USB-Versorgung vom Gerät fern. Über die Sperre
+  koppeln rechnerisch noch etwa 13 pF, das sind bei 8 kHz rund 1,5 MΩ. Ob damit die gemessenen 6 bis 7 dB verschwinden, zeigt erst die Messung am Gerät.
+- **Beim Einbau:** Die Schirme von X102 und X105 gehören zur USB-Seite. Berühren sie ein mit der Gerätemasse verbundenes Gehäuse oder den Blechdeckel des
+  microSD-Halters (Abstand zu X102 nur etwa 0,5 mm), ist die Trennung überbrückt. Ein Streifen Kapton dazwischen beugt vor.
+- **Versorgung:** Hub, XMOS und CP2102N laufen aus dem VBUS: IC109 nimmt X102, wenn dort Spannung anliegt, sonst X105, und sperrt den Weg zurück.
+  IC118 macht daraus 3,3 V. Die 3V3 des Mainboards versorgt nur noch microSD, Taktwahl und eine Seite der Isolatoren.
+- **Forge ausgeschaltet:** IC119 hält XMOS und CP2102N im Reset, solange das Mainboard keine 3V3 hat. Am PC bleibt dann nur der Hub sichtbar. In das
+  ausgeschaltete Mainboard kann nichts zurückspeisen. Das Original (V4.0i) lässt den XMOS aus demselben Grund auf die 3V3 des Mainboards warten.
+- **Flash des XMOS vom Mainboard aus:** nur ohne Host an X102, ohne microSD-Karte und mit USB-Versorgung an X105.
+- **Takt:** Der XMOS bekommt den Audiotakt weiter vom Mainboard, jetzt über IC104. Der Isolator fügt laut Datenblatt typisch etwa 1 ns Jitter hinzu,
+  der Empfänger CT7302 taktet die Daten neu.
+- **Micro-USB X105:** gleiche Stelle wie im Original. Am Original sind die Lötflächen des Gehäuses abgerissen, deshalb hat der Footprint jetzt vier durchkontaktierte
+  Löcher für die Haltelaschen des Molex 105017-0001. Die Lötflächen des bisherigen 47346-0001 liegen deckungsgleich, er passt also weiterhin.
+  Vor der Bestellung die Höhe der Öffnung beider Typen in den Molex-Zeichnungen vergleichen.
+- **Umriss:** 63,5 × 38,1 mm wie das Original, abzüglich der Aussparung über X-PDI.
+- **Bauhöhe auf Seite F:** Als Platz zum Mainboard sind 6 mm angenommen (freie Stiftlänge der Stiftleisten ohne Kunststoffsockel). Das höchste neue Teil hat 1,75 mm.
+- **Lagenaufbau:** JLC04161H-7628, vier Lagen: F, In1 = Masse der jeweiligen Seite, In2 = Versorgungen, B. Unter den High-Speed-Paaren ist In2 Masse.
   Die Paare (0,25 mm breit, 0,15 mm Abstand, rechnerisch etwa 90 Ω) liegen auf B ohne Lagenwechsel.
   **Impedanzkontrolle mitbestellen**, die Werte sind nicht vom Fertiger bestätigt.
-- **DRC:** Gemeldet werden 12 Überlappungen der Bauteilhöfe. X102, X103, X105 und SW101 liegen wie im Original eng beieinander.
-  Fünf Paare kleiner Teile stehen dicht (Abstand der Lötflächen mindestens 0,23 mm).
+- **DRC:** Gemeldet werden 13 Überlappungen der Bauteilhöfe rund um X102, X103, X105 und SW101, die wie im Original eng beieinander liegen.
 
 ### Erzeugen
 
 Schaltplan und Platine entstehen aus Python-Skripten, Änderungen also dort machen und nicht in KiCad. In `UsbAudioPCB/`, mit KiCad 10:
 
 - `tools/build.sh` baut alles neu, mit dem gespeicherten Router-Ergebnis, und prüft es mit ERC und DRC.
-- `ROUTE=3 tools/build.sh` routet neu (braucht `g++`, rund 2 min). Die Zahl ist der Startwert. Nicht jeder findet eine vollständige Lösung,
-  nach einer Änderung mehrere probieren.
+- `ROUTE="5 8" tools/build.sh` routet neu (braucht `g++`, rund 1 min). Die Zahlen sind die Startwerte für Mainboard- und USB-Seite. Nicht jeder
+  findet eine vollständige Lösung, nach einer Änderung mehrere probieren.
 
 | Datei in `tools/` | Inhalt |
 |---|---|
 | `parts.py` | Schaltung: Bauteile, Netze, Footprints |
-| `placement.py` | Positionen, Kupferflächen |
+| `placement.py` | Positionen, Kupferflächen, Bereiche der beiden getrennten Seiten |
 | `gen_sch.py`, `gen_pcb.py` | erzeugen Schaltplan und Platine |
-| `route_fixed.py` | von Hand gelegte Leitungen: USB-Paare, Versorgung, Hub |
-| `router/` | Raster-Router (0,05 mm) für alle übrigen Netze, `result.txt` ist sein Ergebnis (Startwert 3) |
+| `route_fixed.py` | von Hand gelegte Leitungen: USB-Paare, Quarz und Versorgung am Hub |
+| `router/` | Raster-Router (0,05 mm) für alle übrigen Netze, `result.txt` ist das geprüfte Ergebnis. Neu routen ergibt eine andere Lösung |
+| `models3d.py` | vereinfachte 3D-Körper für `3d/` (braucht `cadquery`) |
 
 ## Anschlüsse der Grundplatine
 
@@ -97,8 +117,9 @@ Belegung von X-EXT_AUDIO, X105 und EXT-SPDIF sowie die Versorgung stehen in
 - `ExtensionPCB/Straddle.pretty/MEC1-120-02-F-D-EM2-TR.stp`: Platinenrandstecker MEC1-120-02-F-D-EM2 von
   **Samtec, Inc.** (© Samtec, über [samtec.com](https://www.samtec.com/products/mec1)/TraceParts).
 
-Für beide gelten die Nutzungsbedingungen der Hersteller, nicht die Lizenz dieses Repos. Die übrigen Modelle kommen aus
-der KiCad-Bibliothek.
+Für beide gelten die Nutzungsbedingungen der Hersteller, nicht die Lizenz dieses Repos. `UsbAudioPCB/3d/` enthält **selbst gezeichnete, vereinfachte Körper**
+für USB-B-Buchse, Micro-USB, microSD-Halter, Taster und IC116, weil die KiCad-Bibliothek dafür keine Modelle hat. Die Höhen stehen in `tools/models3d.py`,
+die des Tasters ist angenommen. Die übrigen Modelle kommen aus der KiCad-Bibliothek.
 
 Der Footprint `Samtec_MEC1-120-02-F-D-EM2` ist nach der Samtec-Zeichnung „Recommended PCB layout
 MEC1-1XX-XX-XX-D-EMX-XX“ (Rev. H) gezeichnet; die Zeichnung selbst liegt nicht im Repo.
