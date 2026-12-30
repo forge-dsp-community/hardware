@@ -6,14 +6,14 @@ Hardware-Erweiterungen für Forge DSP 96ELN/96ELN-3/96LN und ETON CORE D8, entwo
 |---|---|---|
 | [`ExtensionPCB/`](ExtensionPCB) | Aufsatzplatine an Position 1 über X-EXT_AUDIO: Modulsteckplatz als Platinenrandstecker Samtec MEC1-120-02-F-D-EM2 (38 Kontakte, Module als 1,6-mm-Steckkarte), U.FL für S/PDIF, liegende FFC-Buchse für X105 (SPI), Lötpad für 12 V vom Meanwell-Netzteil, abgesichert (PTC, TVS) und über Ferrit und Elko gefiltert als VAUX an Kontakt 39/40 | [#1](https://github.com/forge-dsp-community/hardware/issues/1) |
 | [`Modulkarte/`](Modulkarte) | Vorlage für Einschubmodule im Steckplatz der ExtensionPCB: Umriss, Kontaktfinger und Belegung der Steckkarte | [#14](https://github.com/forge-dsp-community/hardware/issues/14) |
-| [`UsbAudioPCB/`](UsbAudioPCB) | Nachbau der USB-Audio/COM-Platine V4.0i des Originals: XMOS XU208 (USB-Audio, I²S/S/PDIF an X104), CP2102 (USB-COM), microSD, QSPI-Flash, Stecker X101/X104 zum Mainboard. Neu: Aussparung über X-PDI für einen Dupont-Stecker. Erzeugt aus `tools/` | [#3](https://github.com/forge-dsp-community/hardware/issues/3) |
+| [`UsbAudioPCB/`](UsbAudioPCB) | Nachbau der USB-Audio/COM-Platine V4.0i des Originals: XMOS XU208 (USB-Audio, I²S/S/PDIF an X104), CP2102N (USB-COM), microSD, QSPI-Flash, Stecker X101/X104 zum Mainboard. Neu: USB-Hub an der USB-B-Buchse (Audio und Seriell über ein Kabel), Seriell schaltet beim Einstecken auf Micro-USB um, Aussparung über X-PDI für einen Dupont-Stecker. Erzeugt aus `tools/` | [#3](https://github.com/forge-dsp-community/hardware/issues/3) |
 | [`forge_es9018_iv_opa_v30/`](forge_es9018_iv_opa_v30) | KiCad-Rekonstruktion der I/V-Ausgangsplatine V3.0 (96ELN) des Originals aus den Eagle-Renderings: LME49740 (I/V-Wandler) und LME49720 (Differenzverstärker), steckt in J1–J4 der [AD/DA-Trägerplatine](forge_es9018_pcm4202_ad_v40). Netzliste, Platine mit Leiterbahnen, lesbarer Schaltplan | – |
 | [`forge_es9018_pcm4202_ad_v40/`](forge_es9018_pcm4202_ad_v40) | KiCad-Rekonstruktion der AD/DA-Trägerplatine V4.0 (96ELN, CORE D8) aus Eagle- und Gerber-Bildern: 3× PCM4202 (ADC), ES9018 (8-Kanal-DAC), PCA9554. **Unfertiger Zwischenstand:** 6 offene Verbindungen, viele Werte unbekannt | – |
 
 Geplante Einschubmodule: Bluetooth ([#2](https://github.com/forge-dsp-community/hardware/issues/2)),
 CAN über MCP2515 ([firmware#73](https://github.com/forge-dsp-community/firmware/issues/73)).
 
-**Stand:** Entwürfe, nicht gefertigt, nicht am Gerät geprüft. Die USB-Audio-Platine ist platziert und geroutet (KiCad-DRC ohne Fehler außer den bekannten Überlappungen von X102/X103/X105/SW101), noch ohne Impedanzprüfung beim Fertiger. Die Rekonstruktion des AD/DA-Trägers ist ein unpolierter Zwischenstand und nicht zum Fertigen gedacht.
+**Stand:** Entwürfe, nicht gefertigt, nicht am Gerät geprüft. Die USB-Audio-Platine ist vollständig geroutet, Schaltplan und Platine stimmen überein. Der KiCad-DRC meldet als Fehler nur Überlappungen der Bauteilhöfe (Einzelheiten unten), dazu Hinweise zum Bestückungsdruck. Vor einer Bestellung fehlen noch die Punkte aus [#13](https://github.com/forge-dsp-community/hardware/issues/13) und [#17](https://github.com/forge-dsp-community/hardware/issues/17). Die Rekonstruktion des AD/DA-Trägers ist ein unpolierter Zwischenstand und nicht zum Fertigen gedacht.
 
 ## Umbauten
 
@@ -31,9 +31,9 @@ CAN über MCP2515 ([firmware#73](https://github.com/forge-dsp-community/firmware
 | AD/DA-Träger V4.0 (unfertig) | ![AD/DA V4.0 Seite F](forge_es9018_pcm4202_ad_v40/images/forge_es9018_pcm4202_ad_v40-3d-top.png) | ![AD/DA V4.0 Seite B](forge_es9018_pcm4202_ad_v40/images/forge_es9018_pcm4202_ad_v40-3d-bottom.png) |
 
 3D-Renderings aus KiCad (`kicad-cli pcb render`). Die USB-Audio-Platine sitzt im Forge mit **Seite B nach oben**:
-Seite F zeigt zum Mainboard und trägt wie im Original nur microSD-Halter und USB-B-Buchse an der Kante, alle anderen
-Bauteile sitzen auf B, die Stiftleisten X101/X104 stecken von B durch die Platine ins Mainboard. Bei der USB-Audio-Platine fehlen noch die Modelle von USB-B-Buchse,
-microSD-Halter und Taster.
+Seite F zeigt zum Mainboard und trägt microSD-Halter, USB-B-Buchse und einen Teil der kleinen Bauteile, die übrigen
+sitzen auf B, die Stiftleisten X101/X104 stecken von B durch die Platine ins Mainboard. Bei der USB-Audio-Platine fehlen noch die Modelle von USB-B-Buchse,
+microSD-Halter, Taster und zwei ICs (Hub IC115, Umschalter IC116).
 
 ## ExtensionPCB: Einbau und Anschlüsse
 
@@ -57,18 +57,39 @@ microSD-Halter und Taster.
 - **Fertigungsdaten:** `ExtensionPCB/fab.sh` erzeugt Gerber, Bohrdaten, Bestückung und Stückliste nach `fab/ExtensionPCB-<commit>/`.
   Der Ordner ist nicht eingecheckt, die Daten vor jeder Bestellung neu erzeugen.
 
-## USB-Audio-Platine erzeugen
+## USB-Audio-Platine
 
-Alles unter `UsbAudioPCB/tools/`, pcbnew-Python von KiCad 10 (`/usr/bin/python3`):
+```
+USB-B (X102) ─ Drossel ─ Hub USB2422 ─┬─ Port 1 ─ XU208 (USB-Audio, High Speed)
+                                      └─ Port 2 ─┐
+                                                 ├─ Umschalter TS3USB221A ─ CP2102N ─ Mainboard
+Micro-USB (X105) ────────────────────────────────┘
+```
 
-1. `gen_sch.py`, `gen_pcb.py`: Schaltplan und Platine aus `parts.py`/`placement.py`.
-2. `fanout.py`: Durchkontaktierungen der Ebenennetze (GND auf In1, +3V3/XMOS.3V3/XMOS.1V0 auf In2).
-3. `route_nc.py UsbAudioPCB.kicad_pcb 40 routed.kicad_pcb`: Raster-Router (0,1 mm, 45°) mit PathFinder-Verhandlung,
-   gibt je Runde die Konfliktstellen aus und speichert den besten Stand (rund 70 min).
-4. `cleanup.py routed.kicad_pcb`: Netze mit DRC-Fehlern neu routen (half beim aktuellen Stand nicht).
-5. `fix_route.py`: Handkorrekturen für genau diesen Lauf, danach Zonen füllen und `kicad-cli pcb drc`.
+- **Seriell:** ohne Kabel an X105 läuft es über den Hub, mit Kabel über X105. Mit R113/R114 (nicht bestückt) lässt sich eine Seite erzwingen.
+- **Versorgung:** Hub, CP2102N und XMOS hängen an der 3V3 des Mainboards, der XMOS über den Lastschalter IC109.
+  Wie viel Reserve das Mainboard dafür hat, ist nicht gemessen.
+- **Lagenaufbau:** JLC04161H-7628, vier Lagen: F, In1 = GND, In2 = Versorgungen, B. Unter den High-Speed-Paaren ist In2 GND.
+  Die Paare (0,25 mm breit, 0,15 mm Abstand, rechnerisch etwa 90 Ω) liegen auf B ohne Lagenwechsel.
+  **Impedanzkontrolle mitbestellen**, die Werte sind nicht vom Fertiger bestätigt.
+- **DRC:** Gemeldet werden 12 Überlappungen der Bauteilhöfe. X102, X103, X105 und SW101 liegen wie im Original eng beieinander.
+  Fünf Paare kleiner Teile stehen dicht (Abstand der Lötflächen mindestens 0,23 mm).
 
-`opt_place.py` sucht Drehungen und Tausche nach Ratsnest-Kreuzungen, `netmap.py` zeichnet Prüfbilder mit Netznamen.
+### Erzeugen
+
+Schaltplan und Platine entstehen aus Python-Skripten, Änderungen also dort machen und nicht in KiCad. In `UsbAudioPCB/`, mit KiCad 10:
+
+- `tools/build.sh` baut alles neu, mit dem gespeicherten Router-Ergebnis, und prüft es mit ERC und DRC.
+- `ROUTE=3 tools/build.sh` routet neu (braucht `g++`, rund 2 min). Die Zahl ist der Startwert. Nicht jeder findet eine vollständige Lösung,
+  nach einer Änderung mehrere probieren.
+
+| Datei in `tools/` | Inhalt |
+|---|---|
+| `parts.py` | Schaltung: Bauteile, Netze, Footprints |
+| `placement.py` | Positionen, Kupferflächen |
+| `gen_sch.py`, `gen_pcb.py` | erzeugen Schaltplan und Platine |
+| `route_fixed.py` | von Hand gelegte Leitungen: USB-Paare, Versorgung, Hub |
+| `router/` | Raster-Router (0,05 mm) für alle übrigen Netze, `result.txt` ist sein Ergebnis (Startwert 3) |
 
 ## Anschlüsse der Grundplatine
 

@@ -7,6 +7,8 @@
 GND, V33, X33, X10, X50 = 'GND', '+3V3', 'XMOS.3V3', 'XMOS.1V0', 'XMOS.5V0'
 
 R0603 = 'Resistor_SMD:R_0603_1608Metric'
+R0402 = 'Resistor_SMD:R_0402_1005Metric'
+C0402 = 'Capacitor_SMD:C_0402_1005Metric'
 C0603 = 'Capacitor_SMD:C_0603_1608Metric'
 C0805 = 'Capacitor_SMD:C_0805_2012Metric'
 
@@ -38,14 +40,30 @@ SYMBOLS = {
          ('17', 'QSPI.D1/UAC1_SEL', 'bidirectional'), ('18', 'QSPI.D2/384K_EN', 'bidirectional'),
          ('19', 'QSPI.D3/HID_EN', 'bidirectional'), ('65', 'PAD', 'power_in')],
         'XMOS xCORE-200 XU208-128-TQ64, USB 2.0 audio (pin names as in the original schematic)'),
-    'CP2102': (
-        [('7', 'REGIN', 'power_in'), ('8', 'VBUS', 'input'), ('6', 'VDD', 'power_in'), ('4', 'D+', 'bidirectional'),
+    'CP2102N': (
+        [('7', 'VREGIN', 'power_in'), ('8', 'VBUS', 'input'), ('6', 'VDD', 'power_in'), ('4', 'D+', 'bidirectional'),
          ('5', 'D-', 'bidirectional'), ('3', 'GND', 'power_in'), ('29', 'EP', 'power_in')],
-        [('9', 'RST', 'input'), ('12', 'SUSPEND', 'output'), ('11', '~{SUSPEND}', 'output'), ('2', 'RI', 'input'),
+        [('9', 'RSTb', 'input'), ('12', 'SUSPEND', 'output'), ('11', '~{SUSPEND}', 'output'), ('2', 'RI', 'input'),
          ('1', 'DCD', 'input'), ('28', 'DTR', 'output'), ('27', 'DSR', 'input'), ('26', 'TXD', 'output'),
-         ('25', 'RXD', 'input'), ('24', 'RTS', 'output'), ('23', 'CTS', 'input')]
-        + [(str(n), 'NC', 'no_connect') for n in [10] + list(range(13, 23))],
-        'Silicon Labs CP2102 USB to UART bridge, QFN-28'),
+         ('25', 'RXD', 'input'), ('24', 'RTS', 'output'), ('23', 'CTS', 'input'), ('10', 'NC', 'no_connect')]
+        + [(str(n), f'GPIO/CHR.{n}', 'no_connect') for n in range(13, 23)],
+        'Silicon Labs CP2102N-A02-GQFN28 USB to UART bridge (pin compatible with CP2102, AN976)'),
+    'USB2422': (
+        [('20', 'USBDP_UP', 'bidirectional'), ('19', 'USBDM_UP', 'bidirectional'), ('16', 'VBUS_DET', 'input'),
+         ('22', 'XTALIN', 'input'), ('21', 'XTALOUT', 'output'), ('24', 'RBIAS', 'passive'), ('15', 'RESET_N', 'input'),
+         ('14', 'SMBCLK/CFG_SEL', 'bidirectional'), ('13', 'SMBDATA/NON_REM1', 'bidirectional'),
+         ('17', 'SUSP_IND/NON_REM0', 'bidirectional'), ('6', 'NC', 'no_connect'), ('25', 'VSS', 'power_in')],
+        [('3', 'USBDP_DN1', 'bidirectional'), ('2', 'USBDM_DN1', 'bidirectional'), ('5', 'USBDP_DN2', 'bidirectional'),
+         ('4', 'USBDM_DN2', 'bidirectional'), ('7', 'PRTPWR1/BC_EN1', 'output'), ('8', 'OCS1_N', 'input'),
+         ('11', 'PRTPWR2', 'output'), ('12', 'OCS2_N', 'input'), ('1', 'VDD33.1', 'power_in'), ('9', 'VDD33.2', 'power_in'),
+         ('18', 'VDD33.3', 'power_in'), ('10', 'CRFILT', 'passive'), ('23', 'PLLFILT', 'passive')],
+        'Microchip USB2422 2-port USB 2.0 hub, SQFN-24 4x4 (strap configuration)'),
+    'TS3USB221A': (
+        [('8', 'D+', 'bidirectional'), ('7', 'D-', 'bidirectional'), ('9', 'S', 'input'), ('6', '~{OE}', 'input'),
+         ('5', 'GND', 'power_in')],
+        [('1', '1D+', 'bidirectional'), ('2', '1D-', 'bidirectional'), ('3', '2D+', 'bidirectional'),
+         ('4', '2D-', 'bidirectional'), ('10', 'VCC', 'power_in')],
+        'TI TS3USB221A USB 2.0 1:2 switch, UQFN-10 (S=L: D=1D, S=H: D=2D)'),
     'SN74CB3Q3245PW': (
         [(str(n + 1), f'A{n}', 'bidirectional') for n in range(1, 9)] + [('1', 'NC', 'no_connect'), ('10', 'GND', 'power_in')],
         [(str(19 - n), f'B{n}', 'bidirectional') for n in range(1, 9)] + [('19', '~{OE}', 'input'), ('20', 'VCC', 'power_in')],
@@ -66,10 +84,6 @@ SYMBOLS = {
         [('1', 'VIN', 'power_in'), ('3', 'EN', 'input'), ('2', 'GND', 'power_in')],
         [('5', 'SW', 'power_out'), ('4', 'FB', 'input')],
         'TI LM3674 2 MHz 600 mA step-down, adjustable, SOT-23-5'),
-    'TLV70233': (
-        [('1', 'IN', 'power_in'), ('3', 'EN', 'input'), ('2', 'GND', 'power_in')],
-        [('5', 'OUT', 'power_out'), ('4', 'NC', 'no_connect')],
-        'TI TLV70233 300 mA LDO 3.3 V, SOT-23-5'),
     'STM1061': (
         [('3', 'VCC', 'power_in'), ('2', 'GND', 'power_in')],
         [('1', '~{OUT}', 'open_collector')],
@@ -93,7 +107,7 @@ SYMBOLS = {
     'USB_MICRO_B': (
         [('1', 'VBUS', 'passive'), ('2', 'D-', 'passive'), ('3', 'D+', 'passive'), ('4', 'ID', 'passive'), ('5', 'GND', 'passive')],
         [('SH', 'SHIELD', 'passive')],
-        'Molex 47346-1001 micro USB B, bottom mount with flange'),
+        'Molex 47346-0001 micro USB B, bottom mount with flange'),
     'USB_B': (
         [('1', 'VBUS', 'passive'), ('2', 'D-', 'passive'), ('3', 'D+', 'passive'), ('4', 'GND', 'passive')],
         [('SH', 'SHIELD', 'passive')],
@@ -103,6 +117,9 @@ SYMBOLS = {
          ('5', 'CLK', 'passive'), ('6', 'VSS', 'passive'), ('7', 'DAT0/DO', 'passive'), ('8', 'DAT1/RSV', 'passive')],
         [('9', 'COMMON', 'passive'), ('10', 'CARD_SWITCH', 'passive'), ('SH', 'SHIELD', 'passive')],
         'Hirose DM3BT-DSF-PEJS microSD push-push with card detect'),
+    'CMC_2012': (
+        [('1', 'A.1', 'passive'), ('2', 'B.1', 'passive')], [('4', 'A.2', 'passive'), ('3', 'B.2', 'passive')],
+        'Common-mode choke 2012 (0805), windings 1-4 and 2-3'),
     'UFL': (
         [('1', 'SIG', 'passive')], [('2', 'GND', 'passive')], 'Hirose U.FL-R-SMT-1'),
     'SW_SIDE': (
@@ -112,26 +129,30 @@ SYMBOLS = {
 
 # ref, symbol, value, footprint, lcsc, side, pins
 P = []
-def part(ref, sym, val, fp, lcsc='', side='B', **pins):
-    P.append(dict(ref=ref, sym=sym, val=val, fp=fp, lcsc=lcsc, side=side, pins={k.lstrip('_'): v for k, v in pins.items()}))
-def R(ref, val, a, b, lcsc='', fp=R0603): part(ref, 'Device:R', val, fp, lcsc, _1=a, _2=b)
+def part(ref, sym, val, fp, lcsc='', side='B', dnp=False, **pins):
+    P.append(dict(ref=ref, sym=sym, val=val, fp=fp, lcsc=lcsc, side=side, dnp=dnp, pins={k.lstrip('_'): v for k, v in pins.items()}))
+def R(ref, val, a, b, lcsc='', fp=R0603, dnp=False): part(ref, 'Device:R', val, fp, lcsc, dnp=dnp, _1=a, _2=b)
 def C(ref, val, a, b, lcsc='', fp=C0603): part(ref, 'Device:C', val, fp, lcsc, _1=a, _2=b)
 
 # ---------------- sheet 1: USB-COM (CP2102), microSD, connector to the base board
-part('X105', 'UA:USB_MICRO_B', 'Molex 47346-1001', 'Connector_USB:USB_Micro-B_Molex_47346-0001', '', 'B',
+part('X105', 'UA:USB_MICRO_B', 'Molex 47346-0001', 'Connector_USB:USB_Micro-B_Molex_47346-0001', '', 'B',
      _1='COM.VBUS', _2='COM.D-', _3='COM.D+', _4='', _5=GND, SH=GND)
 part('SC101', 'UA:TPD2E001', 'TPD2E001DRLR', 'Package_TO_SOT_SMD:SOT-553', '', 'B',
      _1='COM.VBUS', _2='', _3='COM.D+', _4=GND, _5='COM.D-')
 C('C103', '4.7µF/16V', 'COM.VBUS', GND, fp=C0805)
+part('D101', 'Device:D_TVS', 'SD05C', 'Diode_SMD:D_SOD-323', 'C85200', 'B', _1='COM.VBUS', _2=GND)   # PORT: VBUS surge protection
 C('C101', '100nF', V33, GND)
 C('C102', '4.7µF/16V', V33, GND, fp=C0805)
-part('IC101', 'UA:CP2102', 'CP2102-GMR', 'Package_DFN_QFN:QFN-28-1EP_5x5mm_P0.5mm_EP3.35x3.35mm', '', 'B',
-     _7='',                    # PORT: REGIN open as in the original (self-powered, VDD from the base board)
-     _8='COM.VBUS', _6=V33, _4='COM.D+', _5='COM.D-', _3=GND, _29=GND,
+part('IC101', 'UA:CP2102N', 'CP2102N-A02-GQFN28R', 'Package_DFN_QFN:QFN-28-1EP_5x5mm_P0.5mm_EP3.35x3.35mm', 'C964632', 'B',
+     _7=V33,                   # PORT: CP2102N, VREGIN tied to VDD (3.3 V supply, regulator unused)
+     # PORT: VBUS sense tied to VDD. The switch IC116 only ever connects D+/D- to a live host side (hub on the same
+     # +3V3, or X105 while VBUS is there), so there is nothing to detect. The former BAT54C divider reached only
+     # about 2.7 V at 4.4 V VBUS, which is just the VIH of the pin (VIO - 0.6 V, datasheet table 3.7).
+     _8=V33, _6=V33, _4='CP.D+', _5='CP.D-', _3=GND, _29=GND,
      _9='COM.RST', _12='', _11='COM.SUSPEND', _2=V33, _1=GND, _28='EXT.USB.DTR_DSR', _27='FIRMWARE.UPDATE',
      _26='EXT.USB.RX', _25='EXT.USB.TX', _24='COM.RTS_CTS', _23='COM.RTS_CTS',
      **{f'_{n}': '' for n in [10] + list(range(13, 23))})
-R('R102', '4K7', V33, 'COM.RST')
+R('R102', '1K', V33, 'COM.RST')         # PORT: 1K as recommended for the CP2102N (was 4K7)
 R('R101', '10K', 'COM.SUSPEND', GND)
 part('X101', 'Connector_Generic:Conn_02x06_Odd_Even', 'X-COM 2x6 2.54', 'Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Vertical', '', 'B',
      _1=GND, _2=GND, _3='FIRMWARE.UPDATE', _4='SPI1.~{CS}', _5='EXT.USB.TX', _6='SPI1.MOSI', _7='EXT.USB.RX',
@@ -145,7 +166,7 @@ C('C104', '100nF', V33, GND)
 C('C105', '4.7µF/6.3V', V33, GND, fp=C0805)
 part('SW101', 'UA:SW_SIDE', 'FIRMWARE UPDATE', 'Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010', '', 'B',
      _1='FIRMWARE.UPDATE', _2='SW.UPD', MP=GND)
-R('RN105B', '2K2', 'SW.UPD', V33)       # PORT: single resistors instead of the 2K2 array RN105
+R('R126', '2K2', 'SW.UPD', V33)       # PORT: R121..R126 are single resistors instead of the arrays RN102, RN104, RN105
 
 # ---------------- sheet 2: XMOS, clock select, QSPI flash shared with the base board
 xu = dict(_22=X33, _3=X33, _13=X33, _34=X33, _44=X33, _55=X33,
@@ -157,7 +178,7 @@ xu = dict(_22=X33, _3=X33, _13=X33, _34=X33, _44=X33, _55=X33,
           _11='XQ.CS', _12='XQ.CLK', _15='XQ.D0', _17='XQ.D1', _18='XQ.D2', _19='XQ.D3', _65=GND)
 for n in (14, 16, 21, 30, 32, 33, 60, 61, 62, 63, 28, 29, 43, 45, 47, 49, 50, 51, 46, 48, 37, 5, 6, 7, 8):
     xu[f'_{n}'] = ''
-part('IC114', 'UA:XU208-128-TQ64', 'XU208-128-TQ64-C10', 'Package_QFP:TQFP-64-1EP_10x10mm_P0.5mm_EP5.305x5.305mm_ThermalVias', '', 'B', **xu)
+part('IC114', 'UA:XU208-128-TQ64', 'XU208-128-TQ64-I10', 'Package_QFP:TQFP-64-1EP_10x10mm_P0.5mm_EP5.305x5.305mm_ThermalVias', '', 'B', **xu)
 for i in range(1, 7): C(f'C{i}', '100nF', X33, GND)
 for i in range(7, 18): C(f'C{i}', '100nF', X10, GND)
 R('R3', '4R7', X10, 'XMOS.PLL.VDD')
@@ -167,7 +188,7 @@ part('Q101', 'UA:OSC_4PIN', '24.000MHz', 'Oscillator:Oscillator_SMD_Abracon_ASE-
 C('C21', '100nF', X33, GND)
 R('R4', '50R', 'XMOS.CLK.OSC', 'XMOS.CLK')       # PORT: E24 51R would also do
 R('R6', '10K', X50, 'XMOS.VBUS.SENSE')
-R('R7', '47K', X50, GND)
+R('R7', '47K', X50, GND)          # bleeder of the VBUS input capacitance, not a divider (XU208 datasheet fig. 15)
 C('C34', '100nF', 'XMOS.VBUS.SENSE', GND)
 R('R2', '43R2', 'XMOS.RTUNE', GND)
 part('RN103', 'Device:R_Pack04', '4x50R', 'Resistor_SMD:R_Array_Convex_4x0603', '', 'B',
@@ -177,8 +198,8 @@ part('X104', 'Connector_Generic:Conn_02x02_Odd_Even', 'X-USBI2S 2x2 2.54', 'Conn
      _1='IN.SPDIF.1', _2='IN.I2S.BCLK.0', _3='IN.I2S.LRCK.0', _4='IN.I2S.SDATA.0')
 part('LED1', 'Device:LED', 'AUDIO STREAM', 'LED_SMD:LED_0603_1608Metric', '', 'B', _1=GND, _2='LED1.A')
 part('LED2', 'Device:LED', 'USB HOST', 'LED_SMD:LED_0603_1608Metric', '', 'B', _1=GND, _2='LED2.A')
-R('RN102A', '330R', 'XMOS.LED1', 'LED1.A')
-R('RN102B', '330R', 'XMOS.LED2', 'LED2.A')
+R('R121', '330R', 'XMOS.LED1', 'LED1.A')
+R('R122', '330R', 'XMOS.LED2', 'LED2.A')
 part('X106', 'UA:UFL', '22.5792MHz IN', 'Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical', 'C88373', 'B', _1='MCLK.22M', _2=GND)
 part('X107', 'UA:UFL', '24.576MHz IN', 'Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical', 'C88373', 'B', _1='MCLK.24M', _2=GND)
 part('IC113', 'UA:SN74CB3Q3305', 'SN74CB3Q3305DCUR', 'Package_SO:VSSOP-8_2.3x2mm_P0.5mm', '', 'B',
@@ -214,28 +235,41 @@ C('C35', '100nF', V33, GND)
 
 # ---------------- sheet 3: USB audio connector and supplies of the XMOS
 part('X102', 'UA:USB_B', 'USB-B 61729-0010BLF', 'Connector_USB:USB_B_OST_USB-B1HSxx_Horizontal', '', 'F',
-     _1='AUD.VBUS', _2='USB.1.DM', _3='USB.1.DP', _4=GND, SH=GND)
-part('SC102', 'UA:TPD2E001', 'TPD2E001DRLR', 'Package_TO_SOT_SMD:SOT-553', '', 'B',
-     _1='AUD.VBUS', _2='', _3='USB.1.DM', _4=GND, _5='USB.1.DP')
+     _1='AUD.VBUS', _2='USB.B.DM', _3='USB.B.DP', _4=GND, SH='USB.SHIELD')
+# PORT (hardware#4, long cables in the car): shield not hard on GND but via 1M || 4.7nF (no ground loop over the
+# cable shield, RF still drained), ESD with 0.7 pF instead of TPD2E001, common-mode choke in front of the hub
+R('R115', '1M', 'USB.SHIELD', GND, fp=R0402)
+C('C113', '4.7nF/1kV X7R', 'USB.SHIELD', GND, 'C3905080', fp=C0805)     # 8 kV ESD (150 pF) charges it to about 250 V
+part('SC102', 'Power_Protection:TPD2EUSB30', 'TPD2EUSB30DRTR', 'Package_TO_SOT_SMD:Texas_DRT-3', '', 'B',
+     _1='USB.B.DP', _2='USB.B.DM', _3=GND)
+part('L101', 'UA:CMC_2012', 'ACM2012-900-2P', 'Inductor_SMD:L_CommonModeChoke_Coilank_ACM2012', '', 'B',
+     _1='USB.B.DM', _4='USB.UP.DM', _2='USB.B.DP', _3='USB.UP.DP')   # both windings are equal, this way the pairs do not cross
 C('C18', '100nF', 'AUD.VBUS', GND)
+part('D102', 'Device:D_TVS', 'SD05C', 'Diode_SMD:D_SOD-323', 'C85200', 'B', _1='AUD.VBUS', _2=GND)   # PORT: VBUS surge protection
 part('P1', 'Device:FerriteBead', 'BLM21BB050SN1', 'Inductor_SMD:L_0805_2012Metric', '', 'B', _1='AUD.VBUS', _2=X50)
 C('C19', '100nF', X50, GND)
-part('IC109', 'UA:TLV70233', 'TLV70233DBVR', 'Package_TO_SOT_SMD:SOT-23-5', '', 'B',
-     _1=X50, _3='XMOS.EN', _2=GND, _5=X33, _4='')
-R('R13', '1K', V33, 'XMOS.EN')
-R('R5', '2K2', 'XMOS.EN', GND)
-C('C22', '4.7µF/16V', X50, GND, fp=C0805)
+# PORT (hardware#4): XMOS.3V3 from +3V3 of the base board through a load switch instead of the LDO TLV70233 on
+# USB VBUS (no supply current through the long USB cable). The switch turns on with VBUS, like the LDO did, so
+# XMOS.3V3 is still off without a USB host and the base board gets the QSPI flash (IC105-IC107).
+part('IC109', 'Power_Management:TPS22917DBV', 'TPS22917DBVT', 'Package_TO_SOT_SMD:SOT-23-6', 'C2680344', 'B',
+     _1=V33, _2=GND, _3='XMOS.EN', _4='XMOS.CT', _5='XMOS.QOD', _6=X33)
+C('C115', '1nF', V33, 'XMOS.CT', fp=C0402)       # CT to VIN: 1.6 ms rise time, about 25 mA inrush into the XMOS.3V3 caps
+R('R116', '100R', 'XMOS.QOD', X33, fp=R0402)      # quick output discharge: XMOS.3V3 drops fast when VBUS goes
+R('R13', '10K', X50, 'XMOS.EN')                 # VBUS 5 V -> 3.4 V on ON
+R('R5', '22K', 'XMOS.EN', GND)
+C('C22', '4.7µF/16V', V33, GND, fp=C0805)
 C('C23', '4.7µF/16V', X33, GND, fp=C0805)
 part('IC108', 'UA:STM1061', 'STM1061N27WX6F', 'Package_TO_SOT_SMD:SOT-23', '', 'B', _3=X33, _2=GND, _1='XMOS.3V3.PG')
-R('RN105A', '2K2', X33, 'XMOS.3V3.PG')
+R('R125', '2K2', X33, 'XMOS.3V3.PG')
 C('C24', '100nF', X33, GND)
 part('IC110', 'UA:LM3674-ADJ', 'LM3674MF-ADJ', 'Package_TO_SOT_SMD:SOT-23-5', '', 'B',
-     _1=X50, _3='XMOS.3V3.PG', _2=GND, _5='XMOS.SW', _4='XMOS.FB')
+     _1=X33,                   # PORT: buck input from XMOS.3V3 (was XMOS.5V0 = USB VBUS)
+     _3='XMOS.3V3.PG', _2=GND, _5='XMOS.SW', _4='XMOS.FB')
 part('L1', 'Device:L', '2.2µH LQM2HPN2R2MG0L', 'Inductor_SMD:L_1008_2520Metric', '', 'B', _1='XMOS.SW', _2=X10)
-C('C25', '4.7µF/16V', X50, GND, fp=C0805)
+C('C25', '4.7µF/16V', X33, GND, fp=C0805)
 C('C26', '330pF', X10, 'XMOS.FB')
-R('RN104A', '10K', X10, 'XMOS.FB')
-R('RN104B', '10K', 'XMOS.FB', GND)
+R('R123', '10K', X10, 'XMOS.FB')
+R('R124', '10K', 'XMOS.FB', GND)
 C('C27', '10µF/10V', X10, GND, fp=C0805)
 R('R11', '330R', X10, GND)
 part('IC111', 'UA:ADM1085', 'ADM1085AKSZ', 'Package_TO_SOT_SMD:SOT-363_SC-70-6', '', 'B',
@@ -243,6 +277,39 @@ part('IC111', 'UA:ADM1085', 'ADM1085AKSZ', 'Package_TO_SOT_SMD:SOT-363_SC-70-6',
 R('R8', '3K9', X10, 'XMOS.1V0.DIV')
 R('R9', '10K', 'XMOS.1V0.DIV', GND)
 C('C28', '2.2nF', 'XMOS.CEXT', GND)
+
+# ---------------- PORT: USB hub on the USB B socket (hardware#4): port 1 = XMOS, port 2 = CP2102N, which
+# switches automatically to the micro USB socket X105 as soon as a host supplies VBUS there
+part('IC115', 'UA:USB2422', 'USB2422-I/MJ', 'Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.5x2.5mm', 'C220747', 'B',
+     _20='USB.UP.DP', _19='USB.UP.DM', _16='HUB.VBUS_DET', _22='HUB.XI', _21='HUB.XO', _24='HUB.RBIAS', _15='HUB.RST',
+     _14='HUB.CFG_SEL', _13='HUB.CFG_SEL',   # CFG_SEL and NON_REM1 both low, pin 13 has no internal pull-down
+      _17='HUB.NON_REM0', _6='', _25=GND,
+     _3='USB.1.DP', _2='USB.1.DM', _5='HUB.2.DP', _4='HUB.2.DM', _7='', _8='', _11='', _12='',
+     _1=V33, _9=V33, _18=V33, _10='HUB.CRFILT', _23='')
+C('C106', '1µF', V33, GND, fp=C0402)               # pin 9
+C('C107', '100nF', V33, GND, fp=C0402)             # pin 1
+C('C114', '100nF', V33, GND, fp=C0402)             # pin 18
+C('C108', '1µF', 'HUB.CRFILT', GND, fp=C0402)
+R('R103', '12K 1%', 'HUB.RBIAS', GND, fp=R0402)
+part('Y101', 'Device:Crystal_GND24', '24.000MHz CL12pF', 'Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm', '', 'B',
+     _1='HUB.XI', _3='HUB.XO', _2=GND, _4=GND)
+C('C109', '18pF', 'HUB.XI', GND, fp=C0402)
+C('C110', '18pF', 'HUB.XO', GND, fp=C0402)
+R('R104', '100K', 'AUD.VBUS', 'HUB.VBUS_DET', fp=R0402)    # 2:1 divider as in the datasheet
+R('R105', '100K', 'HUB.VBUS_DET', GND, fp=R0402)
+R('R106', '47K', V33, 'HUB.NON_REM0', fp=R0402)          # NON_REM = 01: port 1 (XMOS) non-removable
+R('R107', '47K', 'HUB.CFG_SEL', GND, fp=R0402)           # CFG_SEL = 0: strap configuration, self-powered; NON_REM1 = 0
+R('R108', '10K', V33, 'HUB.RST', fp=R0402)
+C('C111', '1µF', 'HUB.RST', GND, fp=C0402)
+part('IC116', 'UA:TS3USB221A', 'TS3USB221ARSER', 'Package_DFN_QFN:Texas_UQFN-10_1.5x2mm_P0.5mm', 'C128396', 'B',
+     _8='CP.D+', _7='CP.D-', _9='MUX.S', _6=GND, _5=GND, _1='HUB.2.DP', _2='HUB.2.DM', _3='COM.D+', _4='COM.D-', _10=V33)
+C('C112', '100nF', V33, GND, fp=C0402)
+# VBUS of X105 (5 V) -> 22.1K/47.5K -> 3.4 V (3.0 V at 4.4 V) selects X105 (MUX.S; VIH of the TS3USB221A 0.46 x VCC = 1.5 V)
+R('R109', '22.1K 1%', 'COM.VBUS', 'COM.VBUS.DIV', fp=R0402)
+R('R110', '47.5K 1%', 'COM.VBUS.DIV', GND, fp=R0402)
+R('R111', '10K', 'COM.VBUS.DIV', 'MUX.S', fp=R0402)
+R('R113', '0R', 'MUX.S', V33, fp=R0402, dnp=True)      # fit: serial port always on X105
+R('R114', '0R', 'MUX.S', GND, fp=R0402, dnp=True)      # fit: serial port always on the USB B socket (hub)
 
 if __name__ == '__main__':
     from collections import Counter
