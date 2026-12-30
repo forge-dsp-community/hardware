@@ -43,14 +43,8 @@ microSD-Halter, Taster und zwei ICs (Hub IC115, Umschalter IC116).
   (links die Grundplatine V4.0, rechts mit der ExtensionPCB darüber; Bild der Grundplatine: Mark Duprau, CC BY-NC-SA 4.0).
 - **J1:** Pin n = Pin n von X-EXT_AUDIO (1 = GND, 2 = 3V3). Die Stiftleiste sitzt auf Seite B.
 - **J5 zu X105 (FFC, 16-polig, 0,5 mm):** Pin n = Pin n. J5 hat die Kontakte unten, also zeigen die blanken Kontakte des Kabels zur Platine.
-  In X105 (stehend) zeigen sie von der Verriegelungsklappe weg. Liegt das Kabel ohne Verdrehen von J5 zu X105, gilt:
-
-  | Klappe von X105 zeigt | Kabel |
-  |---|---|
-  | von Position 1 weg | Kontakte an beiden Enden auf derselben Seite (Typ A) |
-  | zu Position 1 hin | Kontakte an den Enden auf verschiedenen Seiten (Typ D) |
-
-  Welche Seite stimmt, ist am Gerät noch nicht nachgesehen ([#7](https://github.com/forge-dsp-community/hardware/issues/7)).
+  In X105 (stehend) zeigen sie von der Verriegelungsklappe weg. Die Klappe zeigt geöffnet von der ExtensionPCB und Position 1 weg
+  (am Gerät nachgesehen). Nötig ist also ein Kabel mit den **Kontakten an beiden Enden auf derselben Seite (Typ A)**, ohne Verdrehen verlegt.
   J5.1 und J5.16 sind nicht angeschlossen, damit ein gedrehtes Kabel 3V3 nicht mit GND verbindet. Die 3V3 kommt über J1.
 - **J6 (12 V vom Meanwell):** Sicherung F1 (PTC, 0,5 A Haltestrom), D1 (SMAJ16A) gegen Spitzen und Verpolung, dann FB1 und C1.
   Bei 70 °C hält F1 nur noch grob 0,3 A, ein Modul sollte also darunter bleiben.
