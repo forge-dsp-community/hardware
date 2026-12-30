@@ -1,176 +1,90 @@
-# Placement: ref -> (x, y, rotation, side) in board mm (origin top left of the original outline, y down).
-# Connectors sit where the original has them (300 dpi exports of V4.0i, 749 x 451 px = 63.5 x 38.1 mm).
-PLACE = {
-    'X105': (46.078, 2.67, 0, 'B'),
-    'SC101': (45.7, 9.1, 270, 'B'),
-    'C103': (43.4, 7.8, 270, 'B'),
-    'D101': (52.0, 6.0, 90, 'B'),
-    'C101': (57.6, 14.0, 270, 'B'),
-    'C102': (55.2, 14.0, 270, 'B'),
-    'IC101': (60.1, 8.3, 0, 'B'),
-    'R102': (51.1, 13.6, 90, 'B'),
-    'R101': (52.6, 13.6, 90, 'B'),
-    'X101': (33.912, 23.908, 180, 'B'),
-    'X103': (30.224, 8.225, 180, 'F'),
-    'RN101': (28.3, 34.8, 0, 'F'),
-    'C104': (29.6, 17.6, 0, 'F'),
-    'C105': (28.4, 35.0, 90, 'B'),
-    'SW101': (39.55, 3.7, 0, 'B'),
-    'R126': (38.4, 33.4, 90, 'B'),
-    'IC114': (13.86, 15.29, 270, 'B'),
-    'C1': (17.0, 20.8, 270, 'F'),
-    'C2': (7.4, 16.3, 270, 'F'),
-    'C3': (19.6, 13.0, 90, 'F'),
-    'C4': (11.1, 23.9, 270, 'B'),
-    'C5': (11.3, 10.7, 270, 'F'),
-    'C6': (12.0, 20.8, 270, 'F'),
-    'C7': (15.1, 6.7, 90, 'B'),
-    'C8': (9.9, 14.7, 90, 'F'),
-    'C9': (13.6, 6.7, 90, 'B'),
-    'C10': (15.1, 20.8, 270, 'F'),
-    'C11': (7.4, 19.3, 270, 'F'),
-    'C12': (15.7, 23.9, 270, 'B'),
-    'C13': (7.4, 13.2, 90, 'F'),
-    'C14': (19.6, 16.1, 90, 'F'),
-    'C15': (9.9, 18.1, 270, 'F'),
-    'C16': (14.8, 10.7, 270, 'F'),
-    'C17': (13.6, 20.8, 270, 'F'),
-    'R3': (5.2, 17.1, 0, 'B'),
-    'C20': (5.2, 18.6, 180, 'B'),
-    'Q101': (4.9, 9.5, 270, 'F'),
-    'C21': (4.1, 7.7, 90, 'B'),
-    'R4': (5.8, 13.2, 270, 'F'),
-    'R6': (21.1, 12.6, 90, 'F'),
-    'R7': (60.4, 15.0, 0, 'F'),
-    'C34': (21.1, 15.7, 90, 'F'),
-    'R2': (22.55, 14.53, 0, 'B'),
-    'RN103': (7.8, 29.6, 180, 'B'),
-    'X104': (4.324, 35.059, 90, 'B'),
-    'LED1': (3.8, 23.7, 90, 'B'),
-    'LED2': (5.4, 23.7, 90, 'B'),
-    'R121': (7.0, 23.7, 90, 'B'),
-    'R122': (8.6, 23.7, 90, 'B'),
-    'X106': (14.921, 35.735, 0, 'B'),
-    'X107': (9.241, 35.735, 0, 'B'),
-    'IC113': (11.7, 31.0, 180, 'B'),
-    'C32': (12.3, 28.6, 0, 'B'),
-    'IC112': (16.2, 30.2, 180, 'B'),
-    'C30': (16.4, 23.6, 90, 'F'),
-    'C31': (16.4, 28.6, 90, 'F'),
-    'R10': (23.1, 29.6, 90, 'B'),
-    'IC102': (24.4, 21.7, 90, 'B'),
-    'C29': (20.95, 24.0, 90, 'B'),
-    'R12': (20.95, 21.0, 90, 'B'),
-    'C33': (18.7, 28.6, 90, 'F'),
-    'C35': (18.7, 23.9, 90, 'F'),
-    'X102': (42.559, 14.784, 90, 'F'),
-    'R115': (43.4, 10.75, 90, 'B'),
-    'C113': (40.9, 9.9, 270, 'B'),
-    'SC102': (43.8, 19.2, 180, 'B'),
-    'L101': (43.6, 21.9, 270, 'B'),
-    'C18': (43.3, 17.6, 0, 'F'),
-    'D102': (39.7, 14.3, 0, 'B'),
-    'P1': (53.9, 14.9, 0, 'F'),
-    'C19': (57.2, 14.9, 0, 'F'),
-    'R13': (8.45, 5.9, 90, 'F'),
-    'R5': (6.95, 5.9, 90, 'F'),
-    'C22': (56.1, 7.6, 90, 'F'),
-    'C23': (20.2, 19.7, 90, 'F'),
-    'IC108': (7.5, 23.6, 0, 'F'),
-    'R125': (4.6, 20.5, 0, 'B'),
-    'C24': (9.95, 5.9, 90, 'F'),
-    'IC110': (19.6, 6.2, 180, 'F'),
-    'L1': (15.6, 6.3, 180, 'F'),
-    'C25': (19.9, 9.5, 0, 'F'),
-    'C26': (20.6, 6.4, 90, 'B'),
-    'R123': (17.6, 6.4, 90, 'B'),
-    'R124': (19.1, 6.4, 90, 'B'),
-    'C27': (11.8, 6.4, 90, 'F'),
-    'IC111': (4.6, 16.8, 0, 'F'),
-    'R8': (5.5, 20.3, 90, 'F'),
-    'R9': (4.0, 20.3, 90, 'F'),
-    'C28': (4.3, 23.4, 90, 'F'),
-    'IC115': (38.4, 18.9, 0, 'B'),
-    'C106': (37.7, 15.75, 180, 'B'),
-    'C107': (37.15, 22.9, 270, 'B'),
-    'C114': (43.3, 21.2, 0, 'F'),
-    'C108': (39.7, 15.75, 0, 'B'),
-    'R103': (39.6, 23.4, 0, 'F'),
-    'Y101': (40.45, 26.25, 0, 'B'),
-    'C109': (39.5, 28.5, 0, 'B'),
-    'C110': (43.6, 26.5, 90, 'B'),
-    'R104': (43.3, 20.2, 180, 'F'),
-    'R105': (40.6, 19.9, 180, 'F'),
-    'R106': (40.6, 20.9, 0, 'F'),
-    'R107': (40.6, 17.9, 180, 'F'),
-    'R108': (40.6, 18.9, 0, 'F'),
-    'C111': (43.3, 19.2, 0, 'F'),
-    'IC116': (53.4, 9.95, 0, 'B'),
-    'C112': (55.5, 7.4, 180, 'B'),
-    'R109': (48.9, 13.6, 90, 'B'),
-    'R110': (54.8, 11.9, 90, 'F'),
-    'R111': (55.9, 11.9, 90, 'F'),
-    'R113': (48.8, 7.1, 90, 'B'),
-    'R114': (47.8, 7.1, 90, 'B'),
-    'IC105': (4.9, 13.6, 0, 'B'),
-    'IC104': (12.6, 26.1, 270, 'F'),
-    'IC103': (22.2, 26.1, 90, 'F'),
-    'IC117': (41.4, 29.5, 90, 'F'),
-    'C41': (37.9, 27.0, 90, 'F'),
-    'C40': (37.9, 32.2, 90, 'F'),
-    'R128': (43.7, 30.0, 90, 'B'),
-    'C117': (28.4, 25.9, 90, 'B'),
-    'IC106': (20.5, 29.6, 180, 'B'),
-    'IC107': (25.8, 29.9, 0, 'B'),
-    'C36': (22.7, 31.8, 0, 'B'),
-    'IC109': (53.7, 7.6, 0, 'F'),
-    'R127': (53.2, 9.7, 0, 'F'),
-    'R129': (53.2, 10.8, 0, 'F'),
-    'IC118': (59.2, 8.0, 0, 'F'),
-    'L2': (58.6, 11.9, 0, 'F'),
-    'C39': (62.1, 12.5, 90, 'F'),
-    'C37': (62.3, 7.35, 0, 'F'),
-    'R130': (62.3, 8.3, 0, 'F'),
-    'R131': (62.3, 9.25, 0, 'F'),
-    'C38': (62.3, 10.2, 0, 'F'),
-    'IC119': (60.6, 14.3, 0, 'B'),
-}
+# Placement: ref -> (x, y, rotation, side) in board mm (origin top left, y down).
+# Mechanical parts from the original exports (gen_pcb.px), the rest grouped like the original.
+from parts import P
+
+def px(x, y): return ((x - 4) * 63.5 / 749, (y - 9) * 38.1 / 451)
+
+PLACE = {}
+def at(ref, x, y, rot=0, side='B'): PLACE[ref] = (round(x, 3), round(y, 3), rot, side)
+
+# ---- mechanical, fixed by the base board and the rear panel
+at('X101', *px(404, 292), 180, 'B')          # pin 1 (square pad) of X-COM
+at('X104', *px(55, 424), 90, 'B')          # pin 1 of X-USBI2S
+at('X102', *px(506, 184), 90, 'F')         # USB B, pin 1; mouth at the top edge
+at('X105', px(547.5, 0)[0], 2.67, 0, 'B')   # micro USB, "PCB edge" line of the footprint on the board edge
+at('X103', px(360.5, 0)[0], 8.225, 180, 'F')  # microSD, card slot at the top edge
+at('SW101', px(470.5, 0)[0], 3.7, 0, 'B')   # side switch in the notch, actuator to the edge
+at('X107', *px(113, 432), 0, 'B')          # U.FL 24.576 MHz (left, as in the silkscreen)
+at('X106', *px(180, 432), 0, 'B')          # U.FL 22.5792 MHz
+
+# ---- XMOS (pin 1 top left: I2S/MCLK top left, QSPI top right, USB right, S/PDIF bottom)
+at('IC114', *px(167.5, 190), 270, 'B')
+# decoupling: ring on B around the chip like the original (side F faces the base board and stays
+# free of parts); ~2.4 mm outside the pad tips, signals escape between pads and ring
+for ref, x, y, r in [('C1', 11.0, 6.4, 0), ('C7', 14.0, 6.4, 0), ('C2', 17.0, 6.4, 0), ('C3', 20.1, 6.4, 0),  # top: 3, 9/10, 13; C3 for pin 22
+                     ('C8', 21.4, 10.4, 90), ('C9', 21.4, 18.1, 90), ('C10', 21.4, 21.15, 90),           # right: 20, 27, 31 (USB/VBUS/RTUNE in between)
+                     ('C12', 8.6, 25.0, 0), ('C5', 11.6, 23.4, 0), ('C11', 14.6, 23.4, 0), ('C4', 17.6, 23.4, 0), ('C13', 20.65, 23.4, 0),  # bottom
+                     ('C17', 5.6, 11.4, 90), ('C16', 5.6, 14.45, 90), ('C6', 5.6, 17.5, 90), ('C15', 5.6, 20.55, 90)]:   # left: 59, 56, 55, 52
+    at(ref, x, y, r, 'B')
+at('R3', 3.4, 14.4, 90, 'B'); at('C20', 3.4, 17.4, 90, 'B')          # PLL supply (pin 53)
+at('Q101', 4.4, 6.4, 90, 'B'); at('C21', 3.4, 10.2, 90, 'B'); at('R4', 7.0, 6.8, 270, 'B')
+at('R2', 23.4, 14.0, 90, 'B')                                         # RTUNE
+at('R6', 26.0, 12.9, 180, 'B'); at('R7', 36.8, 20.2, 180, 'B'); at('C34', 26.0, 14.6, 0, 'B')   # VBUS sense (opt_place.py: R7 next to the USB socket, R11 here)
+at('RN102A', 17.2, 29.45, 90, 'B'); at('RN102B', 15.6, 29.45, 90, 'B')
+at('LED1', 17.2, 26.4, 270, 'B'); at('LED2', 15.6, 26.4, 270, 'B')
+at('R1', 20.2, 26.6, 90, 'B')                                         # bleeder XMOS.3V3
+
+# ---- clock select and I2S output (bottom left)
+at('RN103', 4.3, 25.1, 180, 'B')
+at('IC113', 12.0, 31.0, 180, 'B'); at('C32', 12.6, 28.6, 0, 'B')
+at('IC112', 7.6, 28.8, 180, 'B')
+
+# ---- QSPI flash shared between XMOS and base board
+at('IC103', 26.4, 8.2, 270, 'B'); at('C30', 24.4, 3.4, 0, 'B')
+at('IC102', 26.6, 20.6, 270, 'B'); at('C29', 22.9, 18.5, 90, 'B'); at('R12', 22.9, 21.6, 270, 'B')
+at('IC104', 25.6, 28.6, 90, 'B'); at('C31', 27.7, 34.6, 90, 'B'); at('R10', 20.2, 29.65, 0, 'B')
+at('IC106', 38.2, 26.6, 0, 'B'); at('IC105', 38.2, 23.0, 0, 'B'); at('IC107', 38.2, 30.2, 180, 'B')
+at('R14', 41.4, 33.8, 90, 'B'); at('C33', 41.4, 26.6, 90, 'B'); at('C35', 41.4, 30.2, 90, 'B')
+
+# ---- USB audio input and supplies of the XMOS (under the USB B socket, like the original)
+at('SC102', 40.2, 16.6, 90, 'B'); at('P1', 42.9, 17.6, 90, 'B'); at('C18', 40.5, 13.4, 90, 'B'); at('C19', 39.8, 19.7, 0, 'B')
+at('IC109', 32.0, 2.1, 270, 'B'); at('C22', 28.4, 1.6, 0, 'B'); at('C23', 34.9, 2.4, 90, 'B')
+at('R13', 31.6, 5.3, 0, 'B'); at('R5', 34.2, 7.2, 270, 'B')
+at('IC110', 32.9, 14.3, 0, 'B'); at('L1', 37.0, 15.0, 0, 'B'); at('C25', 29.4, 14.3, 90, 'B'); at('C27', 37.0, 17.7, 0, 'B')
+at('C26', 31.0, 10.9, 270, 'B'); at('RN104A', 32.7, 10.9, 270, 'B'); at('RN104B', 34.4, 10.9, 90, 'B'); at('R11', 26.0, 16.1, 0, 'B')
+at('IC108', 38.2, 33.8, 180, 'B'); at('RN105A', 43.6, 27.2, 90, 'B'); at('C24', 43.6, 33.2, 90, 'B')
+at('IC111', 43.7, 21.0, 90, 'B'); at('R8', 43.6, 24.2, 90, 'B'); at('R9', 41.4, 23.0, 90, 'B'); at('C28', 43.6, 30.2, 270, 'B')
+
+# ---- USB-COM (CP2102) right top
+at('IC101', 58.2, 10.4, 0, 'B')
+at('SC101', 52.2, 5.6, 0, 'B'); at('C103', 55.4, 5.6, 0, 'B'); at('C101', 53.4, 12.9, 0, 'B'); at('C102', 62.4, 6.6, 90, 'B')
+at('R102', 62.2, 11.4, 90, 'B'); at('R101', 62.2, 14.6, 90, 'B')
+at('RN105B', 43.6, 6.6, 0, 'B')
+
+# ---- microSD pull-ups and decoupling (top side, below the card holder)
+at('RN101', 31.6, 19.6, 0, 'B'); at('C104', 30.9, 16.8, 0, 'B'); at('C105', 34.2, 18.2, 90, 'B')
 
 # X-PDI of the base board (2x3, populated, pins point up towards side F of this board) lies under
-# x 19.9/22.4/25.0, y 34.0/36.6: cut-out through the board (gen_pcb.py), no parts on side F there
-KEEPOUT_B = (18.1, 32.5, 26.7, 38.1)
+# x 19.9/22.4/25.0, y 34.0/36.6 (from FORGE_BASE_II-PADS.png, X-COM pin 1 as reference):
+# no parts on side F there (rule area in gen_pcb.py), cut-out through the board
+KEEPOUT_B = (18.1, 32.5, 26.7, 38.1)   # = cut-out in the outline (gen_pcb.py)
 
-# ---- the two galvanically separated sides (hardware#18). Outside of the isolators every copper of one side keeps
-# BARRIER mm from the other, inner layers included. Only under the microSD socket both sides lie on top of each other:
-# socket (mainboard side) on F, USB side on In2 and B, In1 empty, so there is the 1.1 mm core between them.
-# Polygons in board mm per layer: where tracks, vias and planes of a side may be.
-BARRIER = 1.0
-_top = [(1, -1), (35.5, -1), (35.5, 8), (42.9, 8), (42.9, -1), (65, -1), (65, 29), (36.7, 29), (36.7, 21.6), (29.4, 21.6), (29.4, 25.6), (1, 25.6)]
-_low = [(-1, 26.6), (30.4, 26.6), (30.4, 22.6), (35.7, 22.6), (35.7, 30), (46, 30), (46, 39), (-1, 39)]
-_isl = [(36.5, -1), (40.9, -1), (40.9, 7), (36.5, 7)]        # button SW101
-_left = lambda x: [(1, 3), (21.55, 3), (21.55, 20.6), (x, 20.6), (x, 25.6), (1, 25.6)]
-_right = [(38, 8), (42.9, 8), (42.9, -1), (65, -1), (65, 29), (37.1, 29), (37.1, 18.3), (38, 18.3)]
-_right_f = [(38, 8), (42.9, 8), (42.9, -1), (65, -1), (65, 29), (37.1, 29), (37.1, 20.6), (38, 20.6)]
-_sd = [(22.55, -1), (40.9, -1), (40.9, 7), (37, 7), (35, 8.2), (35, 12), (36.1, 13), (36.9, 13.8), (36.9, 19.6), (36.1, 19.6), (36.1, 30), (46, 30), (46, 39), (-1, 39), (-1, 26.6), (27.4, 26.6), (27.4, 19.6), (22.55, 19.6)]
-REGIONS = {
-    'USB': {'F_Cu': [_left(26.4), _right_f], 'In1_Cu': [_left(26.4), _right], 'In2_Cu': [_top], 'B_Cu': [_top]},
-    'MB': {'F_Cu': [_sd], 'In1_Cu': [_low, _isl], 'In2_Cu': [_low, _isl], 'B_Cu': [_low, _isl]},
-}
-MB_NETS = ('GND', '+3V3', 'SPI1.', 'SD.', 'CARD.SWITCH', 'FIRMWARE.UPDATE', 'SW.UPD', 'EXT.USB.', 'IN.', 'MCLK.22M', 'MCLK.24M', 'MCLK.SEL.N', 'ISO.')
-def side(net):
-    """side of a net: 'MB' or 'USB' (names with a dot at the end are prefixes)"""
-    return 'MB' if any(net == n or n[-1] == '.' and net.startswith(n) for n in MB_NETS) else 'USB'
+at('C14', 7.4, 23.4, 0, 'B')
+# park the rest outside the board until placed
+k = 0
+for p in P:
+    if p['ref'] not in PLACE:
+        at(p['ref'], 70 + (k % 8) * 5, (k // 8) * 4, 0, 'B'); k += 1
 
-# copper zones (net, layer, priority, polygon), higher priority wins.
-# In1: ground of each side. In2: supplies; below the USB high-speed pairs on B (XMOS - hub - choke - USB-B socket) ground.
-ZONES = [('GNDU', 'In1_Cu', 0, p) for p in REGIONS['USB']['In1_Cu']] + [
-    ('GND', 'In1_Cu', 0, _low),
-    ('+3V3', 'In2_Cu', 0, _low),
-    ('+3V3U', 'In2_Cu', 0, _top),
-    ('GNDU', 'In2_Cu', 5, [(20.7, 14.4), (34.0, 14.4), (36.0, 16.4), (37.1, 17.5), (38.2, 17.5), (38.2, 19.8), (37.1, 19.8), (37.1, 21.2), (27.9, 21.2), (27.9, 22.2), (22.4, 22.2), (22.4, 19.4), (20.7, 17.6)]),
-    ('GNDU', 'In2_Cu', 5, [(42.4, 11.6), (47.2, 11.6), (47.2, 17.6), (45.6, 19.2), (45.6, 25.0), (38.6, 25.0), (38.6, 21.7), (42.4, 21.7)]),
-    # XMOS core supply: under the chip between the pad rows, up to the buck converter (L1, C27)
-    ('XMOS.1V0', 'In2_Cu', 4, [(8.6, 10.0), (10.4, 10.0), (10.4, 4.6), (17.2, 4.6), (17.2, 10.0), (19.0, 10.0), (19.0, 20.6), (8.6, 20.6)]),
-    # field on F around the legs of X105
-    ('USB.SHIELD', 'F_Cu', 3, [(42.0, 0.4), (49.4, 0.4), (49.4, 4.9), (42.0, 4.9)]),
-] + [('GNDU', l, 0, p) for l in ('F_Cu', 'B_Cu') for p in REGIONS['USB'][l]] + [('GND', 'F_Cu', 0, _sd), ('GND', 'B_Cu', 0, _low)]
+# ---- copper zones (net, layer, priority, polygon in board mm); higher priority wins
+BOARD = [(-1, -1), (65, -1), (65, 40), (-1, 40)]
+ZONES = [
+    ('GND', 'In1_Cu', 0, BOARD),
+    ('+3V3', 'In2_Cu', 0, BOARD),
+    # XMOS.3V3: around the XMOS (vias of the 3.3 V pins sit outside the pad rows), the clock section bottom
+    # left (IC112/IC113) and along the top edge to the LDO IC109/C23 (x 30-36)
+    ('XMOS.3V3', 'In2_Cu', 1, [(-1, -1), (37.4, -1), (37.4, 6.2), (22.9, 6.2), (22.9, 27.0), (18.0, 27.0), (18.0, 40), (-1, 40)]),
+    # XMOS.1V0: under the chip up to between the pad rows (1.0 V vias inside, 3.3 V vias outside) and a
+    # band at the height of pins 17-20 under IC103 to the buck converter (C26/RN104, L1/C27/R11)
+    ('XMOS.1V0', 'In2_Cu', 2, [(7.9, 9.3), (39.6, 9.3), (39.6, 21.2), (34.6, 21.2), (34.6, 13.4), (19.8, 13.4), (19.8, 21.3), (7.9, 21.3)]),
+]

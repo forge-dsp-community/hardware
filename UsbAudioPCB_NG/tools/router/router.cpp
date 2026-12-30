@@ -1,4 +1,4 @@
-// Grid router for UsbAudioPCB (F, In2, B): negotiated congestion with exact clearances on a 0.05 mm grid.
+// Grid router for UsbAudioPCB_NG (F, In2, B): negotiated congestion with exact clearances on a 0.05 mm grid.
 //   g++ -O3 -march=native -o router router.cpp && ./router in.txt out.txt [stage file] [iterations] [seed]
 // Nets with a plane (GND, GNDU, +3V3, +3V3U, XMOS.1V0) are done when each pad reaches a via inside the plane.
 // Each net stays in the copper regions of its galvanic side (REGIONS in placement.py), vias where all four layers belong to it.

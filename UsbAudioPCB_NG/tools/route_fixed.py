@@ -1,6 +1,6 @@
 # Hand-laid copper: the USB high-speed pairs (all on B over the GND field of In2, no vias), the ground vias along
 # them and under the hub. Coordinates in board mm. Everything else is laid by tools/router.
-#   python3 tools/route_fixed.py UsbAudioPCB.kicad_pcb
+#   python3 tools/route_fixed.py UsbAudioPCB_NG.kicad_pcb
 import sys, math
 import pcbnew
 W = 0.25
