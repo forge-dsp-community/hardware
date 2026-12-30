@@ -8,7 +8,9 @@ from parts import P, SYMBOLS
 
 PROJ = 'UsbAudioPCB'
 SYSLIB = '/usr/share/kicad/symbols/'
-U = lambda: str(uuid.uuid4())
+_n = [0]
+def U():                      # reproducible, so that a new run changes only what really changed
+    _n[0] += 1; return str(uuid.uuid5(uuid.NAMESPACE_URL, f'forge-usbaudio/{_n[0]}'))
 G = 2.54
 
 
@@ -96,7 +98,7 @@ def pins_of(body):
 # ---------------- placement: groups in columns, shelf packing per group
 ROOT = U()
 items, nc_items, labels = [], [], []
-GROUPS = [('USB-COM, microSD, X101', 'X105'), ('XMOS, Takt, QSPI-Flash', 'IC114'), ('USB-Audio-Buchse, Versorgung XMOS', 'X102')]
+GROUPS = [('USB-COM, microSD, X101', 'X105'), ('XMOS, Takt, QSPI-Flash', 'IC114'), ('USB-Audio-Buchse, Versorgung XMOS', 'X102'), ('USB-Hub, Umschaltung Seriell (PORT)', 'IC115')]
 starts = {g[1]: i for i, g in enumerate(GROUPS)}
 group_of, cur = {}, 0
 for p in P:
@@ -131,7 +133,7 @@ def prop(k, v, x, y, hide=False):
 for p in P:
     X, Y, full, body, pins = p['_at']
     ys = [v[1] for v in pins.values()]
-    lines = [f'\t(symbol\n\t\t(lib_id "{full}")\n\t\t(at {X:.2f} {Y:.2f} 0)\n\t\t(unit 1)\n\t\t(body_style 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(in_pos_files yes)\n\t\t(dnp no)\n\t\t(uuid "{U()}")',
+    lines = [f'\t(symbol\n\t\t(lib_id "{full}")\n\t\t(at {X:.2f} {Y:.2f} 0)\n\t\t(unit 1)\n\t\t(body_style 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(in_pos_files yes)\n\t\t(dnp {'yes' if p['dnp'] else 'no'})\n\t\t(uuid "{U()}")',
              prop('Reference', p['ref'], X, Y - max(ys) - 3.5), prop('Value', p['val'], X, Y - min(ys) + 3.5),
              prop('Footprint', p['fp'], X, Y, True), prop('Datasheet', '', X, Y, True), prop('Description', '', X, Y, True)]
     if p['lcsc']: lines.append(prop('LCSC', p['lcsc'], X, Y, True))
@@ -147,8 +149,8 @@ for p in P:
         if not net:
             nc_items.append(f'\t(no_connect\n\t\t(at {x} {y})\n\t\t(uuid "{U()}")\n\t)')
             continue
-        la, j = {0: (180, 'right bottom'), 180: (0, 'left bottom'), 90: (270, 'right bottom'), 270: (90, 'left bottom')}[a]
-        labels.append(f'\t(label "{net}"\n\t\t(at {x} {y} {la})\n\t\t{eff(justify=j)}\n\t\t(uuid "{U()}")\n\t)')
+        la, j = {0: (180, 'right'), 180: (0, 'left'), 90: (270, 'right'), 270: (90, 'left')}[a]
+        labels.append(f'\t(global_label "{net}"\n\t\t(shape bidirectional)\n\t\t(at {x} {y} {la})\n\t\t{eff(justify=j)}\n\t\t(uuid "{U()}")\n\t)')
 
 # power flags on the supply nets fed from outside or through a ferrite
 flag_full, flag_body = lib_sym('power:PWR_FLAG')
@@ -159,7 +161,7 @@ for k, net in enumerate(['GND', '+3V3', 'COM.VBUS', 'AUD.VBUS', 'XMOS.5V0', 'XMO
                  + prop('Reference', f'#FLG{k + 1:02d}', x, y - 5, True) + '\n' + prop('Value', 'PWR_FLAG', x, y - 3) + '\n'
                  + prop('Footprint', '', x, y, True) + '\n' + prop('Datasheet', '', x, y, True) + '\n' + prop('Description', '', x, y, True)
                  + f'\n\t\t(pin "1"\n\t\t\t(uuid "{U()}")\n\t\t)\n\t\t(instances\n\t\t\t(project "{PROJ}"\n\t\t\t\t(path "/{ROOT}"\n\t\t\t\t\t(reference "#FLG{k + 1:02d}")\n\t\t\t\t\t(unit 1)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t)')
-    labels.append(f'\t(label "{net}"\n\t\t(at {x} {y} 0)\n\t\t{eff(justify="left bottom")}\n\t\t(uuid "{U()}")\n\t)')
+    labels.append(f'\t(global_label "{net}"\n\t\t(shape bidirectional)\n\t\t(at {x} {y} 0)\n\t\t{eff(justify="left bottom")}\n\t\t(uuid "{U()}")\n\t)')
 
 note = ('Nachbau der Forge-DSP-USB-Audio-Platine V4.0i (Original: Mark Duprau, pcbs/usb/com_audio/V40i, CC BY-NC-SA 4.0).\\n'
         'Verbindungen über Netzlabels. Abweichungen vom Original sind in tools/parts.py mit PORT markiert (hardware#3).')
