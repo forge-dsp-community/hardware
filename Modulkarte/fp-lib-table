@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "Modulkarte")(type "KiCad")(uri "${KIPRJMOD}/Modulkarte.pretty")(options "")(descr "Forge Modulkarte"))
+)
