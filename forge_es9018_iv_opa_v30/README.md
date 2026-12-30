@@ -13,7 +13,7 @@ Diese Rekonstruktion steht unter derselben Lizenz.
 
 Diese I/V-Ausgangsplatine wird in einen der 4 Steckplätze J1–J4 der AD/DA-Trägerplatine gesteckt
 (siehe `../forge_es9018_pcm4202_ad_v40`). Dort sitzt der ES9018 bzw. ES90x8.
-Die Platine wandelt zwei differentielle DAC-Stromausgänge in zwei symmetrische Spannungsausgänge um.
+Die Platine wandelt zwei differentielle DAC-Stromausgänge in zwei unsymmetrische Spannungsausgänge um: O.x− und GND liegen an der Steckzunge auf AGND.
 
 ## Schaltung (je Kanal, Kanal 2 / Kanal 1)
 
@@ -77,4 +77,4 @@ O.x− und GND liegen auf AGND.
 * C5…C8 sind im Bestückungsdruck Elko-Plätze (Plus zum 470R, quadratisches Pad Minus). Auf realen Platinen sitzt dort aber ein 0-Ω-SMD-Widerstand, die I/V-Stufen sind also DC-gekoppelt; den Gleichanteil hebt der Differenzverstärker auf. Schaltplan (Symbol R, Wert „0R (Brücke)“), Footprint `R_0R_auf_Elkoplatz_TH_P2.55` (Elko-Pads, 3D-Modell 1206) und die Generatoren (`outnaming.py`, `pcb.py`, `sch.py`, `models3d.py`) bilden das ab. Die Netze IVx±/IVx±_AC bleiben getrennt benannt.
 * Die Symbole sind generische Dual-/Quad-OpAmp-Symbole (IC-Kasten mit allen Pins in Gehäusefolge) mit den Pinfunktionen nach Datenblatt; der Wert trägt den Typ.
 * Einige SMD-Pads liegen teilweise unter dem Bestückungsdruck. Ihre Größe ist aus dem Bild geschätzt (±0,05 mm); die Pad-Mitten passen zum Kupfer.
-* Skripte und Modell liegen in `rekonstruktion/`. Neu erzeugen mit `build_out.sh V30` (ergibt die Zonen-Fassung), danach `rekonstruktion/forge_es9018_iv_opa_v30_zonen.kicad_pcb` löschen und `/usr/bin/python3 rekonstruktion/tracks.py .` ausführen; die Pfade in `build_out.sh` zeigen auf das temporäre Arbeitsverzeichnis der Sitzung.
+* Skripte und Modell liegen in `rekonstruktion/`. Neu erzeugen mit `build_out.sh V30` (ergibt die Zonen-Fassung), danach `rekonstruktion/forge_es9018_iv_opa_v30_zonen.kicad_pcb` löschen und `/usr/bin/python3 rekonstruktion/tracks.py .` ausführen. `build_out.sh` braucht in `FORGE_PCBS` den Pfad zum ausgecheckten Original-Repo und überschreibt den Projektordner; mit `DEST=<verzeichnis>` schreibt es woandershin, zum Beispiel `DEST=/tmp/probe FORGE_PCBS=~/pcbs ./build_out.sh V30`.

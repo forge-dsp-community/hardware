@@ -1,7 +1,7 @@
 """KiCad-Schaltplan + Symbolbibliothek aus model.json erzeugen (netzrichtig, Label-basiert)"""
 import sys, json, uuid, os
 OB = bool(os.environ.get('OUTBOARD'))
-S = os.environ.get('SDIR', '/tmp/claude-1000/-home-cronix--claude-spares-spare-C0uZXh/8ff8dc26-7d6e-41bb-9625-05510eb690c7/scratchpad/es/')
+S = os.path.join(os.environ.get('SDIR') or os.path.dirname(os.path.abspath(__file__)), '')
 OUT, NAME = sys.argv[1], sys.argv[2]
 LIB = os.environ.get('LIBNAME', 'forge_ad_da')
 M = json.load(open(S + 'model.json'))

@@ -2,7 +2,7 @@
 import sys, json, math, os, uuid
 import pcbnew as K
 
-S = os.environ.get('SDIR', '/tmp/claude-1000/-home-cronix--claude-spares-spare-C0uZXh/8ff8dc26-7d6e-41bb-9625-05510eb690c7/scratchpad/es/')
+S = os.path.join(os.environ.get('SDIR') or os.path.dirname(os.path.abspath(__file__)), '')
 OUT = sys.argv[1]
 NAME = sys.argv[2]
 LIB = os.environ.get('LIBNAME', 'forge_ad_da')
