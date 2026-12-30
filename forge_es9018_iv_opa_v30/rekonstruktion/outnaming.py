@@ -61,7 +61,8 @@ for ch in (1, 2):
         node = S['out']
         el = [c for c in cand if c['kind'] == 'CP_TH']
         if el:
-            give(el[0], R['Ce'][k], '0R (Brücke)')   # auf realen V30-Platinen 0-Ohm-SMD statt Elko; node = other(el[0], S['out']); nm(node, 'IV%d%s_AC' % (ch, '+-'[k]), 4)
+            give(el[0], R['Ce'][k], '0R (Brücke)')   # auf realen V30-Platinen 0-Ohm-SMD statt Elko
+            node = other(el[0], S['out']); nm(node, 'IV%d%s_AC' % (ch, '+-'[k]), 4)
             cand = [c for c in touching(node) if c['ref'] not in assign]
         tgt = D['inv'] if k == 0 else D['pos']
         for c in cand:
