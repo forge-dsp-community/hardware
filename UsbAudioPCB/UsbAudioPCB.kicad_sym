@@ -1239,7 +1239,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "CP2102N"
+	(symbol "CP2102"
 		(pin_names
 			(offset 1.016)
 		)
@@ -1254,7 +1254,7 @@
 				)
 			)
 		)
-		(property "Value" "CP2102N"
+		(property "Value" "CP2102"
 			(at 0 -30.48 0)
 			(effects
 				(font
@@ -1280,7 +1280,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Silicon Labs CP2102N-A02-GQFN28 USB to UART bridge (pin compatible with CP2102, AN976)"
+		(property "Description" "Silicon Labs CP2102 USB to UART bridge, QFN-28"
 			(at 0 0.00 0)
 			(effects
 				(font
@@ -1289,7 +1289,7 @@
 				(hide yes)
 			)
 		)
-		(symbol "CP2102N_0_1"
+		(symbol "CP2102_0_1"
 			(rectangle
 				(start -12.7 27.94)
 				(end 12.7 -27.94)
@@ -1302,11 +1302,11 @@
 				)
 			)
 		)
-		(symbol "CP2102N_1_1"
+		(symbol "CP2102_1_1"
 			(pin power_in line
 				(at -15.24 25.40 0)
 				(length 2.54)
-				(name "VREGIN"
+				(name "REGIN"
 					(effects
 				(font
 					(size 1.27 1.27)
@@ -1432,7 +1432,7 @@
 			(pin input line
 				(at 15.24 25.40 180)
 				(length 2.54)
-				(name "RSTb"
+				(name "RST"
 					(effects
 				(font
 					(size 1.27 1.27)
@@ -1648,7 +1648,7 @@
 			(pin no_connect line
 				(at 15.24 -5.08 180)
 				(length 2.54)
-				(name "GPIO/CHR.13"
+				(name "NC"
 					(effects
 				(font
 					(size 1.27 1.27)
@@ -1666,7 +1666,7 @@
 			(pin no_connect line
 				(at 15.24 -7.62 180)
 				(length 2.54)
-				(name "GPIO/CHR.14"
+				(name "NC"
 					(effects
 				(font
 					(size 1.27 1.27)
@@ -1684,7 +1684,7 @@
 			(pin no_connect line
 				(at 15.24 -10.16 180)
 				(length 2.54)
-				(name "GPIO/CHR.15"
+				(name "NC"
 					(effects
 				(font
 					(size 1.27 1.27)
@@ -1702,7 +1702,7 @@
 			(pin no_connect line
 				(at 15.24 -12.70 180)
 				(length 2.54)
-				(name "GPIO/CHR.16"
+				(name "NC"
 					(effects
 				(font
 					(size 1.27 1.27)
@@ -1720,7 +1720,7 @@
 			(pin no_connect line
 				(at 15.24 -15.24 180)
 				(length 2.54)
-				(name "GPIO/CHR.17"
+				(name "NC"
 					(effects
 				(font
 					(size 1.27 1.27)
@@ -1738,7 +1738,7 @@
 			(pin no_connect line
 				(at 15.24 -17.78 180)
 				(length 2.54)
-				(name "GPIO/CHR.18"
+				(name "NC"
 					(effects
 				(font
 					(size 1.27 1.27)
@@ -1756,7 +1756,7 @@
 			(pin no_connect line
 				(at 15.24 -20.32 180)
 				(length 2.54)
-				(name "GPIO/CHR.19"
+				(name "NC"
 					(effects
 				(font
 					(size 1.27 1.27)
@@ -1774,7 +1774,7 @@
 			(pin no_connect line
 				(at 15.24 -22.86 180)
 				(length 2.54)
-				(name "GPIO/CHR.20"
+				(name "NC"
 					(effects
 				(font
 					(size 1.27 1.27)
@@ -1792,7 +1792,7 @@
 			(pin no_connect line
 				(at 15.24 -25.40 180)
 				(length 2.54)
-				(name "GPIO/CHR.21"
+				(name "NC"
 					(effects
 				(font
 					(size 1.27 1.27)
@@ -1810,271 +1810,6 @@
 			(pin no_connect line
 				(at 15.24 -27.94 180)
 				(length 2.54)
-				(name "GPIO/CHR.22"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "22"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
-	(symbol "USB2422"
-		(pin_names
-			(offset 1.016)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(property "Reference" "U"
-			(at 0 20.32 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "USB2422"
-			(at 0 -20.32 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Microchip USB2422 2-port USB 2.0 hub, SQFN-24 4x4 (strap configuration)"
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(symbol "USB2422_0_1"
-			(rectangle
-				(start -20.32 17.78)
-				(end 20.32 -17.78)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type background)
-				)
-			)
-		)
-		(symbol "USB2422_1_1"
-			(pin bidirectional line
-				(at -22.86 15.24 0)
-				(length 2.54)
-				(name "USBDP_UP"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "20"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin bidirectional line
-				(at -22.86 12.70 0)
-				(length 2.54)
-				(name "USBDM_UP"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "19"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at -22.86 10.16 0)
-				(length 2.54)
-				(name "VBUS_DET"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "16"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at -22.86 7.62 0)
-				(length 2.54)
-				(name "XTALIN"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "22"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin output line
-				(at -22.86 5.08 0)
-				(length 2.54)
-				(name "XTALOUT"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "21"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin passive line
-				(at -22.86 2.54 0)
-				(length 2.54)
-				(name "RBIAS"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "24"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at -22.86 0.00 0)
-				(length 2.54)
-				(name "RESET_N"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "15"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin bidirectional line
-				(at -22.86 -2.54 0)
-				(length 2.54)
-				(name "SMBCLK/CFG_SEL"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "14"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin bidirectional line
-				(at -22.86 -5.08 0)
-				(length 2.54)
-				(name "SMBDATA/NON_REM1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "13"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin bidirectional line
-				(at -22.86 -7.62 0)
-				(length 2.54)
-				(name "SUSP_IND/NON_REM0"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "17"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin no_connect line
-				(at -22.86 -10.16 0)
-				(length 2.54)
 				(name "NC"
 					(effects
 				(font
@@ -2082,506 +1817,7 @@
 				)
 			)
 				)
-				(number "6"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin power_in line
-				(at -22.86 -12.70 0)
-				(length 2.54)
-				(name "VSS"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "25"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin bidirectional line
-				(at 22.86 15.24 180)
-				(length 2.54)
-				(name "USBDP_DN1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "3"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin bidirectional line
-				(at 22.86 12.70 180)
-				(length 2.54)
-				(name "USBDM_DN1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin bidirectional line
-				(at 22.86 10.16 180)
-				(length 2.54)
-				(name "USBDP_DN2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "5"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin bidirectional line
-				(at 22.86 7.62 180)
-				(length 2.54)
-				(name "USBDM_DN2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "4"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin output line
-				(at 22.86 5.08 180)
-				(length 2.54)
-				(name "PRTPWR1/BC_EN1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "7"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at 22.86 2.54 180)
-				(length 2.54)
-				(name "OCS1_N"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "8"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin output line
-				(at 22.86 0.00 180)
-				(length 2.54)
-				(name "PRTPWR2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "11"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at 22.86 -2.54 180)
-				(length 2.54)
-				(name "OCS2_N"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "12"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin power_in line
-				(at 22.86 -5.08 180)
-				(length 2.54)
-				(name "VDD33.1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin power_in line
-				(at 22.86 -7.62 180)
-				(length 2.54)
-				(name "VDD33.2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "9"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin power_in line
-				(at 22.86 -10.16 180)
-				(length 2.54)
-				(name "VDD33.3"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "18"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin passive line
-				(at 22.86 -12.70 180)
-				(length 2.54)
-				(name "CRFILT"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "10"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin passive line
-				(at 22.86 -15.24 180)
-				(length 2.54)
-				(name "PLLFILT"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "23"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
-	(symbol "TS3USB221A"
-		(pin_names
-			(offset 1.016)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(property "Reference" "U"
-			(at 0 10.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TS3USB221A"
-			(at 0 -10.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "TI TS3USB221A USB 2.0 1:2 switch, UQFN-10 (S=L: D=1D, S=H: D=2D)"
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(symbol "TS3USB221A_0_1"
-			(rectangle
-				(start -7.62 7.62)
-				(end 7.62 -7.62)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type background)
-				)
-			)
-		)
-		(symbol "TS3USB221A_1_1"
-			(pin bidirectional line
-				(at -10.16 5.08 0)
-				(length 2.54)
-				(name "D+"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "8"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin bidirectional line
-				(at -10.16 2.54 0)
-				(length 2.54)
-				(name "D-"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "7"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at -10.16 0.00 0)
-				(length 2.54)
-				(name "S"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "9"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at -10.16 -2.54 0)
-				(length 2.54)
-				(name "~{OE}"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "6"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin power_in line
-				(at -10.16 -5.08 0)
-				(length 2.54)
-				(name "GND"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "5"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin bidirectional line
-				(at 10.16 5.08 180)
-				(length 2.54)
-				(name "1D+"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin bidirectional line
-				(at 10.16 2.54 180)
-				(length 2.54)
-				(name "1D-"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin bidirectional line
-				(at 10.16 0.00 180)
-				(length 2.54)
-				(name "2D+"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "3"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin bidirectional line
-				(at 10.16 -2.54 180)
-				(length 2.54)
-				(name "2D-"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "4"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin power_in line
-				(at 10.16 -5.08 180)
-				(length 2.54)
-				(name "VCC"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "10"
+				(number "22"
 					(effects
 				(font
 					(size 1.27 1.27)
@@ -3755,6 +2991,163 @@
 		)
 		(embedded_fonts no)
 	)
+	(symbol "TLV70233"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 7.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "TLV70233"
+			(at 0 -7.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0.00 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0.00 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "TI TLV70233 300 mA LDO 3.3 V, SOT-23-5"
+			(at 0 0.00 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "TLV70233_0_1"
+			(rectangle
+				(start -7.62 5.08)
+				(end 7.62 -5.08)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+		)
+		(symbol "TLV70233_1_1"
+			(pin power_in line
+				(at -10.16 2.54 0)
+				(length 2.54)
+				(name "IN"
+					(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+				)
+				(number "1"
+					(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+				)
+			)
+			(pin input line
+				(at -10.16 0.00 0)
+				(length 2.54)
+				(name "EN"
+					(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+				)
+				(number "3"
+					(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+				)
+			)
+			(pin power_in line
+				(at -10.16 -2.54 0)
+				(length 2.54)
+				(name "GND"
+					(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+				)
+				(number "2"
+					(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+				)
+			)
+			(pin power_out line
+				(at 10.16 2.54 180)
+				(length 2.54)
+				(name "OUT"
+					(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+				)
+				(number "5"
+					(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+				)
+			)
+			(pin no_connect line
+				(at 10.16 0.00 180)
+				(length 2.54)
+				(name "NC"
+					(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+				)
+				(number "4"
+					(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 	(symbol "STM1061"
 		(pin_names
 			(offset 1.016)
@@ -4545,7 +3938,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Micro USB B, bottom mount"
+		(property "Description" "Molex 47346-1001 micro USB B, bottom mount with flange"
 			(at 0 0.00 0)
 			(effects
 				(font
@@ -5101,145 +4494,6 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "CMC_2012"
-		(pin_names
-			(offset 1.016)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(property "Reference" "U"
-			(at 0 5.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "CMC_2012"
-			(at 0 -5.08 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Common-mode choke 2012 (0805), windings 1-4 and 2-3"
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(symbol "CMC_2012_0_1"
-			(rectangle
-				(start -7.62 2.54)
-				(end 7.62 -2.54)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type background)
-				)
-			)
-		)
-		(symbol "CMC_2012_1_1"
-			(pin passive line
-				(at -10.16 0.00 0)
-				(length 2.54)
-				(name "A.1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin passive line
-				(at -10.16 -2.54 0)
-				(length 2.54)
-				(name "B.1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin passive line
-				(at 10.16 0.00 180)
-				(length 2.54)
-				(name "A.2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "4"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin passive line
-				(at 10.16 -2.54 180)
-				(length 2.54)
-				(name "B.2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "3"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
 	(symbol "UFL"
 		(pin_names
 			(offset 1.016)
@@ -5454,1614 +4708,6 @@
 			)
 				)
 				(number "MP"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
-	(symbol "ISO7741"
-		(pin_names
-			(offset 1.016)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(property "Reference" "U"
-			(at 0 15.24 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "ISO7741"
-			(at 0 -15.24 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "TI ISO7741 digital isolator 3/1, default high, SSOP-16 (DBQ)"
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(symbol "ISO7741_0_1"
-			(rectangle
-				(start -7.62 12.70)
-				(end 7.62 -12.70)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type background)
-				)
-			)
-		)
-		(symbol "ISO7741_1_1"
-			(pin power_in line
-				(at -10.16 10.16 0)
-				(length 2.54)
-				(name "VCC1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at -10.16 7.62 0)
-				(length 2.54)
-				(name "INA"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "3"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at -10.16 5.08 0)
-				(length 2.54)
-				(name "INB"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "4"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at -10.16 2.54 0)
-				(length 2.54)
-				(name "INC"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "5"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin tri_state line
-				(at -10.16 0.00 0)
-				(length 2.54)
-				(name "OUTD"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "6"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at -10.16 -2.54 0)
-				(length 2.54)
-				(name "EN1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "7"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin power_in line
-				(at -10.16 -5.08 0)
-				(length 2.54)
-				(name "GND1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin passive line
-				(at -10.16 -7.62 0)
-				(length 2.54)
-				(name "GND1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "8"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin power_in line
-				(at 10.16 10.16 180)
-				(length 2.54)
-				(name "VCC2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "16"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin tri_state line
-				(at 10.16 7.62 180)
-				(length 2.54)
-				(name "OUTA"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "14"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin tri_state line
-				(at 10.16 5.08 180)
-				(length 2.54)
-				(name "OUTB"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "13"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin tri_state line
-				(at 10.16 2.54 180)
-				(length 2.54)
-				(name "OUTC"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "12"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at 10.16 0.00 180)
-				(length 2.54)
-				(name "IND"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "11"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at 10.16 -2.54 180)
-				(length 2.54)
-				(name "EN2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "10"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin power_in line
-				(at 10.16 -5.08 180)
-				(length 2.54)
-				(name "GND2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "9"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin passive line
-				(at 10.16 -7.62 180)
-				(length 2.54)
-				(name "GND2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "15"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
-	(symbol "ISO7742"
-		(pin_names
-			(offset 1.016)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(property "Reference" "U"
-			(at 0 15.24 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "ISO7742"
-			(at 0 -15.24 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "TI ISO7742 digital isolator 2/2, default high, SSOP-16 (DBQ)"
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(symbol "ISO7742_0_1"
-			(rectangle
-				(start -7.62 12.70)
-				(end 7.62 -12.70)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type background)
-				)
-			)
-		)
-		(symbol "ISO7742_1_1"
-			(pin power_in line
-				(at -10.16 10.16 0)
-				(length 2.54)
-				(name "VCC1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at -10.16 7.62 0)
-				(length 2.54)
-				(name "INA"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "3"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at -10.16 5.08 0)
-				(length 2.54)
-				(name "INB"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "4"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin tri_state line
-				(at -10.16 2.54 0)
-				(length 2.54)
-				(name "OUTC"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "5"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin tri_state line
-				(at -10.16 0.00 0)
-				(length 2.54)
-				(name "OUTD"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "6"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at -10.16 -2.54 0)
-				(length 2.54)
-				(name "EN1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "7"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin power_in line
-				(at -10.16 -5.08 0)
-				(length 2.54)
-				(name "GND1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin passive line
-				(at -10.16 -7.62 0)
-				(length 2.54)
-				(name "GND1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "8"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin power_in line
-				(at 10.16 10.16 180)
-				(length 2.54)
-				(name "VCC2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "16"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin tri_state line
-				(at 10.16 7.62 180)
-				(length 2.54)
-				(name "OUTA"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "14"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin tri_state line
-				(at 10.16 5.08 180)
-				(length 2.54)
-				(name "OUTB"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "13"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at 10.16 2.54 180)
-				(length 2.54)
-				(name "INC"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "12"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at 10.16 0.00 180)
-				(length 2.54)
-				(name "IND"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "11"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at 10.16 -2.54 180)
-				(length 2.54)
-				(name "EN2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "10"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin power_in line
-				(at 10.16 -5.08 180)
-				(length 2.54)
-				(name "GND2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "9"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin passive line
-				(at 10.16 -7.62 180)
-				(length 2.54)
-				(name "GND2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "15"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
-	(symbol "ISO7761"
-		(pin_names
-			(offset 1.016)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(property "Reference" "U"
-			(at 0 15.24 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "ISO7761"
-			(at 0 -15.24 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "TI ISO7761 digital isolator 5/1, default high, SSOP-16 (DBQ)"
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(symbol "ISO7761_0_1"
-			(rectangle
-				(start -7.62 12.70)
-				(end 7.62 -12.70)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type background)
-				)
-			)
-		)
-		(symbol "ISO7761_1_1"
-			(pin power_in line
-				(at -10.16 10.16 0)
-				(length 2.54)
-				(name "VCC1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at -10.16 7.62 0)
-				(length 2.54)
-				(name "INA"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at -10.16 5.08 0)
-				(length 2.54)
-				(name "INB"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "3"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at -10.16 2.54 0)
-				(length 2.54)
-				(name "INC"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "4"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at -10.16 0.00 0)
-				(length 2.54)
-				(name "IND"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "5"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at -10.16 -2.54 0)
-				(length 2.54)
-				(name "INE"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "6"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin output line
-				(at -10.16 -5.08 0)
-				(length 2.54)
-				(name "OUTF"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "7"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin power_in line
-				(at -10.16 -7.62 0)
-				(length 2.54)
-				(name "GND1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "8"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin power_in line
-				(at 10.16 10.16 180)
-				(length 2.54)
-				(name "VCC2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "16"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin output line
-				(at 10.16 7.62 180)
-				(length 2.54)
-				(name "OUTA"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "15"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin output line
-				(at 10.16 5.08 180)
-				(length 2.54)
-				(name "OUTB"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "14"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin output line
-				(at 10.16 2.54 180)
-				(length 2.54)
-				(name "OUTC"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "13"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin output line
-				(at 10.16 0.00 180)
-				(length 2.54)
-				(name "OUTD"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "12"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin output line
-				(at 10.16 -2.54 180)
-				(length 2.54)
-				(name "OUTE"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "11"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at 10.16 -5.08 180)
-				(length 2.54)
-				(name "INF"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "10"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin power_in line
-				(at 10.16 -7.62 180)
-				(length 2.54)
-				(name "GND2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "9"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
-	(symbol "TPS2116"
-		(pin_names
-			(offset 1.016)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(property "Reference" "U"
-			(at 0 10.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TPS2116"
-			(at 0 -10.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "TI TPS2116 power multiplexer with reverse current blocking, SOT-583"
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(symbol "TPS2116_0_1"
-			(rectangle
-				(start -7.62 7.62)
-				(end 7.62 -7.62)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type background)
-				)
-			)
-		)
-		(symbol "TPS2116_1_1"
-			(pin power_in line
-				(at -10.16 5.08 0)
-				(length 2.54)
-				(name "VIN1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "3"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin power_in line
-				(at -10.16 2.54 0)
-				(length 2.54)
-				(name "VIN2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "6"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at -10.16 0.00 0)
-				(length 2.54)
-				(name "MODE"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "5"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at -10.16 -2.54 0)
-				(length 2.54)
-				(name "PR1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "4"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin power_in line
-				(at -10.16 -5.08 0)
-				(length 2.54)
-				(name "GND"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin power_out line
-				(at 10.16 5.08 180)
-				(length 2.54)
-				(name "VOUT"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin passive line
-				(at 10.16 2.54 180)
-				(length 2.54)
-				(name "VOUT"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "7"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin open_collector line
-				(at 10.16 0.00 180)
-				(length 2.54)
-				(name "ST"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "8"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
-	(symbol "SN74LVC2G06"
-		(pin_names
-			(offset 1.016)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(property "Reference" "U"
-			(at 0 7.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SN74LVC2G06"
-			(at 0 -7.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Dual inverter, open drain, SC70-6"
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(symbol "SN74LVC2G06_0_1"
-			(rectangle
-				(start -7.62 5.08)
-				(end 7.62 -5.08)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type background)
-				)
-			)
-		)
-		(symbol "SN74LVC2G06_1_1"
-			(pin input line
-				(at -10.16 2.54 0)
-				(length 2.54)
-				(name "1A"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at -10.16 0.00 0)
-				(length 2.54)
-				(name "2A"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "3"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin power_in line
-				(at -10.16 -2.54 0)
-				(length 2.54)
-				(name "GND"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin open_collector line
-				(at 10.16 2.54 180)
-				(length 2.54)
-				(name "1Y"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "6"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin open_collector line
-				(at 10.16 0.00 180)
-				(length 2.54)
-				(name "2Y"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "4"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin power_in line
-				(at 10.16 -2.54 180)
-				(length 2.54)
-				(name "VCC"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "5"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-		)
-		(embedded_fonts no)
-	)
-	(symbol "SN74LVC1G126"
-		(pin_names
-			(offset 1.016)
-		)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(property "Reference" "U"
-			(at 0 7.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SN74LVC1G126"
-			(at 0 -7.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Single buffer, active-high OE, SOT-23-5"
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(symbol "SN74LVC1G126_0_1"
-			(rectangle
-				(start -7.62 5.08)
-				(end 7.62 -5.08)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type background)
-				)
-			)
-		)
-		(symbol "SN74LVC1G126_1_1"
-			(pin input line
-				(at -10.16 2.54 0)
-				(length 2.54)
-				(name "OE"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin input line
-				(at -10.16 0.00 0)
-				(length 2.54)
-				(name "A"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "2"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin power_in line
-				(at -10.16 -2.54 0)
-				(length 2.54)
-				(name "GND"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "3"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin tri_state line
-				(at 10.16 2.54 180)
-				(length 2.54)
-				(name "Y"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "4"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
-			(pin power_in line
-				(at 10.16 0.00 180)
-				(length 2.54)
-				(name "VCC"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "5"
 					(effects
 				(font
 					(size 1.27 1.27)

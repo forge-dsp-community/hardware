@@ -1,10 +1,10 @@
 #!/bin/sh
-# Builds schematic and board from the Python sources, run in UsbAudioPCB/ with pcbnew-Python and kicad-cli of KiCad 10.
+# Builds schematic and board from the Python sources, run in UsbAudioPCB_NG/ with pcbnew-Python and kicad-cli of KiCad 10.
 #   tools/build.sh                 uses the stored router result (tools/router/result.txt)
 #   ROUTE="<seed mainboard side> <seed USB side>" tools/build.sh
 #                                  routes again (needs g++, about 1 min; gives another solution than the stored one, not every seed is complete)
 set -e
-PY=${PY:-/usr/bin/python3}; B=UsbAudioPCB; T=$(mktemp -d)
+PY=${PY:-/usr/bin/python3}; B=UsbAudioPCB_NG; T=$(mktemp -d)
 $PY tools/gen_sch.py
 $PY tools/gen_pcb.py
 $PY tools/route_fixed.py $B.kicad_pcb
