@@ -4,7 +4,7 @@ Hardware-Erweiterungen für Forge DSP 96ELN/96ELN-3/96LN und ETON CORE D8, entwo
 
 | Ordner | Inhalt | Issue |
 |---|---|---|
-| [`ExtensionPCB/`](ExtensionPCB) | Aufsatzplatine an Position 1 über X-EXT_AUDIO: Modulsteckplatz als Platinenrandstecker Samtec MEC1-120-02-F-D-EM2 (38 Kontakte, Module als 1,6-mm-Steckkarte), U.FL für S/PDIF, liegende FFC-Buchse für X105 (SPI), Lötpad für 12 V vom Meanwell-Netzteil, über Ferrit und Elko gefiltert als VAUX an Kontakt 39/40 | [#1](https://github.com/forge-dsp-community/hardware/issues/1) |
+| [`ExtensionPCB/`](ExtensionPCB) | Aufsatzplatine an Position 1 über X-EXT_AUDIO: Modulsteckplatz als Platinenrandstecker Samtec MEC1-120-02-F-D-EM2 (38 Kontakte, Module als 1,6-mm-Steckkarte), U.FL für S/PDIF, liegende FFC-Buchse für X105 (SPI), Lötpad für 12 V vom Meanwell-Netzteil, abgesichert (PTC, TVS) und über Ferrit und Elko gefiltert als VAUX an Kontakt 39/40 | [#1](https://github.com/forge-dsp-community/hardware/issues/1) |
 | [`UsbAudioPCB/`](UsbAudioPCB) | Nachbau der USB-Audio/COM-Platine V4.0i des Originals: XMOS XU208 (USB-Audio, I²S/S/PDIF an X104), CP2102 (USB-COM), microSD, QSPI-Flash, Stecker X101/X104 zum Mainboard. Neu: Aussparung über X-PDI für einen Dupont-Stecker. Erzeugt aus `tools/` | [#3](https://github.com/forge-dsp-community/hardware/issues/3) |
 | [`forge_es9018_iv_opa_v30/`](forge_es9018_iv_opa_v30) | KiCad-Rekonstruktion der I/V-Ausgangsplatine V3.0 (96ELN) des Originals aus den Eagle-Renderings: LME49740 (I/V-Wandler) und LME49720 (Differenzverstärker), steckt in J1–J4 der [AD/DA-Trägerplatine](forge_es9018_pcm4202_ad_v40). Netzliste, Platine mit Leiterbahnen, lesbarer Schaltplan | – |
 | [`forge_es9018_pcm4202_ad_v40/`](forge_es9018_pcm4202_ad_v40) | KiCad-Rekonstruktion der AD/DA-Trägerplatine V4.0 (96ELN, CORE D8) aus Eagle- und Gerber-Bildern: 3× PCM4202 (ADC), ES9018 (8-Kanal-DAC), PCA9554. **Unfertiger Zwischenstand:** 6 offene Verbindungen, viele Werte unbekannt | – |
@@ -33,6 +33,28 @@ CAN über MCP2515 ([firmware#73](https://github.com/forge-dsp-community/firmware
 Seite F zeigt zum Mainboard und trägt wie im Original nur microSD-Halter und USB-B-Buchse an der Kante, alle anderen
 Bauteile sitzen auf B, die Stiftleisten X101/X104 stecken von B durch die Platine ins Mainboard. Bei der USB-Audio-Platine fehlen noch die Modelle von USB-B-Buchse,
 microSD-Halter und Taster.
+
+## ExtensionPCB: Einbau und Anschlüsse
+
+![Lage der ExtensionPCB auf der Grundplatine V4.0](ExtensionPCB/images/ExtensionPCB-lage.png)
+
+- **Lage:** um 180° gedreht über Position 1, Seite F oben, Modulstecker zur Gehäuseseite. J4 sitzt genau auf dem GND-Lötpad der Grundplatine
+  (links die Grundplatine V4.0, rechts mit der ExtensionPCB darüber; Bild der Grundplatine: Mark Duprau, CC BY-NC-SA 4.0).
+- **J1:** Pin n = Pin n von X-EXT_AUDIO (1 = GND, 2 = 3V3). Die Stiftleiste sitzt auf Seite B.
+- **J5 zu X105 (FFC, 16-polig, 0,5 mm):** Pin n = Pin n. J5 hat die Kontakte unten, also zeigen die blanken Kontakte des Kabels zur Platine.
+  In X105 (stehend) zeigen sie von der Verriegelungsklappe weg. Liegt das Kabel ohne Verdrehen von J5 zu X105, gilt:
+
+  | Klappe von X105 zeigt | Kabel |
+  |---|---|
+  | von Position 1 weg | Kontakte an beiden Enden auf derselben Seite (Typ A) |
+  | zu Position 1 hin | Kontakte an den Enden auf verschiedenen Seiten (Typ D) |
+
+  Welche Seite stimmt, ist am Gerät noch nicht nachgesehen ([#7](https://github.com/forge-dsp-community/hardware/issues/7)).
+  J5.1 und J5.16 sind nicht angeschlossen, damit ein gedrehtes Kabel 3V3 nicht mit GND verbindet. Die 3V3 kommt über J1.
+- **J6 (12 V vom Meanwell):** Sicherung F1 (PTC, 0,5 A Haltestrom), D1 (SMAJ16A) gegen Spitzen und Verpolung, dann FB1 und C1.
+  Bei 70 °C hält F1 nur noch grob 0,3 A, ein Modul sollte also darunter bleiben.
+- **Fertigungsdaten:** `ExtensionPCB/fab.sh` erzeugt Gerber, Bohrdaten, Bestückung und Stückliste nach `fab/ExtensionPCB-<commit>/`.
+  Der Ordner ist nicht eingecheckt, die Daten vor jeder Bestellung neu erzeugen.
 
 ## USB-Audio-Platine erzeugen
 
