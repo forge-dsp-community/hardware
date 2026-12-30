@@ -32,7 +32,7 @@ CAN über MCP2515 ([firmware#73](https://github.com/forge-dsp-community/firmware
 | I/V-Ausgang V3.0 | ![V3.0 Seite F](forge_es9018_iv_opa_v30/images/forge_es9018_iv_opa_v30-3d-top.png) | ![V3.0 Seite B](forge_es9018_iv_opa_v30/images/forge_es9018_iv_opa_v30-3d-bottom.png) |
 | AD/DA-Träger V4.0 (unfertig) | ![AD/DA V4.0 Seite F](forge_es9018_pcm4202_ad_v40/images/forge_es9018_pcm4202_ad_v40-3d-top.png) | ![AD/DA V4.0 Seite B](forge_es9018_pcm4202_ad_v40/images/forge_es9018_pcm4202_ad_v40-3d-bottom.png) |
 
-3D-Renderings aus KiCad (`kicad-cli pcb render`). Beide USB-Audio-Platinen sitzen im Forge mit **Seite B nach oben**:
+3D-Renderings aus KiCad, alle im selben Blickwinkel (`kicad-cli pcb render --rotate '-35,0,±30' --zoom 0.9`, + für Seite F, − für Seite B). Beide USB-Audio-Platinen sitzen im Forge mit **Seite B nach oben**:
 Seite F zeigt zum Mainboard, die Stiftleisten X101/X104 stecken von B durch die Platine ins Mainboard. Der Originalnachbau trägt auf F nur microSD-Halter
 und USB-B-Buchse, die UsbAudioPCB_NG dazu einen Teil der kleinen Bauteile. Beim Originalnachbau fehlen im Bild USB-B-Buchse, microSD-Halter und Taster,
 weil die KiCad-Bibliothek dafür keine Modelle hat.
@@ -129,6 +129,7 @@ Schaltplan und Platine entstehen aus Python-Skripten, Änderungen also dort mach
 | `gen_sch.py`, `gen_pcb.py` | erzeugen Schaltplan und Platine |
 | `route_fixed.py` | von Hand gelegte Leitungen: USB-Paare, Quarz und Versorgung am Hub |
 | `router/` | Raster-Router (0,05 mm) für alle übrigen Netze, `result.txt` ist das geprüfte Ergebnis. Neu routen ergibt eine andere Lösung |
+| `render.sh` | Bilder in `images/`, gleicher Blickwinkel wie bei den anderen Platinen |
 | `models3d.py` | vereinfachte 3D-Körper für `3d/` (braucht `cadquery`) |
 
 ## Anschlüsse der Grundplatine
