@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "Modulkarte")(type "KiCad")(uri "${KIPRJMOD}/Modulkarte.kicad_sym")(options "")(descr "Forge Modulkarte"))
+)
