@@ -51,6 +51,7 @@ for q in J['tracks']: i = pn.PCB_TRACK(b); i.SetStart(P(*q['a'])); i.SetEnd(P(*q
 for pr, z in enumerate(sorted(J['zones'], key=lambda z: -z['area'])):
     i = pn.ZONE(b); i.SetLayer(LN[z['layer']]); i.SetNet(net(nn(z['net']))); i.SetAssignedPriority(pr); i.SetLocalClearance(mm(max(.15, CLR))); i.SetMinThickness(mm(.15))
     i.SetThermalReliefGap(mm(.15)); i.SetThermalReliefSpokeWidth(mm(.3)); i.SetPadConnection(pn.ZONE_CONNECTION_THERMAL); i.SetIslandRemovalMode(pn.ISLAND_REMOVAL_MODE_ALWAYS)
+    if z['net'].startswith('N$'): i.SetIslandRemovalMode(pn.ISLAND_REMOVAL_MODE_NEVER)      # freies Kupfer des Originals
     i.SetZoneName('%s_%s_%d' % (z['net'], z['layer'].split('.')[0], pr)); o = i.Outline(); o.NewOutline()
     for x, y in z['pts']: o.Append(P(x, y))
     for h in z.get('holes', ()):
@@ -75,9 +76,10 @@ class Silk:
         a = (x - w / 2, y - h / 2, x + w / 2, y + h / 2); e = .25
         if any(a[0] < o[2] and a[2] > o[0] and a[1] < o[3] and a[3] > o[1] for o in s.occ): return False
         if s.strict and any(a[0] < o[2] and a[2] > o[0] and a[1] < o[3] and a[3] > o[1] for o in s.body): return False
-        return all(inside(B.OUTLINE, X, Y) for X in (a[0] - e, x, a[2] + e) for Y in (a[1] - e, y, a[3] + e))
+        N = lambda u, v: [u - e + (v - u + 2 * e) * i / k for k in [2 * int((v - u) / 1.6 + 1)] for i in range(k + 1)]
+        return all(inside(B.OUTLINE, X, Y) for X in N(a[0], a[2]) for Y in N(a[1], a[3]))
     def text(s, txt, cx, cy, size, rng, item=None, rots=(0, 90)):
-        w0, h0 = .93 * size * max(map(len, txt.split('\n'))) + .05, size * (1.25 + 1.62 * txt.count('\n')); c = []; g = .2; N = int(rng / g)
+        w0, h0 = getattr(B, 'SILKW', .93) * size * max(map(len, txt.split('\n'))) + .05, size * (1.25 + 1.62 * txt.count('\n')); c = []; g = .2; N = int(rng / g)
         for rot in rots:
             w, h = (w0, h0) if rot == 0 else (h0, w0)
             c += [(math.hypot(i, j) * g + (.3 if rot else 0), rot, i * g, j * g, w, h) for i in range(-N, N + 1) for j in range(-N, N + 1) if math.hypot(i, j) * g <= rng]
@@ -94,7 +96,8 @@ for q in getattr(B, 'TEXTS', ()):
     if not SK[q[0]].text(*q[1:5], q[5] if len(q) > 5 else 6, rots=(0,) if '\n' in q[1] else (0, 90)): print('Text ohne Platz', q[1])
 for p in sorted(B.PARTS, key=lambda p: -len(p['nets'])):
     if p['fp'] in getattr(B, 'NOREF', ()): FP[p['ref']].Reference().SetVisible(False); continue
-    S_ = SK[p['side']]; q = FP[p['ref']].GetBoundingBox(False); cx, cy = q.GetCenter().x / 1e6 - off, q.GetCenter().y / 1e6 - off
-    if not any(setattr(S_, 'strict', k) or S_.text(p['ref'], cx, cy, z, g, FP[p['ref']].Reference()) for k, z, g in ((1, .8, 3.0), (1, .6, 3.0), (1, .5, 3.2), (0, .6, 2.8), (0, .5, 3.4))): miss.append(p['ref'])
+    S_ = SK[p['side']]; q = FP[p['ref']].GetBoundingBox(False); R_ = 2.5 + max(q.GetWidth(), q.GetHeight()) / 2e6; cx, cy = q.GetCenter().x / 1e6 - off, q.GetCenter().y / 1e6 - off
+    if not any(setattr(S_, 'strict', k) or S_.text(p['ref'], cx, cy, z, g, FP[p['ref']].Reference()) for k, z, g in ((1, .8, 3.0), (1, .6, 3.0), (1, .5, 3.2), (0, .6, 2.8), (0, .5, 3.4), (1, .8, R_), (1, .6, R_), (0, .6, R_))): miss.append(p['ref'])
 print('Bezeichner ohne Platz im Druck:', len(miss), miss)
 pn.ZONE_FILLER(b).Fill(b.Zones()); pn.SaveBoard(f, b); print('Netze', len(NET), 'Bauteile', len(FP))
+if B.SIZE[0] > 180 or B.SIZE[1] > 100: s = open(f).read(); open(f, 'w').write(s.replace('(paper "A4")', '(paper "A3")', 1))

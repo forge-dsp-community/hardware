@@ -1,5 +1,5 @@
 """Footprints der Nachbauten. Lokale Koordinaten = Bauteilansicht (x rechts, y unten), Raster wie auf den Originalplatinen."""
-import os
+import math, os, re
 M3D = '${KICAD10_3DMODEL_DIR}/'
 FPS = {}
 def pad(num, x, y, w, h, kind='smd', drill=0.0, shape='roundrect', rr=0.12): return dict(num=str(num), x=round(x, 4), y=round(y, 4), w=w, h=h, kind=kind, drill=drill, shape=shape, rr=rr)
@@ -34,6 +34,15 @@ F('U.FL', [pad(1, 1.525, 0, 1.05, 1.0, shape='rect'), pad(2, 0, -1.475, 2.2, 1.0
 def line(l, a, b, w=.12): return '\t(fp_line (start %g %g) (end %g %g) (stroke (width %g) (type solid)) (layer "%s"))\n' % (*a, *b, w, l)
 def box(l, x0, y0, x1, y1, w=.12): return ''.join(line(l, *s, w) for s in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))))
 def circ(l, x, y, r, w=.12, fill='no'): return '\t(fp_circle (center %g %g) (end %g %g) (stroke (width %g) (type solid)) (fill %s) (layer "%s"))\n' % (x, y, x + r, y, w, fill, l)
+def frei(m, ps):
+    """Linie im Bestückungsdruck um die eigenen Pads herum unterbrechen"""
+    ax, ay, bx, by, w = map(float, m.groups()); n = max(1, int(math.hypot(bx - ax, by - ay) / .02)); q = []
+    hit = lambda x, y: any(abs(x - p['x']) < p['w'] / 2 + w / 2 + .06 and abs(y - p['y']) < p['h'] / 2 + w / 2 + .06 for p in ps)
+    k = [i for i in range(n + 1) if not hit(ax + (bx - ax) * i / n, ay + (by - ay) * i / n)]
+    if len(k) == n + 1: return m.group(0)
+    for i in k: q[-1].append(i) if q and q[-1][-1] == i - 1 else q.append([i])
+    c = lambda i: (round(ax + (bx - ax) * i / n, 3), round(ay + (by - ay) * i / n, 3))
+    return ''.join(line('F.SilkS', c(j[0]), c(j[-1]), w) for j in q if len(j) * .02 > .25)
 def text(name, f):
     ps = f['pads']; x0, y0, x1, y1 = min(p['x'] - p['w'] / 2 for p in ps), min(p['y'] - p['h'] / 2 for p in ps), max(p['x'] + p['w'] / 2 for p in ps), max(p['y'] + p['h'] / 2 for p in ps)
     s = .5 if f['body'] and max(f['body']) < 3 else .8
@@ -58,7 +67,7 @@ def text(name, f):
     if f['pin1'] == 'plus':                             # Pad 1 = Plus
         X, Y = ps[0]['x'], y0 - .42; o += line('F.SilkS', (X - .22, Y), (X + .22, Y), .12) + line('F.SilkS', (X, Y - .22), (X, Y + .22), .12)
     if f['pin1'] == 'bar': o += line('F.SilkS', (x0 - .2, y0), (x0 - .2, y1), .15)
-    o += f['extra']
+    o += f['extra']; o = re.sub(r'\t\(fp_line \(start (\S+) (\S+?)\) \(end (\S+) (\S+?)\) \(stroke \(width (\S+?)\) \(type solid\)\) \(layer "F.SilkS"\)\)\n', lambda m: frei(m, ps), o)
     for p in ps:
         k = p['kind']; size = '(size %g %g)' % (p['w'], p['h']); at = '(at %g %g%s)' % (p['x'], p['y'], ' %g' % p['a'] if p.get('a') else ''); rr = ' (roundrect_rratio %g)' % p['rr'] if p['shape'] == 'roundrect' else ''
         dr = '(drill oval %g %g)' % tuple(p['drill']) if isinstance(p['drill'], (tuple, list)) else '(drill %g)' % p['drill']

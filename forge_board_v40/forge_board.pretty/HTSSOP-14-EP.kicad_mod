@@ -31,5 +31,5 @@
 	(pad "9" smd roundrect (at 2.96 1.3) (size 1.55 0.4) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.12))
 	(pad "8" smd roundrect (at 2.96 1.95) (size 1.55 0.4) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.12))
 	(pad "15" smd rect (at 0 0) (size 3 4) (layers "F.Cu" "F.Mask" "F.Paste"))
-	(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/HTSSOP-14-1EP_4.4x5mm_P0.65mm_EP3.4x5mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+	(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/Texas_HTSSOP-14-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask3.155x3.255mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

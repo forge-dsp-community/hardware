@@ -63,6 +63,9 @@ class Layout:
             n = s.names.get(rek.find(v['key'])) or G(rek.find(v['key'])); d, dr = getattr(B, 'VIA', VIA).get(v['w'], (round(v['w'] / PPM - .1, 2), max(.3, round(v['dr'] / PPM, 1))))
             x, y = v['x'], v['y']
             s.VIAS.append(dict(x=x, y=y, dia=d, drill=dr, net=n)); s.OB.append(O(n, x, y, d, d, s.LAY, 'via', True, dr))
+        for i, a in enumerate(s.VIAS):                  # Bohrungen mindestens 0,22 mm auseinander
+            for c in s.VIAS[:i]:
+                while math.hypot(a['x'] - c['x'], a['y'] - c['y']) - (a['drill'] + c['drill']) / 2 < .22 and max(a['drill'], c['drill']) > .3: v = a if a['drill'] > c['drill'] else c; v['drill'] = round(v['drill'] - .05, 2)
         s.edge = s._edge(); s.YY, s.XX = np.mgrid[0:s.H, 0:s.W].astype(np.float32) / S
         for o in s.OB:                                  # Pads auf der Kante: innen anschließen
             if o.cast:
@@ -91,11 +94,12 @@ class Layout:
             if o.a: r = math.radians(o.a); X, Y = X * math.cos(r) - Y * math.sin(r), X * math.sin(r) + Y * math.cos(r)
             m = np.hypot(np.maximum(abs(X) - o.w / 2, 0), np.maximum(abs(Y) - o.h / 2, 0)) < g
         return (slice(y0 - w[0], y1 - w[0]), slice(x0 - w[2], x1 - w[2])), m
-    def run(s, workers=4):
+    def run(s, lagen=(), alt=None, workers=4):
+        """lagen: nur diese neu rechnen, die übrigen aus alt übernehmen"""
         global _S
         _S = s
-        with mp.get_context('fork').Pool(workers) as p: res = p.map(_layer, s.LAY)
-        T, Z = [], []
+        with mp.get_context('fork').Pool(workers) as p: res = p.map(_layer, [L for L in s.LAY if not lagen or L in lagen])
+        T, Z = [[q for q in alt[k] if lagen and q['layer'] not in lagen] if alt else [] for k in ('tracks', 'zones')]
         for L, t, z, bad in res:
             T += t; Z += z; print(' ', L, 'Bahnen', len(t), 'Flächen', len(z), 'offen', len(bad))
             for b in bad: print('     !!', b)
@@ -192,7 +196,7 @@ class Layout:
         name = lambda o: '%s@%.1f,%.1f' % (o.id and '.'.join(o.id) or 'Via', o.x, o.y) if isinstance(o, O) else 'Fläche'
         L_touch = lambda a, b: a.kind == 'pad' and b.kind == 'via' and abs(a.x - b.x) < a.sm[0] and abs(a.y - b.y) < a.sm[1] or b.kind == 'pad' and a.kind == 'via' and abs(a.x - b.x) < b.sm[0] and abs(a.y - b.y) < b.sm[1]
         js = sorted((j for j in jobs if j['term']), key=lambda j: (j['zm'].any(), len(j['term']), j['m'].sum()))
-        for it in range(getattr(s.B, 'ITER', 4)):
+        for it in range(getattr(s.B, 'ITER', {}).get(L, 4)):
             ROUT.clear(); again = [j for j in js if not route(j)]
             if not again: break
             js = again + [j for j in js if not any(j is a for a in again)]
@@ -205,7 +209,10 @@ class Layout:
             return (round(a[0], 3), round(a[1], 3))
         T = []
         for n, wd, a, c in ROUT:
-            a, c = snap(n, a), snap(n, c)
+            A, C = snap(n, a), snap(n, c); a, c = [round(v, 3) for v in a], [round(v, 3) for v in c]
+            if math.hypot(a[0] - c[0], a[1] - c[1]) < 1.5: a, c = A, C      # lange Stücke nicht schräg ziehen, sondern im Pad anstückeln
+            for u, v in ((A, a), (c, C)):
+                if tuple(u) != tuple(v): T.append(dict(layer=L, net=n, w=wd, a=u, b=v))
             if a != c: T.append(dict(layer=L, net=n, w=wd, a=a, b=c))
         return L, T, zones, bad
 def _layer(L): return _S.layer(L)

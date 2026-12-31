@@ -13,3 +13,4 @@ kicad-cli sch erc --severity-all -o "$T/erc.rpt" $N.kicad_sch >/dev/null
 kicad-cli pcb drc --refill-zones --save-board --schematic-parity --severity-all -o "$T/drc.rpt" $N.kicad_pcb >/dev/null
 grep -hE '^\[|^\*\*' "$T/erc.rpt" "$T/drc.rpt" | sort | uniq -c
 kicad-cli sch export bom --fields 'Reference,Value,MPN,Footprint,${QUANTITY}' --labels 'Bauteile,Wert,MPN,Bauform,Anzahl' --group-by 'Value,MPN,Footprint' --exclude-dnp -o stueckliste.csv $N.kicad_sch >/dev/null
+sed -i 's/?//g' stueckliste.csv                            # KiCad hängt an Bezeichner ohne Endziffer ein Fragezeichen

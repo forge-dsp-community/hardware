@@ -2,7 +2,7 @@
 import math
 from fp import F, two, dual, quad, hdr, pad, line, circ, box
 NAME, LIB = 'forge_board_v40', 'forge_board'
-TITLE, REV, PAPER = 'Grundplatine V4.0, Nachbau', '4.0', 'A2'
+TITLE, REV, PAPER = 'Grundplatine V4.0, Nachbau', '4.0', 'A3'
 SRC, PREFIX = 'board/V40', 'FORGE_BASE_II'
 LAYERS = {'F.Cu': 'TOP', 'In1.Cu': 'ROUTE2', 'In2.Cu': 'ROUTE3', 'B.Cu': 'BOTTOM'}
 ORG = (116.5, 101.5); PX = 11.811
@@ -20,7 +20,7 @@ OUTLINE = [[mm(*q) for q in ((116.5, 101.5), (2006.5, 101.5), (2006.5, 1510), (1
            [mm(907.5, 860), ('arc', mm(918.5, 849), mm(929.5, 860)), mm(929.5, 1022.5), ('arc', mm(918.5, 1033.5), mm(907.5, 1022.5))]]
 SIZE = mm(2008, 1511)
 # ---- Gehäuse
-F('L-SRR1260', two(10.0, 3.3, 5.7), (12.5, 12.5), 'Inductor_SMD.3dshapes/L_Bourns-SRR1260.step', 'Speicherdrossel Bourns SRR1260', silk='corners')
+F('L-SRR1260', two(10.0, 3.3, 5.7), (12.5, 12.5), 'Inductor_SMD.3dshapes/L_Bourns_SRR1260.step', 'Speicherdrossel Bourns SRR1260', silk='corners')
 F('R1210', two(2.8, 1.65, 2.7), (3.2, 2.6), 'Resistor_SMD.3dshapes/R_1210_3225Metric.step', 'Widerstand oder Ferrit 1210')
 F('R1206', two(2.8, 1.65, 1.8), (3.2, 1.6), 'Resistor_SMD.3dshapes/R_1206_3216Metric.step', 'Widerstand, Kondensator oder Sicherung 1206')
 F('D-SMB', two(4.3, 2.2, 2.6), (4.6, 3.6), 'Diode_SMD.3dshapes/D_SMB.step', 'Diode SMB, Pad 1 = Kathode', 'bar')
@@ -28,42 +28,43 @@ F('R2512', two(5.6, 1.95, 3.3), (6.3, 3.2), 'Resistor_SMD.3dshapes/R_2512_6332Me
 F('D-SMA', two(4.1, 2.1, 2.2), (4.4, 2.7), 'Diode_SMD.3dshapes/D_SMA.step', 'Diode SMA, Pad 1 = Kathode', 'bar')
 F('D-SMC', two(7.4, 3.0, 4.0), (6.9, 5.9), 'Diode_SMD.3dshapes/D_SMC.step', 'Diode, Pads für SMC und SMA, Pad 1 = Kathode', 'bar', cy=0)
 F('LED0805', two(2.03, 1.15, 1.15), (2.0, 1.25), 'LED_SMD.3dshapes/LED_0805_2012Metric.step', 'LED 0805, Pad 1 = Kathode', 'bar')
-F('LED-3MM', [pad(1, -1.27, 0, 1.6, 1.6, 'tht', .8, 'rect'), pad(2, 1.27, 0, 1.6, 1.6, 'tht', .8, 'circle')], (3.8, 3.8), 'LED_THT.3dshapes/LED_D3.0mm.step', 'LED 3 mm, Pad 1 = Kathode', attr='tht', off=(-1.27, 0, 0), extra=circ('F.SilkS', 0, 0, 2.0))
+F('LED-3MM', [pad(1, -1.27, 0, 1.6, 1.6, 'tht', .8, 'rect'), pad(2, 1.27, 0, 1.6, 1.6, 'tht', .8, 'circle')], (3.8, 3.8), 'LED_THT.3dshapes/LED_D3.0mm.step', 'LED 3 mm, Pad 1 = Kathode', attr='tht', off=(-1.27, 0, 0), extra=circ('F.SilkS', 0, 0, 2.25))
 for d, p, w, m in ((14, 5.08, 2.6, 'D13.0mm_P5.00mm'), (10, 5.08, 2.6, 'D10.0mm_P5.00mm'), (8, 3.5, 1.7, 'D8.0mm_P3.50mm'), (6.3, 2.54, 1.55, 'D6.3mm_P2.50mm')):
     F('ELKO-%g' % d, [pad(1, -p / 2, 0, w, w, 'tht', 1.0 if w > 2 else .8, 'roundrect', .3), pad(2, p / 2, 0, w, w, 'tht', 1.0 if w > 2 else .8, 'rect')], (d - 1 if d > 13 else d, d - 1 if d > 13 else d), 'Capacitor_THT.3dshapes/CP_Radial_%s.step' % m, 'Elko stehend, D %g mm, Raster %g mm, Pad 1 = Plus' % (d, p), 'plus', attr='tht', off=(-p / 2, 0, 0), extra=circ('F.SilkS', 0, 0, d / 2))
 F('SOT-23', [pad(1, -1.1, -.96, 1.35, 1.0), pad(2, -1.1, .96, 1.35, 1.0), pad(3, 1.1, 0, 1.35, 1.0)], (1.3, 2.9), 'Package_TO_SOT_SMD.3dshapes/SOT-23.step', 'SOT-23', silk='sides')
 F('SOT-363', dual(6, .65, .85, .95, .4), (1.25, 2.0), 'Package_TO_SOT_SMD.3dshapes/SOT-363_SC-70-6.step', 'SOT-363', 'dot')
 F('SOT-89', [pad(1, -1.5, 2.0, .75, 1.4), pad(2, 0, 2.0, .75, 1.4), pad(3, 1.5, 2.0, .75, 1.4), pad(2, 0, -1.35, 2.1, 2.9, shape='rect')], (4.5, 2.5), 'Package_TO_SOT_SMD.3dshapes/SOT-89-3.step', 'SOT-89-3, Fahne an Pad 2', silk='sides', rot=(0, 0, 90))
-F('SOIC-8W', dual(8, 1.27, 3.3, 2.3, .85), (5.3, 5.3), 'Package_SO.3dshapes/SOIC-8_5.3x5.3mm_P1.27mm.step', 'SOIC-8 5,3 mm breit (208 mil)', 'dot', silk='sides')
-F('SOIC-16', dual(16, 1.27, 3.22, 1.15, .6), (4.4, 10.3), 'Package_SO.3dshapes/SOIC-16_4.55x10.3mm_P1.27mm.step', 'SOIC-16 4,4 mm breit', 'dot', silk='sides')
-F('HTSSOP-14-EP', dual(14, .65, 2.96, 1.55, .4) + [pad(15, 0, 0, 3.0, 4.0, shape='rect')], (4.4, 5.0), 'Package_SO.3dshapes/HTSSOP-14-1EP_4.4x5mm_P0.65mm_EP3.4x5mm.step', 'HTSSOP-14 mit Kühlfläche (TI PWP)', 'dot')
+F('SOIC-8W', dual(8, 1.27, 3.3, 2.3, .75), (5.3, 5.3), 'Package_SO.3dshapes/SOIC-8_5.3x5.3mm_P1.27mm.step', 'SOIC-8 5,3 mm breit (208 mil)', 'dot', silk='sides')
+F('SOIC-16', dual(16, 1.27, 3.22, 1.15, .6), (4.4, 10.3), 'Package_SO.3dshapes/SOIC-16_4.55x10.3mm_P1.27mm.step', 'SOIC-16 4,4 mm breit', 'dot')
+F('HTSSOP-14-EP', dual(14, .65, 2.96, 1.55, .4) + [pad(15, 0, 0, 3.0, 4.0, shape='rect')], (4.4, 5.0), 'Package_SO.3dshapes/Texas_HTSSOP-14-1EP_4.4x5mm_P0.65mm_EP3.4x5mm_Mask3.155x3.255mm.step', 'HTSSOP-14 mit Kühlfläche (TI PWP)', 'dot')
 F('TSSOP-38-EP', dual(38, .5, 2.88, 1.2, .3) + [pad(39, 0, 0, 3.05, 5.08, shape='rect')], (4.4, 9.7), 'Package_SO.3dshapes/TSSOP-38_4.4x9.7mm_P0.5mm.step', 'TSSOP-38 4,4x9,7 mm mit Kühlfläche (TI DCP)', 'dot', silk='sides')
-F('TQFP-64', quad(64, .8, 7.7, 1.5, .5), (14, 14), 'Package_QFP.3dshapes/TQFP-64_14x14mm_P0.8mm.step', 'TQFP-64 14x14 mm, Raster 0,8 mm', silk='corners', extra=circ('F.SilkS', -5.9, -5.9, .4))
-F('LQFP-48', quad(48, .5, 4.15, 1.4, .28), (7, 7), 'Package_QFP.3dshapes/LQFP-48_7x7mm_P0.5mm.step', 'LQFP-48 7x7 mm, Raster 0,5 mm', silk='corners', extra=circ('F.SilkS', -2.6, -2.6, .3))
-F('HVQFN-16', quad(16, .5, 1.5, .85, .28) + [pad(17, 0, 0, 1.45, 1.45, shape='rect')], (3, 3), 'Package_DFN_QFN.3dshapes/QFN-16-1EP_3x3mm_P0.5mm_EP1.45x1.45mm.step', 'HVQFN-16 3x3 mm (SOT758-1)', 'dot')
+KREUZ = lambda a, b, c: [(-a, -b), (-c, -b), (-c, -c), (-b, -c), (-b, -a), (b, -a), (b, -c), (c, -c), (c, -b), (a, -b), (a, b), (c, b), (c, c), (b, c), (b, a), (-b, a), (-b, c), (-c, c), (-c, b), (-a, b)]
+F('TQFP-64', quad(64, .8, 7.7, 1.5, .5), (14, 14), 'Package_QFP.3dshapes/TQFP-64_14x14mm_P0.8mm.step', 'TQFP-64 14x14 mm, Raster 0,8 mm', silk='corners', extra=circ('F.SilkS', -5.9, -5.9, .4), crtyd=KREUZ(8.5, 6.3, 7.05))
+F('LQFP-48', quad(48, .5, 4.15, 1.4, .28), (7, 7), 'Package_QFP.3dshapes/LQFP-48_7x7mm_P0.5mm.step', 'LQFP-48 7x7 mm, Raster 0,5 mm', silk='corners', extra=circ('F.SilkS', -2.6, -2.6, .3), crtyd=KREUZ(4.9, 2.95, 3.55))
+F('HVQFN-16', quad(16, .5, 1.5, .85, .28) + [pad(17, 0, 0, 1.45, 1.45, shape='rect')], (3, 3), 'Package_DFN_QFN.3dshapes/QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm.step', 'HVQFN-16 3x3 mm (SOT758-1)', 'dot')
 F('RN-4x1206', dual(8, 1.27, 1.06, 1.1, .75), (3.2, 5.1), 'Resistor_SMD.3dshapes/R_Array_Convex_4x1206.step', 'Widerstandsnetzwerk 4x, Raster 1,27 mm (CTS 743C083)', 'dot')
 F('RN-4x0603', dual(8, .8, .78, .78, .5), (1.6, 3.2), 'Resistor_SMD.3dshapes/R_Array_Convex_4x0603.step', 'Widerstandsnetzwerk 4x0603', 'dot')
 F('RN-2x0603', dual(4, .8, .78, .8, .55), (1.6, 1.6), 'Resistor_SMD.3dshapes/R_Array_Convex_2x0603.step', 'Widerstandsnetzwerk 2x0603', 'dot')
 F('U.FL-Q', [pad(1, 1.35, 0, 1.0, 1.05, shape='rect'), pad(2, 0, -1.23, 2.35, 1.15, shape='rect'), pad(2, 0, 1.23, 2.35, 1.15, shape='rect')], (2.6, 2.6), 'Connector_Coaxial.3dshapes/U.FL_Hirose_U.FL-R-SMT-1_Vertical.step', 'U.FL Hirose U.FL-R-SMT-1, Pads wie Original')
-F('OSZI-5032', [pad(1, -1.29, 1.18, 1.75, 1.6), pad(2, 1.29, 1.18, 1.75, 1.6), pad(3, 1.29, -1.18, 1.75, 1.6), pad(4, -1.29, -1.18, 1.75, 1.6)], (5.0, 3.2), 'Oscillator.3dshapes/Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm.step', 'Quarzoszillator 5,0x3,2 mm (Abracon ASF1)', silk='sides', extra=circ('F.SilkS', -2.75, 1.7, .1, .1, 'yes'))
-F('TRIM-SMD', [pad(1, -2.54, -2.15, 1.2, 3.0, shape='rect'), pad(2, 0, 2.35, 1.2, 3.0, shape='rect'), pad(3, 2.54, -2.15, 1.2, 3.0, shape='rect')], (6.9, 4.9), 'Potentiometer_SMD.3dshapes/Potentiometer_Bourns_3224W_Vertical.step', 'Trimmer SMD, Raster wie Original (Bourns 3224W)', silk='box')
+F('OSZI-5032', [pad(1, -1.29, 1.18, 1.75, 1.6), pad(2, 1.29, 1.18, 1.75, 1.6), pad(3, 1.29, -1.18, 1.75, 1.6), pad(4, -1.29, -1.18, 1.75, 1.6)], (5.0, 3.2), 'Oscillator.3dshapes/Oscillator_SMD_EuroQuartz_XO53-4Pin_5.0x3.2mm.step', 'Quarzoszillator 5,0x3,2 mm (Abracon ASF1)', silk='sides', extra=circ('F.SilkS', -2.75, 1.7, .1, .1, 'yes'))
+F('TRIM-SMD', [pad(1, -2.54, -2.15, 1.2, 3.0, shape='rect'), pad(2, 0, 2.35, 1.2, 3.0, shape='rect'), pad(3, 2.54, -2.15, 1.2, 3.0, shape='rect')], (6.9, 4.9), None, 'Trimmer SMD, Raster wie Original (Bourns 3224W)', silk='box')
 F('SJ2', two(.75, .55, .9), (1.4, 1.0), None, 'Lötbrücke, offen', attr='jp', crtyd=())
 F('SJ2-zu', two(.75, .55, .9), (1.4, 1.0), None, 'Lötbrücke, ab Werk geschlossen (Steg auftrennbar)', attr='jp', tie='1, 2', extra=line('F.Cu', (-.22, 0), (.22, 0), .2), crtyd=())
 for n, a, b in (('2x02', 2, 2), ('2x03', 2, 3), ('2x04', 2, 4), ('2x06', 2, 6), ('1x04', 1, 4)):
     F('STL-' + n, hdr(a, b, 2.54, 1.0, 1.6, 'row'), (2.54 * a, 2.54 * b), 'Connector_PinHeader_2.54mm.3dshapes/PinHeader_%s_P2.54mm_Vertical.step' % n, 'Stiftleiste %s, Raster 2,54 mm' % n, attr='tht', silk='box', off=(-(a - 1) * 1.27, (b - 1) * 1.27, 0))
 for n, b in (('2x05', 5), ('2x03', 3)):
-    F('WTL-' + n, hdr(2, b, 2.54, 1.0, 1.6, 'row'), (5.08, 2.54 * b), 'Connector_PinHeader_2.54mm.3dshapes/PinHeader_%s_P2.54mm_Horizontal.step' % n, 'Stiftleiste %s abgewinkelt, Raster 2,54 mm' % n, attr='tht', silk='box', off=(-1.27, (b - 1) * 1.27, 0))
+    F('WTL-' + n, hdr(2, b, 2.54, 1.0, 1.6, 'row'), (5.08, 2.54 * b), 'Connector_PinHeader_2.54mm.3dshapes/PinHeader_%s_P2.54mm_Horizontal.step' % n, 'Stiftleiste %s abgewinkelt, Raster 2,54 mm' % n, attr='tht', off=(-1.27, (b - 1) * 1.27, 0))
 F('SJ3-23', [pad(1, -1.1, 0, .5, 1.1), pad(2, 0, 0, 1.35, 1.1), pad(3, 1.1, 0, .5, 1.1)], (2.8, 1.2), None, 'Lötbrücke 3-fach, 2-3 ab Werk geschlossen (Steg auftrennbar)', attr='jp', tie='2, 3', extra=line('F.Cu', (.4, 0), (1.0, 0), .2), crtyd=())
 F('STL2-2x03', hdr(2, 3, 2.0, .8, 1.35, 'row'), (4.0, 6.0), 'Connector_PinSocket_2.00mm.3dshapes/PinSocket_2x03_P2.00mm_Vertical.step', 'Buchsenleiste 2x03, Raster 2,0 mm', attr='tht', silk='box', off=(1.0, 2.0, 0))
-F('KL-1x04-381', [pad(i + 1, (i - 1.5) * 3.81, 0, 1.6, 3.1, 'tht', 1.1, 'rect' if i == 0 else 'oval') for i in range(4)], (16.2, 9.2), 'Connector_Phoenix_MC.3dshapes/PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal.step', 'Stiftwanne 1x04 abgewinkelt, Raster 3,81 mm', attr='tht', center=(0, -3.6), off=(-5.715, 0, 0), rot=(0, 0, 180), silk='box', crtyd=())
+F('KL-1x04-381', [pad(i + 1, (i - 1.5) * 3.81, 0, 1.6, 3.1, 'tht', 1.1, 'rect' if i == 0 else 'oval') for i in range(4)], (16.2, 9.2), 'Connector_Phoenix_MC.3dshapes/PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal.step', 'Stiftwanne 1x04 abgewinkelt, Raster 3,81 mm', attr='tht', center=(0, -3.6), off=(-5.715, 0, 0), rot=(0, 0, 180), silk='', crtyd=())
 TO = lambda n, w: [pad(i + 1, (i - 1) * 2.54, 0, w, 2.6, 'tht', 1.05, 'rect' if i == 0 else 'oval') for i in range(3)]
-F('TO-220-3', TO(3, 1.6), (10.2, 4.5), 'Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step', 'TO-220-3 stehend, zum Kühlkörper', attr='tht', off=(-2.54, 0, 0), center=(0, -.95), silk='box')
-F('TO-220-5', [pad(i + 1, (i - 2) * 1.75, 0 if i % 2 else 1.78, 1.3, 2.4, 'tht', .85, 'rect' if i == 0 else 'oval') for i in range(5)], (10.4, 18.5), 'Package_TO_SOT_THT.3dshapes/TO-220-5_P3.4x3.7mm_StaggerOdd_Lead3.8mm_Vertical.step', 'TO-220-5, liegt flach auf der Unterseite', attr='tht', center=(0, 12.3), silk='box')
-F('SIP-8', [pad(n, 0, (n - 4.5) * 2.54, 2.6, 1.4, 'tht', 1.0, 'rect' if n == 1 else 'oval') for n in (1, 2, 3, 5, 6, 7, 8)], (9.5, 22.8), 'Converter_DCDC.3dshapes/Converter_DCDC_muRata_CRE1xxxxxxSC_THT.step', 'DC/DC-Wandler SIP-8 (WRA_S-3W)', attr='tht', center=(1, 0), silk='box')
-F('DIL-24-DCDC', [pad(n, -7.62, (n - 6.5) * 2.54, 2.3, 1.2, 'tht', .8, 'rect' if n == 1 else 'oval') for n in (1, 2, 3, 4, 9, 10, 11, 12)] + [pad(n, 7.62, (18.5 - n) * 2.54, 2.3, 1.2, 'tht', .8, 'oval') for n in (13, 14, 15, 16, 21, 22, 23, 24)], (20.8, 32.8), None, 'DC/DC-Wandler DIL-24', attr='tht', silk='box')
-F('TOSLINK', [pad(1, -2.54, 0, 1.3, 1.3, 'tht', .8, 'rect'), pad(2, 0, 0, 1.3, 1.3, 'tht', .8, 'circle'), pad(3, 2.54, 0, 1.3, 1.3, 'tht', .8, 'circle'), pad(4, -2.54, -2.71, 1.6, 1.6, 'tht', 1.0, 'circle'), pad(5, 2.54, -2.71, 1.6, 1.6, 'tht', 1.0, 'circle')] + [pad('', x, -5.25, 1.8, 1.8, 'npth', 1.8, 'circle') for x in (-2.79, 2.79)], (9.7, 13.6), None, 'Toslink-Buchse mit Klappe, liegend', attr='tht', center=(0, -5.5), silk='box')
+F('TO-220-3', TO(3, 1.6), (10.2, 4.5), 'Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step', 'TO-220-3 stehend, zum Kühlkörper', attr='tht', off=(-2.54, 0, 0), center=(0, -.95))
+F('TO-220-5', [pad(i + 1, (i - 2) * 1.75, 0 if i % 2 else 1.78, 1.3, 2.4, 'tht', .85, 'rect' if i == 0 else 'oval') for i in range(5)], (10.4, 18.5), 'Package_TO_SOT_THT.3dshapes/TO-220-5_P3.4x3.7mm_StaggerOdd_Lead3.8mm_Vertical.step', 'TO-220-5, liegt flach auf der Unterseite', attr='tht', center=(0, 12.3), silk='')
+F('SIP-8', [pad(n, 0, (n - 4.5) * 2.54, 2.6, 1.4, 'tht', 1.0, 'rect' if n == 1 else 'oval') for n in (1, 2, 3, 5, 6, 7, 8)], (9.5, 22.8), None, 'DC/DC-Wandler SIP-8 (WRA_S-3W)', attr='tht', center=(1, 0))
+F('DIL-24-DCDC', [pad(n, -7.62, (n - 6.5) * 2.54, 2.3, 1.2, 'tht', .8, 'rect' if n == 1 else 'oval') for n in (1, 2, 3, 4, 9, 10, 11, 12)] + [pad(n, 7.62, (18.5 - n) * 2.54, 2.3, 1.2, 'tht', .8, 'oval') for n in (13, 14, 15, 16, 21, 22, 23, 24)], (20.8, 32.8), None, 'DC/DC-Wandler DIL-24', attr='tht')
+F('TOSLINK', [pad(1, -2.54, 0, 1.3, 1.3, 'tht', .8, 'rect'), pad(2, 0, 0, 1.3, 1.3, 'tht', .8, 'circle'), pad(3, 2.54, 0, 1.3, 1.3, 'tht', .8, 'circle'), pad(4, -2.54, -2.71, 1.6, 1.6, 'tht', 1.0, 'circle'), pad(5, 2.54, -2.71, 1.6, 1.6, 'tht', 1.0, 'circle')] + [pad('', x, -5.25, 1.8, 1.8, 'npth', 1.8, 'circle') for x in (-2.79, 2.79)], (9.7, 13.6), None, 'Toslink-Buchse mit Klappe, liegend', attr='tht', center=(0, -5.5), silk='')
 F('CINCH-DUAL', [pad(1, -6.98, 0, 2.6, 5.1, 'tht', (2.1, 2.1), 'oval'), pad(2, -11.09, 5.04, 1.7, 1.7, 'tht', 1.1, 'circle'), pad(3, 6.98, 0, 2.6, 5.1, 'tht', (2.1, 2.1), 'oval'), pad(4, 2.88, 5.04, 1.7, 1.7, 'tht', 1.1, 'circle')] + [pad('', x, 0, 2.2, 3.65, 'npth', (2.2, 3.65), 'oval') for x in (-11.65, 11.65)], (25.4, 14), None, 'Doppel-Cinch-Buchse, liegend', attr='tht', center=(0, -1.6), silk='', crtyd=())
-F('TL2201', [pad(3 * j + i + 1, (i - 1) * 2.5, (j - .5) * 5.34, 1.3, 2.3, 'tht', .8, 'rect' if i + j == 0 else 'oval') for j in (0, 1) for i in range(3)], (8.5, 8.5), 'Button_Switch_THT.3dshapes/SW_E-Switch_EG1271_SPDT.step', 'Druckschalter E-Switch TL2201 (2x UM)', attr='tht', silk='box')
+F('TL2201', [pad(3 * j + i + 1, (i - 1) * 2.5, (j - .5) * 5.34, 1.3, 2.3, 'tht', .8, 'rect' if i + j == 0 else 'oval') for j in (0, 1) for i in range(3)], (8.5, 8.5), None, 'Druckschalter E-Switch TL2201 (2x UM)', attr='tht', silk='box')
 RJ = {}
 for j, x0 in ((0, 224), (1, 410)):
     for k in range(4): RJ['%d-%d' % (j + 1, 8 - 2 * k)] = (x0 + 24 * k, 1429); RJ['%d-%d' % (j + 1, 7 - 2 * k)] = (x0 + 12 + 24 * k, 1450)
@@ -73,19 +74,21 @@ q = []
 for k in range(16): q.append(pad(k + 1, 1.5 if k % 2 == 0 else -1.44, (7.5 - k) * .5, 1.1 if k % 2 == 0 else 1.4, .3))
 F('FFC-16', q + [pad('MP', x, y * 4.79, 1.9, .9) for x in (-1.35, 1.35) for y in (-1, 1)], (4.6, 11.5), 'Connector_FFC-FPC.3dshapes/Hirose_FH12-16S-0.5SH_1x16-1MP_P0.50mm_Horizontal.step', 'FFC-Buchse 16-polig, Raster 0,5 mm, stehend (Hirose FH12-16S-0.5SV)', silk='')
 q = []                                                  # gemeinsame Pads mit der Wandlerkarte: halbe Bohrungen an der Kante, dazu Pads nach links
-for k in range(20): q += [dict(pad(k + 1, .17, (9.5 - k) * 2.0, 1.4, 1.4, 'tht', .6, 'circle'), cast=1), dict(pad(k + 21, -.68, (9.5 - k) * 2.0 + .68, .95, .75, 'smdF', shape='oval'), a=45)]
+for k in range(20): q += [dict(pad(k + 1, .17, (9.5 - k) * 2.0, 1.4, 1.4, 'tht', .6, 'circle'), cast=1), dict(pad(k + 1, -.68, (9.5 - k) * 2.0 + .68, .95, .75, 'smdF', shape='oval'), a=45)]
 F('KANTE-1x20', q, None, desc='Kantenanschluss 1x20, Raster 2,0 mm, halbe Bohrungen zur Wandlerkarte', attr='jp')
 def slot(name, L, R, desc):
     """Schlitz für eine Steckkarte: Pads auf der Unterseite; Ursprung = Schlitzmitte oben (px-Maße)"""
     F(name, [pad(n, Q(x), Q(y), Q(w), Q(h), 'smdB', shape='rect') for n, x, y, w, h in L + R], None, desc=desc, attr='jp')
-slot('SCHLITZ-EIN', [(1, -21, 8, 14.5, 12.5), (2, -21, 32, 14.5, 12.5), (3, -21, 62, 14.5, 14.5), (4, -21, 92, 14.5, 14.5), (5, -21, 122, 14.5, 14.5)], [(6, 21, 62, 14.5, 14.5), (7, 21, 92, 14.5, 14.5), (8, 21, 122, 14.5, 14.5)], 'Schlitz für eine Eingangskarte')
-slot('SCHLITZ-AUS', [(n, -20.5, y, 14.5, h) for n, y, h in ((1, 1147.5 - 1177.5, 14.5), (2, 0, 14.5), (3, 30, 14.5), (4, 60, 12.5), (5, 84, 12.5), (6, 108, 12.5), (7, 132, 12.5))], [(8, 21.5, -30, 14.5, 14.5), (9, 21.5, 0, 14.5, 14.5), (10, 21.5, 30, 14.5, 14.5)], 'Schlitz für eine Ausgangskarte')
-slot('SCHLITZ-MCLK', [(3, -20, -44.5, 14, 14.5), (9, -20, 46, 14, 14.5)], [(n, 21, y - 942, w, h) for n, y, w, h in ((1, 870.5, 14, 14.5), (2, 897.5, 14, 14.5), (4, 915.5, 10, 6.5), (5, 928.5, 10, 6.5), (6, 942.5, 10, 6.5), (7, 955.5, 10, 6.5), (8, 969.5, 10, 6.5), (10, 987.5, 14, 14.5), (11, 1014.5, 14, 14.5))], 'Schlitz für die Taktplatine')
+slot('SCHLITZ-EIN', [(1, -21, 8, 14, 12.5), (2, -21, 32, 14, 12.5), (3, -21, 62, 14, 14.5), (4, -21, 92, 14, 14.5), (5, -21, 122, 14, 14.5)], [(6, 21, 62, 14, 14.5), (7, 21, 92, 14, 14.5), (8, 21, 122, 14, 14.5)], 'Schlitz für eine Eingangskarte')
+slot('SCHLITZ-AUS', [(n, -20.5, y, 14, h) for n, y, h in ((1, 1147.5 - 1177.5, 14.5), (2, 0, 14.5), (3, 30, 14.5), (4, 60, 12.5), (5, 84, 12.5), (6, 108, 12.5), (7, 132, 12.5))], [(8, 21.5, -30, 14, 14.5), (9, 21.5, 0, 14, 14.5), (10, 21.5, 30, 14, 14.5)], 'Schlitz für eine Ausgangskarte')
+slot('SCHLITZ-MCLK', [(3, -20, -44.5, 13, 14.5), (9, -20, 46, 13, 14.5)], [(n, 21, y - 942, w, h) for n, y, w, h in ((1, 870.5, 14, 14.5), (2, 897.5, 14, 14.5), (4, 915.5, 10, 6.5), (5, 928.5, 10, 6.5), (6, 942.5, 10, 6.5), (7, 955.5, 10, 6.5), (8, 969.5, 10, 6.5), (10, 987.5, 14, 14.5), (11, 1014.5, 14, 14.5))], 'Schlitz für die Taktplatine')
 F('AUFLAGE', [dict(pad(1, 0, 0, 2.4, 2.4, 'tht', 1.95, 'rect'), cast=1)], None, desc='Eckpad zur Wandlerkarte', attr='jp')
+F('RAND-2', [dict(pad(1, 0, y, 1.4, 1.4, 'tht', .7, 'circle'), cast=1) for y in (-.762, .762)], None, desc='zwei halbe Bohrungen zur Wandlerkarte', attr='jp')
+F('RAND-1', [dict(pad(1, 0, 0, 1.4, 1.4, 'tht', .7, 'circle'), cast=1)], None, desc='halbe Bohrung zur Wandlerkarte', attr='jp')
 F('M3-GND', [pad(1, 0, 0, 4.7, 4.7, 'tht', 3.2, 'circle')], None, desc='Befestigung M3, mit Masse verbunden', attr='jp')
 F('LOETPUNKT', [pad(1, 0, 0, 1.7, 1.7, 'tht', 1.1, 'circle')], None, desc='Lötpunkt für einen Draht', attr='jp')
 F('LOCH-3.2', [pad('', 0, 0, 3.2, 3.2, 'npth', 3.2, 'circle')], (6, 6), None, 'Befestigungsloch M3', attr='jp', crtyd=())
-NOREF = ('AUFLAGE', 'LOCH-3.2')
+NOREF = ('AUFLAGE', 'RAND-1', 'RAND-2', 'LOCH-3.2')
 # ---- Bauteile
 PARTS = []; NEAR = {}
 F_ = {'ELKO-14': 'CP', 'ELKO-10': 'CP', 'ELKO-8': 'CP', 'ELKO-6.3': 'CP', 'LED0805': 'LED', 'LED-3MM': 'LED', 'D-SMA': 'DS', 'D-SMB': 'DS', 'D-SMC': 'DS', 'L-SRR1260': 'L', 'SJ2': 'SJ2', 'SJ2-zu': 'SJ2'}
@@ -137,7 +140,7 @@ P('RN1', '4x47R', 'RN-4x1206', ['DSP.1.MCLK', 'DSP.1.BCLK.IN', 'DSP.1.BCLK.OUT',
 P('RN101', '4x47R', 'RN-4x1206', ['DSP.1.OUT.1', 'DSP.1.OUT.2', 'DSP.1.OUT.3', 'DSP.1.OUT.4', 'DA.IN.4', 'DA.IN.3', 'DA.IN.2', 'DA.IN.1'], '743C083470JP', at(1259, 972, 0))
 P('X108', '2x03', 'STL2-2x03', ['DSP.SELECT', None, 'GND', 'GND', '3V3', '3V3'], '', at(983.5, 773.5, 270))
 bus = ['DA.IN.4', 'DA.IN.3', 'DA.IN.2', 'DA.IN.1', 'DSP.LRCLK', 'DSP.BCLK.OUT', 'DSP.BCLK.IN', 'DSP.MCLK', '~{RST.2.DEVICES}', 'OVF-DA.LOCK', None, 'AD.OUT.3', 'AD.OUT.2', 'AD.OUT.1', 'I2C.2.SDA', 'I2C.2.SCL', 'I2C.1.SCL', 'I2C.1.SDA', '~{RST.1.DEVICES}', 'OVF-AD']
-P('X109', '1x20', 'KANTE-1x20', bus + bus, '', at(1298.5, 773.5, 0), nobom=True)
+P('X109', '1x20', 'KANTE-1x20', bus, '', at(1298.5, 773.5, 0), nobom=True)
 # == 3 S/PDIF ==
 for s, x, y in (('1', 953, 588), ('2', 1147, 588)):
     n = lambda t: 'CT7302.%s.%s' % (s, t)
@@ -158,19 +161,19 @@ Rs('R22', '22R', 'OPT.OUT', 'SP2.C', z='0603'); Rs('R21', '150R', 'SP2.C', 'SPV'
 P('JP2', '2x02', 'STL-2x02', ['IN.SPDIF.1', 'IN.I2S.BCLK.0', 'IN.I2S.LRCLK.0', 'IN.I2S.SDATA.0'], '', at(959, 468, 90))
 # == 4 Eingänge ==
 for k, (j, x) in enumerate((('X-IN-1/2', 1807), ('X-IN-3/4', 1472), ('X-IN-5/6', 1138))):
-    P(j, 'Doppel-Cinch', 'CINCH-DUAL', ['%s.%d' % (j, i) for i in (1, 2, 3, 4)], '', at(x, 159.5, 0))
+    P(j, 'Doppel-Cinch', 'CINCH-DUAL', ['%s.%d' % (j.replace('/', '-'), i) for i in (1, 2, 3, 4)], '', at(x, 159.5, 0))
 for k, x in enumerate(IN_X): P('SL-IN-%d' % (k + 1), 'Eingangskarte', 'SCHLITZ-EIN', ['IN%d.+' % (k + 1), 'IN%d.-' % (k + 1), '-12V', 'AGND', '+12V', None, 'AGND', None], '', at(x, 326.5, 0), nobom=True)
 for k, x in enumerate((1787, 1453, 1118)): P('JP-IN-%d' % (k + 1), '2x03', 'WTL-2x03', ['AGND', 'AGND', 'IN%d.-' % (5 - 2 * k), 'IN%d.-' % (6 - 2 * k), 'JI%d.5' % (k + 1), 'JI%d.6' % (k + 1)], '', at(x, 216, 90))
-P('SW-SP-1', 'TL2201', 'TL2201', ['SWS.1', 'X-IN-5/6.1', 'SWS.3', 'SWS.4', 'X-IN-5/6.2', 'SWS.6'], 'TL2201EEZA', at(1038.5, 299, 0))
+P('SW-SP-1', 'TL2201', 'TL2201', ['SWS.1', 'X-IN-5-6.1', 'SWS.3', 'SWS.4', 'X-IN-5-6.2', 'SWS.6'], 'TL2201EEZA', at(1038.5, 299, 0))
 def R4(ref, v, a, b, x=None, y=None, r=None, **k): P(ref, v, 'R1210', (a, b), '', at(x, y, r) if x else None, **k)
 for j, n, i in (('X-IN-1/2', 0, 5), ('X-IN-3/4', 6, 3), ('X-IN-5/6', 12, 1)):
-    q = lambda k: '%s.%d' % (j, k)
+    q = lambda k: '%s.%d' % (j.replace('/', '-'), k)
     if n < 12:
         for r, a, b in ((4, q(1), 'IN%d.-' % i), (5, q(2), 'IN%d.+' % i), (1, q(3), 'IN%d.-' % (i + 1))): R4('R-IN-%d' % (n + r), '4R7', a, b)
     else: R4('R-IN-16', '4R7', 'SWS.3', 'IN1.-'); R4('R-IN-17', '4R7', 'SWS.6', 'IN1.+', 1130, 331, 0); R4('R-IN-13', '4R7', q(3), 'IN2.-')
     R4('R-IN-%d' % (n + 2), '4R7', q(4), 'IN%d.+' % (i + 1), {5: 1888, 3: 1553, 1: 1219}[i], 259, 0)
 for r, a, b, x, y, d in ((3, 'JI1.6', 'IN6.+', 1906, 255.5, 0), (6, 'JI1.5', 'IN5.+', 1687.5, 255.5, 180), (9, 'JI2.6', 'IN4.+', 1571.5, 255.5, 0), (12, 'JI2.5', 'IN3.+', 1352.5, 255.5, 180), (15, 'JI3.6', 'IN2.+', 1237.5, 255.5, 0), (18, 'JI3.5', 'IN1.+', 1138.5, 295.5, 270)): P('R-IN-%d' % r, '22R/2W', 'R2512', (a, b), '', at(x, y, d), side='B')
-P('D102', 'BAS16VY', 'SOT-363', ['X-IN-1/2.3', 'X-IN-1/2.4', None, None, 'CINCH.IN.R.1', 'CINCH.IN.R.1'], 'BAS16VY,115', at(1948, 259))
+P('D102', 'BAS16VY', 'SOT-363', ['X-IN-1-2.3', 'X-IN-1-2.4', None, None, 'CINCH.IN.R.1', 'CINCH.IN.R.1'], 'BAS16VY,115', at(1948, 259))
 Rs('R-SP-2', '75R', 'SWS.1', 'SWS.4', z='0603'); Cs('C-SP-10', '100nF', 'SWS.1', 'IN.SPDIF.4N', z='0603'); Cs('C-SP-11', '100nF', 'SWS.4', 'IN.SPDIF.4P', z='0603')
 # == 5 Ausgänge ==
 for k, x in enumerate((803, 1138, 1472, 1807)): P(('X-OU-1/2', 'X-OU-3/4', 'X-OU-5/6', 'X-OU-7/8')[k], 'Doppel-Cinch', 'CINCH-DUAL', ['OU%d.%d' % (k, i) for i in (1, 2, 3, 4)], '', at(x, 1451, 180))
@@ -230,6 +233,7 @@ NEAR.update({'C105': 'IC-DS-3', 'C115': 'IC102', 'C116': 'IC102', 'C121': 'IC102
 for i, y in enumerate((150, 255)): P('H%d' % (i + 1), 'M3', 'M3-GND', ['GND'], '', at(479, y, 0), nobom=True)
 P('H3', 'M3', 'LOCH-3.2', {}, '', at(857.5, 312, 0), nobom=True)
 for i, (x, y, n) in enumerate(((1300, 466, 'GND'), (1925, 466, 'AGND'), (1300, 1129, 'AGND'), (1925, 1129, 'AGND'))): P('AL%d' % (i + 1), 'Eckpad', 'AUFLAGE', [n], '', at(x, y, 0), nobom=True)
+for i, (x, y, r, n) in enumerate(((1340, 466, 90, 'GND'), (1300, 507, 0, '3V3'), (1300, 1041, 0, '5V0'), (1300, 1083, 0, 'GND'), (1340, 1129, 90, 'AGND'), (1894, 1129, 0, 'AGND'), (1925, 1089, 0, 'AGND'), (1925, 507, 0, 'AGND'))): P('KR%d' % (i + 1), 'Randkontakt', 'RAND-1' if x == 1894 else 'RAND-2', [n], '', at(x, y, r), nobom=True)
 P('W1', '7V5 MCLK', 'LOETPUNKT', ['7V5.MCLK'], '', at(941, 1042, 0), nobom=True); P('W2', '7V5', 'LOETPUNKT', ['7V5'], '', at(283, 774, 0), nobom=True)
 # ---- Abgleich mit dem Original
 EXTRA = [((883, 466.5), (883, 490), 'F'), ((980, 828), (1002.5, 828), 'F')]      # Padpaare, deren Kreuz unter anderem Druck liegt
@@ -238,7 +242,15 @@ EXTRA += [((1049, 601.5), (1049, 622.5), 'F')]
 SOLVE = dict(near=NEAR, extra=EXTRA)
 REK = dict(arm=3, heal={'In1.Cu': 6, 'In2.Cu': 6}, cut=[('F.Cu', (1235, y - 8), (1235, y + 8)) for y in (720, 738, 756)] + [('B.Cu', (497, 962), (512, 962)), ('B.Cu', (1145, 904), (1145, 919))]  # Stege der Lötbrücken
            + [('In1.Cu', (844, 542), (844, 591)), ('In1.Cu', (844, 591), (846, 592)), ('In2.Cu', (760, 825), (760, 829)), ('In2.Cu', (1002, 952), (1002, 971)), ('B.Cu', (1038, 577), (1043, 576)), ('B.Cu', (1038, 576), (1042, 576)), ('B.Cu', (1113, 581), (1116, 587)), ('B.Cu', (1116, 587), (1118, 592))])  # im Bild abgerissene Trennlinien
-PLANES = ('GND', 'AGND', '3V3')
+SILKW = 1.05; ITER = {'F.Cu': 2}; PLANES = ('GND', 'AGND', '3V3'); EDGE = .23
+SOLIDFP = ('TQFP-64',)                                  # Pads, die nur über einen schmalen Steg an der Fläche hängen: voll anbinden
+SOLID = ('X-EXT_AUDIO.1', 'X-EXT_AUDIO.2', 'X-CM-2.3', 'U$8.6', 'IC-CM-1.1', 'IC-CM-2.1', 'C107.1', 'R101.1', 'X-PDI.6', 'SW102.2', 'DC-NT-1A.16', 'DC-NT-1B.6', 'DC-NT-1B.7', 'P-NT-5A.1', 'L-NT-2.2', 'C108.1', 'C109.1', 'C-CM-1.1', 'C-CM-2.1', 'AL1.1', 'X-MCLK.11', 'W1.1')
+TEXTS = [('F', 'FORGE BASE V4.0', 80, 60, 1.6, 40), ('F', 'MARK DUPRAU\nCC BY-NC-SA 4.0\nKiCad-Nachbau', 80, 66, 1.0, 40)]
+def fix(r):
+    """Vias: eines ohne jeden Anschluss entfällt, eines rückt von der Lötbrücke SJ-OPT2 ab"""
+    r.vias = [v for v in r.vias if math.hypot(v['x'] - 83.44, v['y'] - 52.87) > .1]
+    for v in r.vias:
+        if math.hypot(v['x'] - 40.005, v['y'] - 43.561) < .1: v['x'] -= .12; v['y'] -= .06
 
 def schematic(d):
     w, end, lab, I, O, PW, BI, NC, PA = d.wire, d.end, d.lab, d.I, d.O, d.PW, d.BI, d.NC, d.PA; by = d.ST['by']; V2 = d.V2
@@ -269,10 +281,10 @@ def schematic(d):
     # ---- Übersicht
     d.text('Forge Grundplatine V4.0 (96-Serie): Nachbau nach den Originaldaten von Mark Duprau', 25, 20, 3, True)
     d.text('Alle Netze sind blattübergreifende Netznamen. Die Bezeichner sind die des Originals; A/B-Plätze (gleiche Brücke in zwei Bauformen übereinander) sind zu einem Platz zusammengefasst.', 25, 28, 1.6)
-    d.frame('Mechanik', 25, 200, 330, 280)
+    d.frame('Mechanik', 25, 200, 290, 280)
     d.S('BOHR', '(circle (center 0 0) (radius 1.5) (stroke (width 0.2) (type default)) (fill (type none)))', {}, 'H', True); d.S('PAD1', d.rc(-1, -3.2, 1, -1.2), {'1': ('~', 0, 1.27, 'u', PA, 2.54)}, 'H', True)
     for i, r in enumerate(('H1', 'H2', 'AL1', 'AL2', 'AL3', 'AL4', 'W1', 'W2')): q = d.part(r, 40 + 25.4 * i, 230, 'PAD1'); end(by[r]['nets']['1'], *q['1'], 'd')
-    d.part('H3', 251, 230, 'BOHR'); d.text('W1 und W2 gehören zusammen: Die 7,5 V für die Taktplatine kommen im Original über einen Draht, eine Leiterbahn gibt es nicht.\nAL1 bis AL4: durchkontaktierte Ecken des Ausschnitts zum Anlöten der Wandlerkarte.', 30, 262, 1.4)
+    d.part('H3', 251, 230, 'BOHR'); d.text('W1 und W2 gehören zusammen: Die 7,5 V für die Taktplatine kommen im Original über einen Draht, eine Leiterbahn gibt es nicht.\nAL1 bis AL4: durchkontaktierte Ecken des Ausschnitts zum Anlöten der Wandlerkarte (KR1 bis KR8 auf dem Blatt der DSPs: halbe Bohrungen für ihre Versorgung).', 30, 262, 1.4)
     # ---- 1
     d.sheet('prozessor', 'Prozessor')
     IC('XMEGA', '26:PD0:b 27:PD1:o 28:PD2:i 29:PD3:o 30:PD4:i 31:PD5:i 32:PD6:i 33:PD7:o - 36:PE0:b 37:PE1:o 38:PE2:i 39:PE3:i 40:PE4:o 41:PE5:o 42:PE6:i 43:PE7:o - 46:PF0:o 47:PF1:i 48:PF2:i 49:PF3:i 50:PF4:o 51:PF5:o 54:PF6:o 55:PF7:i - 56:PDI:b 57:RESET:i 58:PR0:n 59:PR1:n'.replace(' - ', ' ') , '62:PA0:o 63:PA1:o 64:PA2:o 1:PA3:i 2:PA4:i 3:PA5:x 4:PA6:x 5:PA7:x 6:PB0:i 7:PB1:i 8:PB2:i 9:PB3:i 10:PB4:i 11:PB5:b 12:PB6:i 13:PB7:o 16:PC0:b 17:PC1:o 18:PC2:i 19:PC3:o 20:PC4:o 21:PC5:o 22:PC6:i 23:PC7:o 61:AVCC:p 15:VCC:p 25:VCC:p 35:VCC:p 45:VCC:p 53:VCC:p 14:GND:p 24:GND:p 34:GND:p 44:GND:p 52:GND:p 60:GND:p', 30.48)
@@ -299,9 +311,10 @@ def schematic(d):
     d.text('PLL0 liegt ab Werk über die Lötbrücke SJ-PLL auf 3V3.', 18, 182, 1.3)
     d.frame('Takt', 274, 14, 402, 190); d.box('Q-OZ-1', 306, 40, 'OSC'); caps('C-OZ-1', 344, 42); V('P-DSP-2', 372, 42); flags(('OZ1.VCC',), 286, 76); V('CR-OZ-2 SJ-CLK', 330, 84, 20.32); K('X-MCLK', 330, 134)
     d.text('Entweder läuft der eigene Oszillator oder die Taktplatine speist\nüber SJ-CLK ein. Beides zugleich geht nicht.', 278, 176, 1.3)
-    d.frame('Verbindung zur Wandlerkarte', 14, 194, 402, 284); K('X109', 66, 236, left=20, wd=25.4)
+    d.frame('Verbindung zur Wandlerkarte', 14, 194, 402, 284); K('X109', 66, 236, left=10, wd=25.4)
     for i, r in enumerate(('RN1', 'RN101', 'RN3')): d.box(r, 140 + 50.8 * (i % 2), 214 + 30 * (i // 2), 'RN4')
     for i in (1, 2, 3): J3('SJ-AD%d' % i, 230 + 35 * (i - 1), 236)
+    for i in range(8): r = 'KR%d' % (i + 1); q = d.part(r, 84 + 15.24 * i, 264, 'PAD1'); end(by[r]['nets']['1'], *q['1'], 'd')
     K('X108', 350, 224, left=3); d.text('SJ-AD: ab Werk 2-3 (Analogeingänge der Wandlerkarte).\n1-2 nimmt statt dessen CT7302 Nr. 2.', 220, 272, 1.3)
     # ---- 4
     d.sheet('spdif', 'S/PDIF-Wandler')
