@@ -10,9 +10,9 @@ Hardware-Erweiterungen für Forge DSP 96ELN/96ELN-3/96LN und ETON CORE D8, entwo
 | [`UsbAudioPCB_NG/`](UsbAudioPCB_NG) | **Weiterentwicklung** dieser Platine mit USB-Hub und galvanischer Trennung | [#13](https://github.com/forge-dsp-community/hardware/issues/13), [#17](https://github.com/forge-dsp-community/hardware/issues/17), [#23](https://github.com/forge-dsp-community/hardware/issues/23) |
 | [`forge_es9018_iv_opa_v30/`](forge_es9018_iv_opa_v30) | KiCad-Rekonstruktion der I/V-Ausgangsplatine V3.0 (96ELN) | – |
 | [`forge_es9018_pcm4202_ad_v40/`](forge_es9018_pcm4202_ad_v40) | KiCad-Nachbau der AD/DA-Trägerplatine V4.0 (96ELN, CORE D8) | [#29](https://github.com/forge-dsp-community/hardware/issues/29) |
-| [`forge_input_opamp_v30/`](forge_input_opamp_v30) | KiCad-Nachbau der Eingangskarte V3.0 (96ELN, CORE D8) | – |
-| [`forge_board_clock_v40/`](forge_board_clock_v40) | KiCad-Nachbau der Taktplatine V4.0 (96ELN, CORE D8) | – |
-| [`forge_x_core_v30/`](forge_x_core_v30) | KiCad-Nachbau der DSP-Zusatzkarte V3.0 (96ELN, CORE D8) | – |
+| [`forge_input_opamp_v30/`](forge_input_opamp_v30) | KiCad-Nachbau der Eingangskarte V3.0 (96ELN, CORE D8) | [#33](https://github.com/forge-dsp-community/hardware/issues/33) |
+| [`forge_board_clock_v40/`](forge_board_clock_v40) | KiCad-Nachbau der Taktplatine V4.0 (96ELN, CORE D8) | [#33](https://github.com/forge-dsp-community/hardware/issues/33) |
+| [`forge_x_core_v30/`](forge_x_core_v30) | KiCad-Nachbau der DSP-Zusatzkarte V3.0 (96ELN, CORE D8) | [#33](https://github.com/forge-dsp-community/hardware/issues/33) |
 | [`tools/nachbau/`](tools/nachbau) | Skripte, die aus den Originalbildern KiCad-Projekte machen | – |
 
 Geplante Einschubmodule: Bluetooth ([#2](https://github.com/forge-dsp-community/hardware/issues/2)),
