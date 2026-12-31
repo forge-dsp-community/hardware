@@ -1,6 +1,6 @@
 // Grid router for UsbAudioPCB_NG (F, In2, B): negotiated congestion with exact clearances on a 0.05 mm grid.
 //   g++ -O3 -march=native -o router router.cpp && ./router in.txt out.txt [stage file] [iterations] [seed]
-// Nets with a plane (GND, GNDU, +3V3, +3V3U, XMOS.1V0) are done when each pad reaches a via inside the plane.
+// Nets with a plane (GND, GNDU, +3V3, +3V3U, XMOS.VDD) are done when each pad reaches a via inside the plane.
 // Each net stays in the copper regions of its galvanic side (REGIONS in placement.py), vias where all four layers belong to it.
 // Environment: MAXSTAGE=n stops after stage n, SKIP=n leaves stage n out (stage 1 is the mainboard side),
 // DONE="net net" takes these nets as finished (partial rerouting, see keep.py).
@@ -55,16 +55,17 @@ map<int,vector<int>> pcell; map<int,int> padIdx;
 bool viaok(int nid,Net&n,int xy,const vector<int>&ov){if(viaHoleBlk[xy])return false;for(int l=0;l<NL;l++)if(blk(VIA,l*NC+xy,nid))return false;
   int vx=xy%NX,vy=xy/NX;for(int v:ov){int dx=v%NX-vx,dy=v/NX-vy;int d=dx*dx+dy*dy;if(d&&d<=101)return false;}return true;}
 map<int,vector<int>> fixedVias,fixedCells;
+set<int> stubVia; // pads that reach a via over hand-laid tracks
 bool route(int nid,Net&n,bool hard){ // hard: no crossing of others
   n.paths.clear();n.vias.clear();n.fail=false;n.nfail=0;
   vector<int> tree;set<int> todo(n.pads.begin(),n.pads.end());vector<int> ov=fixedVias[nid];
   vector<uint8_t>*pl=n.plane?&planeOK[nid]:nullptr;
   vector<int> comp; // cells connected to plane
   if(n.plane){for(int v:ov)for(int l=0;l<NL;l+=2)comp.push_back(l*NC+v);
-    comp.insert(comp.end(),fixedCells[nid].begin(),fixedCells[nid].end());
+    
     // pads with a hole in the plane, pads holding a fixed via
     for(auto it=todo.begin();it!=todo.end();){Shape&s=sh[*it];bool ok=s.mask==7;if(!ok)for(int v:ov)if(dpoly(s.p,X0+(v%NX)*G,Y0+(v/NX)*G)<0.05)ok=true;
-      for(auto&c:fixedCu)if(c.net==nid&&c.p.size()==2&&(c.mask&s.mask)&&(inside(s.p,c.p[0].first,c.p[0].second)||inside(s.p,c.p[1].first,c.p[1].second)))ok=true;
+      if(stubVia.count(*it))ok=true;
       if(ok){auto&c=pcell[*it];comp.insert(comp.end(),c.begin(),c.end());it=todo.erase(it);}else++it;}}
   else{int first=*todo.begin();tree=pcell[first];todo.erase(first);}
   bool allok=true;
@@ -127,19 +128,26 @@ int main(int ac,char**av){ifstream f(av[1]);string t;Shape*last=nullptr;Zone*lz=
   for(int y=0;y<NY;y++)for(int x=0;x<NX;x++){double X=X0+x*G,Y=Y0+y*G;bool in=inside(edge,X,Y);double d=in?dpoly(edge,X,Y,false):0;for(int c=0;c<CLS;c++)if(d<EDGE+HW[c])for(int l=0;l<NL;l++)own[c][id(l,x,y)]=-1;}
   map<string,int> byname;for(auto&kv:nets)byname[kv.second.name]=kv.first;
   for(auto&s:sh)addStatic(s);for(auto&s:fixedCu)addStatic(s);
-  for(auto&k:keeps)around(k.p,0.26,[&](int x,int y,double X,double Y){double d=dpoly(k.p,X,Y);for(int l=0;l<NL;l++)if(k.mask>>l&1){if(k.tr==1)for(int q=0;q<VIA;q++)if(d<HW[q])own[q][id(l,x,y)]=-1;if(k.via&&d<VR){int16_t&o=own[VIA][id(l,x,y)];int g=byname["XMOS.1V0"];o=k.mask==7&&(o==0||o==g)?g:-1;}}});
+  for(auto&k:keeps)around(k.p,0.26,[&](int x,int y,double X,double Y){double d=dpoly(k.p,X,Y);for(int l=0;l<NL;l++)if(k.mask>>l&1){if(k.tr==1)for(int q=0;q<VIA;q++)if(d<HW[q])own[q][id(l,x,y)]=-1;if(k.via&&d<VR){int16_t&o=own[VIA][id(l,x,y)];int g=byname["XMOS.VDD"];o=k.mask==7&&(o==0||o==g)?g:-1;}}});
   // a pour on F (the +3V3 bridge) must not be perforated by foreign vias
   for(auto&z:zones)if(z.layer==0&&false)around(z.p,0.26,[&](int x,int y,double X,double Y){if(dpoly(z.p,X,Y)<VR)stat(VIA,id(0,x,y),z.net);});
   // no vias in or at soldered pads (solder would run into the hole), except thermal pads
   for(auto&s:sh)if(s.mask!=7&&!s.npth){double a=0;for(size_t i=0,j=s.p.size()-1;i<s.p.size();j=i++)a+=(s.p[j].first+s.p[i].first)*(s.p[j].second-s.p[i].second)/2;
     if(fabs(a)<4.)around(s.p,0.27,[&](int x,int y,double X,double Y){if(dpoly(s.p,X,Y)<0.27)viaHoleBlk[y*NX+x]=1;});}
   for(auto&s:fixedCu)if(s.p.size()==2)around(s.p,0,[&](int x,int y,double X,double Y){if(dpoly(s.p,X,Y)<0.05)for(int l=0;l<NL;l++)if(s.mask>>l&1)fixedCells[s.net].push_back(id(l,x,y));});
-  set<int> fx;if(getenv("DONE")){stringstream ds(getenv("DONE"));string w;while(ds>>w)for(auto&kv:nets)if(kv.second.name==w)fx.insert(kv.first);}for(auto&s:fixedCu)if(s.p.size()==2&&nets[s.net].name.compare(0,3,"GND")&&nets[s.net].name[0]!='+'&&nets[s.net].name.compare(0,5,"XMOS."))fx.insert(s.net);
+  set<int> fx;if(getenv("DONE")){stringstream ds(getenv("DONE"));string w;while(ds>>w)for(auto&kv:nets)if(kv.second.name==w)fx.insert(kv.first);}for(auto&s:fixedCu)if(s.p.size()==2&&(nets[s.net].name.compare(0,4,"USB.")==0||nets[s.net].name.compare(0,4,"HUB.")==0))fx.insert(s.net);
   for(auto&kv:nets){auto&n=kv.second;for(auto&z:zones)if(z.net==kv.first&&(z.layer==9||z.layer==1))n.plane=true;}
   for(auto&kv:nets)if(kv.second.plane)planeOK[kv.first].assign(NC,0);
   for(int y=0;y<NY;y++)for(int x=0;x<NX;x++){double X=X0+x*G,Y=Y0+y*G;for(auto&z:zones){if(z.layer==0){if(nets[z.net].plane&&inside(z.p,X,Y)&&dpoly(z.p,X,Y,false)>0.3)planeOK[z.net][y*NX+x]=2;continue;}
-      if(!inside(z.p,X,Y))continue;if(z.layer==9)planeOK[z.net][y*NX+x]=1;else{bool top=dpoly(z.p,X,Y,false)>0.4;for(auto&w:zones)if(w.layer==z.layer&&w.prio>z.prio&&dpoly(w.p,X,Y)<0.4)top=false;if(top&&!planeOK[z.net][y*NX+x])planeOK[z.net][y*NX+x]=1;const string&nm=nets[z.net].name;if((nm=="GND"||nm=="GNDU"||nm=="XMOS.1V0")&&lay2[y*NX+x]==0)lay2[y*NX+x]=-1;}}}
+      if(!inside(z.p,X,Y))continue;if(z.layer==9)planeOK[z.net][y*NX+x]=1;else{bool top=dpoly(z.p,X,Y,false)>0.4;for(auto&w:zones)if(w.layer==z.layer&&w.prio>z.prio&&dpoly(w.p,X,Y)<0.4)top=false;if(top&&!planeOK[z.net][y*NX+x])planeOK[z.net][y*NX+x]=1;const string&nm=nets[z.net].name;if((nm=="GND"||nm=="GNDU"||nm=="XMOS.VDD")&&lay2[y*NX+x]==0)lay2[y*NX+x]=-1;}}}
   for(size_t i=0;i<sh.size();i++){if(sh[i].net>0&&!sh[i].nc&&!fx.count(sh[i].net)){nets[sh[i].net].pads.push_back(i);}pcell[i]=padCells(sh[i]);}
+  // hand-laid (or kept) copper extends the pads it touches
+  {vector<Shape*> fc;for(auto&c:fixedCu)fc.push_back(&c);auto touch=[&](Shape*a,Shape*b){if(a->net!=b->net||!(a->mask&b->mask))return false;
+      for(auto&q:a->p)if(dpoly(b->p,q.first,q.second)<0.05)return true;for(auto&q:b->p)if(dpoly(a->p,q.first,q.second)<0.05)return true;return false;};
+    for(size_t i=0;i<sh.size();i++)if(sh[i].net>0&&!sh[i].nc&&!fx.count(sh[i].net)){vector<Shape*> st={&sh[i]};set<Shape*> seen;while(!st.empty()){Shape*a=st.back();st.pop_back();
+        for(auto*c:fc)if(c->net==sh[i].net&&!seen.count(c)&&touch(a,c)){seen.insert(c);st.push_back(c);
+          if(c->p.size()==1){stubVia.insert(i);int v=(int)round((c->cy-Y0)/G)*NX+(int)round((c->cx-X0)/G);for(int l=0;l<NL;l++)pcell[i].push_back(l*NC+v);}
+          else around(c->p,0,[&](int x,int y,double X,double Y){if(dpoly(c->p,X,Y)<0.05)for(int l=0;l<NL;l++)if(c->mask>>l&1)pcell[i].push_back(id(l,x,y));});}}}}
   vector<vector<int>> stages;set<int> seen;
   if(ac>3){ifstream g(av[3]);string line;while(getline(g,line)){stringstream ss(line);string w;vector<int> st;while(ss>>w){if(!byname.count(w)){fprintf(stderr,"unknown net %s\n",w.c_str());continue;}int i=byname[w];if(nets[i].pads.size()>1){st.push_back(i);seen.insert(i);}}if(st.size())stages.push_back(st);}}
   vector<int> rest;for(auto&kv:nets)if(!seen.count(kv.first)&&(kv.second.pads.size()>1||(kv.second.plane&&kv.second.pads.size())))rest.push_back(kv.first);stages.push_back(rest);
@@ -172,7 +180,7 @@ int main(int ac,char**av){ifstream f(av[1]);string t;Shape*last=nullptr;Zone*lz=
   // ground vias through the pours of F and B, one per 2.5 mm where there is room
   int k=0;for(const char*gn:{"GNDU","GND"}){int g=byname[gn];vector<int> sv=fixedVias[g];sv.insert(sv.end(),nets[g].vias.begin(),nets[g].vias.end());
   for(int y=4;y<NY;y+=10)for(int x=4;x<NX;x+=10){int c=y*NX+x;if(!planeOK[g][c]||!viaok(g,nets[g],c,sv))continue;double X=X0+x*G,Y=Y0+y*G;bool bad=false;
-    for(auto&z:zones)if(z.layer==1&&nets[z.net].name.compare(0,3,"GND")&&(nets[z.net].name=="XMOS.1V0"?dpoly(z.p,X,Y)<0.6:dpoly(z.p,X,Y,false)<0.7))bad=true;
+    for(auto&z:zones)if(z.layer==1&&nets[z.net].name.compare(0,3,"GND")&&(nets[z.net].name=="XMOS.VDD"?dpoly(z.p,X,Y)<0.6:dpoly(z.p,X,Y,false)<0.7))bad=true;
     for(int v:sv)if(hypot(v%NX-x,v/NX-y)<50)bad=true;if(bad)continue;
     o<<"V "<<gn<<" "<<X<<" "<<Y<<"\n";sv.push_back(c);k++;}}
   fprintf(stderr,"stitching vias %d\n",k);

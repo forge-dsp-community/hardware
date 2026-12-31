@@ -8,7 +8,7 @@
 #   mainboard side: GND, +3V3 (X101 pin 11): X101, X104, X106, X107, microSD, button, clock select
 #   USB side: GNDU, +3V3U made from the VBUS of the USB host: both USB sockets, hub, CP2102N, XMOS, QSPI flash
 # Only IC103, IC104, IC117 (and the EMC parts C117/R128) touch both sides.
-GND, V33, GNDU, V33U, X10, X50 = 'GND', '+3V3', 'GNDU', '+3V3U', 'XMOS.1V0', 'XMOS.5V0'
+GND, V33, GNDU, V33U, X09, X18, X50 = 'GND', '+3V3', 'GNDU', '+3V3U', 'XMOS.VDD', 'XMOS.1V8', 'XMOS.5V0'
 X33 = V33U
 
 R0603 = 'Resistor_SMD:R_0603_1608Metric'
@@ -20,32 +20,73 @@ ISO = 'Package_SO:SSOP-16_3.9x4.9mm_P0.635mm'
 
 # generated symbols: name -> (left pins, right pins) as [(number, name, type)], description
 SYMBOLS = {
-    'XU208-128-TQ64': (
-        [('22', 'USB.VDD.33', 'power_in'), ('3', 'VDD.IO.1', 'power_in'), ('13', 'VDD.IO.2', 'power_in'),
-         ('34', 'VDD.IO.3', 'power_in'), ('44', 'VDD.IO.4', 'power_in'), ('55', 'VDD.IO.5', 'power_in'),
-         ('27', 'USB.VDD', 'power_in'), ('9', 'VDD.1', 'power_in'), ('10', 'VDD.2', 'power_in'),
-         ('20', 'VDD.3', 'power_in'), ('31', 'VDD.4', 'power_in'), ('39', 'VDD.5', 'power_in'),
-         ('40', 'VDD.6', 'power_in'), ('41', 'VDD.7', 'power_in'), ('52', 'VDD.8', 'power_in'),
-         ('56', 'VDD.9', 'power_in'), ('59', 'VDD.10', 'power_in'), ('53', 'PLL.VDD', 'power_in'),
-         ('54', 'PLL.GND', 'power_in'), ('58', 'CLK', 'input'), ('57', 'RESET', 'input'),
-         ('25', 'USB.DP', 'bidirectional'), ('26', 'USB.DM', 'bidirectional'), ('23', 'USB.VBUS', 'input'),
-         ('24', 'USB.RTUNE', 'passive'),
-         ('14', 'NC.1', 'no_connect'), ('16', 'NC.2', 'no_connect'), ('21', 'NC.3', 'no_connect'),
-         ('30', 'NC.4', 'no_connect'), ('32', 'NC.5', 'no_connect'), ('33', 'NC.6', 'no_connect'),
-         ('60', 'NC.7', 'no_connect'), ('61', 'NC.8', 'no_connect'), ('62', 'NC.9', 'no_connect'),
-         ('63', 'NC.10', 'no_connect')],
-        [('2', 'DOUT/DSD_R', 'output'), ('4', 'BCLK/DSD_CLK', 'output'), ('1', 'LRCK/DSD_L', 'output'),
-         ('42', 'SPDIF', 'output'), ('64', 'MCLK', 'input'), ('28', 'SDA', 'bidirectional'),
-         ('29', 'SCL', 'bidirectional'), ('43', 'GPI.0', 'input'), ('45', 'GPI.1', 'input'),
-         ('47', 'GPI.2', 'input'), ('49', 'GPI.3', 'input'), ('50', 'GPI.4', 'input'), ('51', 'GPI.5', 'input'),
-         ('46', 'GPI.6', 'input'), ('48', 'GPI.7', 'input'), ('35', 'GPIO.0/S_AUD_STRM', 'output'),
-         ('36', 'GPIO.1/S_USB_HOST', 'output'), ('37', 'GPIO.2/S_DSD_MODE', 'output'),
-         ('38', 'GPIO.3/MCLK_SEL', 'output'), ('5', 'GPIO.4/S_DSD_128', 'bidirectional'),
-         ('6', 'GPIO.5/S_SP_1', 'bidirectional'), ('7', 'GPIO.6', 'bidirectional'), ('8', 'GPIO.7', 'bidirectional'),
-         ('11', 'SPI.CS.N', 'output'), ('12', 'SPI.CLK', 'output'), ('15', 'QSPI.D0/SELF.PWR', 'bidirectional'),
-         ('17', 'QSPI.D1/UAC1_SEL', 'bidirectional'), ('18', 'QSPI.D2/384K_EN', 'bidirectional'),
-         ('19', 'QSPI.D3/HID_EN', 'bidirectional'), ('65', 'PAD', 'power_in')],
-        'XMOS xCORE-200 XU208-128-TQ64, USB 2.0 audio (pin names as in the original schematic)'),
+    'XU316-1024-QF60B': (
+        [('4', 'VDD.1', 'power_in'),
+         ('12', 'VDD.2', 'power_in'),
+         ('19', 'VDD.3', 'power_in'),
+         ('27', 'VDD.4', 'power_in'),
+         ('34', 'VDD.5', 'power_in'),
+         ('42', 'VDD.6', 'power_in'),
+         ('49', 'VDD.7', 'power_in'),
+         ('57', 'VDD.8', 'power_in'),
+         ('61', 'VDD.9', 'power_in'),
+         ('62', 'VDD.10', 'power_in'),
+         ('63', 'VDD.11', 'power_in'),
+         ('64', 'VDD.12', 'power_in'),
+         ('8', 'VDDIOL', 'power_in'),
+         ('38', 'VDDIOR', 'power_in'),
+         ('52', 'VDDIOT', 'power_in'),
+         ('17', 'VDDIOB18.1', 'power_in'),
+         ('26', 'VDDIOB18.2', 'power_in'),
+         ('22', 'PLL_AVDD', 'power_in'),
+         ('30', 'USB_VDD33', 'power_in'),
+         ('31', 'USB_VDD18', 'power_in'),
+         ('16', 'XIN', 'input'),
+         ('15', 'XOUT', 'no_connect'),
+         ('21', '~{RST}', 'input'),
+         ('29', 'USB_DP', 'bidirectional'),
+         ('28', 'USB_DM', 'bidirectional'),
+         ('24', 'TCK', 'input'),
+         ('23', 'TMS', 'input'),
+         ('18', 'TDI', 'input'),
+         ('20', 'TDO', 'output'),
+         ('25', 'NC', 'no_connect'),
+         ('65', 'VSS', 'power_in')],
+        [('3', 'X0D01/QSPI_CS', 'bidirectional'),
+         ('5', 'X0D10/QSPI_CLK', 'bidirectional'),
+         ('59', 'X0D04/QSPI_D0', 'bidirectional'),
+         ('1', 'X0D05/QSPI_D1', 'bidirectional'),
+         ('60', 'X0D06/QSPI_D2', 'bidirectional'),
+         ('2', 'X0D07/QSPI_D3', 'bidirectional'),
+         ('14', 'X1D11/1D', 'bidirectional'),
+         ('13', 'X1D10/1C', 'bidirectional'),
+         ('10', 'X1D01/1B', 'bidirectional'),
+         ('9', 'X1D00/1A', 'bidirectional'),
+         ('11', 'X1D09/4A3', 'bidirectional'),
+         ('32', 'X1D13/1F', 'bidirectional'),
+         ('39', 'X1D22/1G', 'bidirectional'),
+         ('53', 'X1D34/1K', 'bidirectional'),
+         ('33', 'X1D16/4D0', 'bidirectional'),
+         ('35', 'X1D17/4D1', 'bidirectional'),
+         ('36', 'X1D18/4D2', 'bidirectional'),
+         ('37', 'X1D19/4D3', 'bidirectional'),
+         ('6', 'X0D00/1A', 'bidirectional'),
+         ('7', 'X0D11/1D', 'bidirectional'),
+         ('40', 'X0D29/4F1', 'bidirectional'),
+         ('54', 'X0D30/4F2', 'bidirectional'),
+         ('55', 'X0D31/4F3', 'bidirectional'),
+         ('56', 'X0D32/4E2', 'bidirectional'),
+         ('58', 'X0D33/4E3', 'bidirectional'),
+         ('41', 'X0D35/1L', 'bidirectional'),
+         ('43', 'X0D36/1M', 'bidirectional'),
+         ('44', 'X0D37/1N', 'bidirectional'),
+         ('45', 'X0D38/1O', 'bidirectional'),
+         ('47', 'X0D39/1P', 'bidirectional'),
+         ('46', 'X0D40/8D4', 'bidirectional'),
+         ('50', 'X0D41/8D5', 'bidirectional'),
+         ('48', 'X0D42/8D6', 'bidirectional'),
+         ('51', 'X0D43/8D7', 'bidirectional')],
+        'XMOS xcore.ai XU316-1024-QF60B, 2 tiles, USB 2.0 high speed (datasheet 2021/06/25)'),
     'CP2102N': (
         [('7', 'VREGIN', 'power_in'), ('8', 'VBUS', 'input'), ('6', 'VDD', 'power_in'), ('4', 'D+', 'bidirectional'),
          ('5', 'D-', 'bidirectional'), ('3', 'GND', 'power_in'), ('29', 'EP', 'power_in')],
@@ -90,6 +131,10 @@ SYMBOLS = {
         [('3', 'VIN', 'power_in'), ('4', 'EN', 'input'), ('1', 'GND', 'power_in')],
         [('2', 'SW', 'power_out'), ('5', 'FB', 'input'), ('6', 'PG', 'open_collector')],
         'TI TPS62A01A 2.4 MHz 1 A step-down, forced PWM, adjustable, SOT-563 (DRL)'),
+    'TLV755P': (
+        [('1', 'IN', 'power_in'), ('3', 'EN', 'input'), ('2', 'GND', 'power_in')],
+        [('5', 'OUT', 'power_out'), ('4', 'NC', 'no_connect')],
+        'TI TLV755P 500 mA LDO, SOT-23-5'),
     'STM1061': (
         [('3', 'VCC', 'power_in'), ('2', 'GND', 'power_in')],
         [('1', '~{OUT}', 'open_collector')],
@@ -209,28 +254,36 @@ part('SW101', 'UA:SW_SIDE', 'EVPAEBB2A', 'UsbAudioPCB_NG:SW_Panasonic_EVPAE_Kant
 R('R126', '2K2', 'SW.UPD', V33)       # PORT: R121..R126 are single resistors instead of the arrays RN102, RN104, RN105
 
 # ---------------- sheet 2: XMOS, clock select, QSPI flash shared with the base board
-xu = dict(_22=X33, _3=X33, _13=X33, _34=X33, _44=X33, _55=X33,
-          _27=X10, _9=X10, _10=X10, _20=X10, _31=X10, _39=X10, _40=X10, _41=X10, _52=X10, _56=X10, _59=X10,
-          _53='XMOS.PLL.VDD', _54=GNDU, _58='XMOS.CLK', _57='XMOS.POR', _25='USB.1.DP', _26='USB.1.DM',
-          _23='XMOS.VBUS.SENSE', _24='XMOS.RTUNE',
-          _2='I2S.SDATA.X', _4='I2S.BCLK.X', _1='I2S.LRCK.X', _42='SPDIF.X', _64='XMOS.MCLK',
-          _35='XMOS.LED1', _36='XMOS.LED2', _38='MCLK.SEL',
-          _11='XQ.CS', _12='XQ.CLK', _15='XQ.D0', _17='XQ.D1', _18='XQ.D2', _19='XQ.D3', _65=GNDU)
-for n in (14, 16, 21, 30, 32, 33, 60, 61, 62, 63, 28, 29, 43, 45, 47, 49, 50, 51, 46, 48, 37, 5, 6, 7, 8):
-    xu[f'_{n}'] = ''
-part('IC114', 'UA:XU208-128-TQ64', 'XU208-128-TQ64-I10', 'Package_QFP:TQFP-64-1EP_10x10mm_P0.5mm_EP5.305x5.305mm_ThermalVias', '', 'B', **xu)
-for i in range(1, 7): C(f'C{i}', '100nF', X33, GNDU)
-for i in range(7, 18): C(f'C{i}', '100nF', X10, GNDU)
-R('R3', '4R7', X10, 'XMOS.PLL.VDD')
-C('C20', '100nF', 'XMOS.PLL.VDD', GNDU)
+# XU316 instead of the XU208 of the original (decision of 2026-12-31). Ports for the audio firmware (tile 1 = audio, tile 0 = USB):
+#   tile 1: MCLK in 1D, BCLK 1C, LRCK 1G, SDATA 1K, S/PDIF out 1F, clock select 4D3
+#   tile 0: MCLK in 1D (feedback for USB), LED "audio stream" 4F2, LED "USB host" 4F3, flash 1B 1C 4B
+xu = dict(_8=X33, _38=X33, _52=X33, _30=X33, _17=X18, _26=X18, _31=X18, _22='XMOS.PLL.VDD',
+          _16='XMOS.CLK', _15='', _21='XMOS.POR', _29='USB.1.DP.X', _28='USB.1.DM', _25='', _65=GNDU,
+          _24='JTAG.TCK', _23='JTAG.TMS', _18='JTAG.TDI', _20='JTAG.TDO',
+          _53='I2S.SDATA.X', _13='I2S.BCLK.X', _39='I2S.LRCK.X', _32='SPDIF.X', _14='XMOS.MCLK', _7='XMOS.MCLK',
+          _54='XMOS.LED1', _55='XMOS.LED2', _37='MCLK.SEL',
+          _3='XQ.CS', _5='XQ.CLK', _59='XQ.D0', _1='XQ.D1', _60='XQ.D2', _2='XQ.D3')
+for n in (4, 12, 19, 27, 34, 42, 49, 57, 61, 62, 63, 64): xu[f'_{n}'] = X09
+for n in (6, 9, 10, 11, 33, 35, 36, 40, 41, 43, 44, 45, 46, 47, 48, 50, 51, 56, 58): xu[f'_{n}'] = ''
+part('IC114', 'UA:XU316-1024-QF60B', 'XU316-1024-QF60B-I24', 'UsbAudioPCB_NG:XMOS_QF60B_7x7mm_P0.4mm', 'C7158745', 'B', **xu)
+for i in range(1, 5): C(f'C{i}', '100nF', X33, GNDU, fp=C0402)          # VDDIOL, VDDIOR, VDDIOT, USB_VDD33
+for i in (5, 6, 15): C(f'C{i}', '100nF', X18, GNDU, fp=C0402)           # VDDIOB18 (2), USB_VDD18
+for i in range(7, 15): C(f'C{i}', '100nF', X09, GNDU, fp=C0402)
+part('FB1', 'Device:FerriteBead', '600R BLM15AG601SN1D', 'Inductor_SMD:L_0402_1005Metric', '', 'B', _1=X09, _2='XMOS.PLL.VDD')
+C('C17', '1µF', 'XMOS.PLL.VDD', GNDU, fp=C0402)
+# 1.8 V for the lower I/O bank (clock, reset, JTAG) and the USB PHY, about 40 mA
+part('IC120', 'UA:TLV755P', 'TLV75518PDBVR', 'Package_TO_SOT_SMD:SOT-23-5', '', 'B', _1=X33, _3=X33, _2=GNDU, _5=X18, _4='')
+C('C16', '1µF', X33, GNDU, fp=C0402)
+C('C20', '10µF/6.3V', X18, GNDU)
 part('Q101', 'UA:OSC_4PIN', '24.000MHz OT322524MJBA4SL', 'Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm', 'C717686', 'B',
-     _4=X33, _1=X33, _2=GNDU, _3='XMOS.CLK.OSC')
-C('C21', '100nF', X33, GNDU)
+     _4=X18, _1=X18, _2=GNDU, _3='XMOS.CLK.OSC')      # 1.8 V: XIN takes no more
+C('C21', '100nF', X18, GNDU)
 R('R4', '50R', 'XMOS.CLK.OSC', 'XMOS.CLK')       # PORT: E24 51R would also do
-R('R6', '10K', X50, 'XMOS.VBUS.SENSE')
-R('R7', '47K', X50, GNDU)          # bleeder of the VBUS input capacitance, not a divider (XU208 datasheet fig. 15)
-C('C34', '100nF', 'XMOS.VBUS.SENSE', GNDU)
-R('R2', '43R2', 'XMOS.RTUNE', GNDU)
+R('R7', '47K', X50, GNDU)          # bleeder of the VBUS input capacitance
+R('R133', '0R', 'USB.1.DP.X', 'USB.1.DP')        # bridge: D+ and D- of the XU316 lie the other way round than on the hub
+# test pads to program flash and chip over JTAG (XTAG, 1.8 V level)
+for i, n in enumerate(('JTAG.TCK', 'JTAG.TMS', 'JTAG.TDI', 'JTAG.TDO', 'XMOS.POR', X18, GNDU), 1):
+    part(f'TP{i}', 'Connector:TestPoint', n.split('.')[-1], 'TestPoint:TestPoint_Pad_D1.0mm', '', 'B', _1=n)
 part('RN103', 'Device:R_Pack04', '4x50R', 'Resistor_SMD:R_Array_Convex_4x0603', '', 'B',
      _1='ISO.SDATA', _8='IN.I2S.SDATA.0', _3='ISO.BCLK', _6='IN.I2S.BCLK.0', _2='ISO.LRCK', _7='IN.I2S.LRCK.0',
      _4='ISO.SPDIF', _5='IN.SPDIF.1')
@@ -265,7 +318,8 @@ part('IC103', 'UA:ISO7741', 'ISO7741DBQR', ISO, 'C913840', 'F',
      _16=V33U, _14='XQ.CS', _13='XQ.CLK', _12='XQ.D0', _11='XQ.D1', _10='XMOS.HELD', _9=GNDU, _15=GNDU)
 C('C33', '100nF', V33, GND, fp=C0402)
 C('C35', '100nF', V33U, GNDU, fp=C0402)
-part('IC105', 'UA:SN74LVC1G04', '74LVC1G04DBV', 'Package_TO_SOT_SMD:SOT-23-5', '', 'B',
+# LV1T: takes the 1.8 V level of the reset line at 3.3 V supply
+part('IC105', 'UA:SN74LVC1G04', 'SN74LV1T04DBVR', 'Package_TO_SOT_SMD:SOT-23-5', 'C141355', 'B',
      _2='XMOS.POR', _4='XMOS.HELD', _5=V33U, _3=GNDU, _1='')
 # chip select only without a card (CARD.SWITCH high), else card commands would reach the flash
 part('IC106', 'UA:SN74LVC1G126', '74LVC1G126DBV', 'Package_TO_SOT_SMD:SOT-23-5', '', 'B',
@@ -315,17 +369,17 @@ C('C24', '100nF', X33, GNDU)
 part('IC110', 'UA:TPS62A01A', 'TPS62A01ADRLR', 'Package_TO_SOT_SMD:SOT-563', 'C5181455', 'B',
      _3=X33,                   # PORT: buck input from +3V3U (was XMOS.5V0 = USB VBUS)
      _4='XMOS.3V3.PG', _1=GNDU, _2='XMOS.SW', _5='XMOS.FB', _6='')
-part('L1', 'Device:L', '1µH LQM2HPN1R0MG0L', 'Inductor_SMD:L_1008_2520Metric', '', 'B', _1='XMOS.SW', _2=X10)
+part('L1', 'Device:L', '1µH LQM2HPN1R0MG0L', 'Inductor_SMD:L_1008_2520Metric', '', 'B', _1='XMOS.SW', _2=X09)
 C('C25', '4.7µF/16V', X33, GNDU, fp=C0805)
-R('R123', '10K 1%', X10, 'XMOS.FB')      # 0.6 V x (1 + 10/15) = 1.00 V
-R('R124', '15K 1%', 'XMOS.FB', GNDU)
-C('C27', '22µF/10V', X10, GNDU, fp=C0805)
-# PORT: TPS3808 instead of the ADM1085 (last time buy). SENSE = core supply (reset below 0.89 V), delay about 13 ms (C28)
+R('R123', '10K 1%', X09, 'XMOS.FB')      # 0.6 V x (1 + 10/20) = 0.90 V
+R('R124', '20K 1%', 'XMOS.FB', GNDU)
+C('C27', '22µF/10V', X09, GNDU, fp=C0805)
+# PORT: TPS3808 instead of the ADM1085 (last time buy). SENSE = core supply (reset below 0.81 V), delay about 13 ms (C28)
 part('IC111', 'UA:TPS3808G01', 'TPS3808G01DBVR', 'Package_TO_SOT_SMD:SOT-23-6', 'C19653', 'B',
-     _6=X33, _5='XMOS.1V0.DIV', _3='XMOS.EN', _4='XMOS.CEXT', _2=GNDU, _1='XMOS.POR')
-R('R132', '10K', X33, 'XMOS.POR', fp=R0402)          # open drain output
-R('R8', '12K 1%', X10, 'XMOS.1V0.DIV')
-R('R9', '10K 1%', 'XMOS.1V0.DIV', GNDU)
+     _6=X33, _5='XMOS.VDD.DIV', _3='XMOS.EN', _4='XMOS.CEXT', _2=GNDU, _1='XMOS.POR')
+R('R132', '10K', X18, 'XMOS.POR', fp=R0402)          # open drain output, the reset input of the XU316 belongs to the 1.8 V bank
+R('R8', '10K 1%', X09, 'XMOS.VDD.DIV')
+R('R9', '10K 1%', 'XMOS.VDD.DIV', GNDU)
 C('C28', '2.2nF', 'XMOS.CEXT', GNDU)
 
 # ---------------- PORT: USB hub on the USB B socket (hardware#4): port 1 = XMOS, port 2 = CP2102N, which

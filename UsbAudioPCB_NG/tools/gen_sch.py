@@ -133,7 +133,7 @@ def prop(k, v, x, y, hide=False):
 for p in P:
     X, Y, full, body, pins = p['_at']
     ys = [v[1] for v in pins.values()]
-    lines = [f'\t(symbol\n\t\t(lib_id "{full}")\n\t\t(at {X:.2f} {Y:.2f} 0)\n\t\t(unit 1)\n\t\t(body_style 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(in_pos_files yes)\n\t\t(dnp {'yes' if p['dnp'] else 'no'})\n\t\t(uuid "{U()}")',
+    lines = [f'\t(symbol\n\t\t(lib_id "{full}")\n\t\t(at {X:.2f} {Y:.2f} 0)\n\t\t(unit 1)\n\t\t(body_style 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom {'no' if p['ref'].startswith('TP') else 'yes'})\n\t\t(on_board yes)\n\t\t(in_pos_files yes)\n\t\t(dnp {'yes' if p['dnp'] else 'no'})\n\t\t(uuid "{U()}")',
              prop('Reference', p['ref'], X, Y - max(ys) - 3.5), prop('Value', p['val'], X, Y - min(ys) + 3.5),
              prop('Footprint', p['fp'], X, Y, True), prop('Datasheet', '', X, Y, True), prop('Description', '', X, Y, True)]
     if p['lcsc']: lines.append(prop('LCSC', p['lcsc'], X, Y, True))
@@ -155,7 +155,7 @@ for p in P:
 # power flags on the supply nets fed from outside or through a ferrite
 flag_full, flag_body = lib_sym('power:PWR_FLAG')
 fx = 20.32
-for k, net in enumerate(['GND', '+3V3', 'GNDU', '+3V3U', 'COM.VBUS', 'AUD.VBUS', 'XMOS.5V0', 'XMOS.1V0', 'XMOS.PLL.VDD']):
+for k, net in enumerate(['GND', '+3V3', 'GNDU', '+3V3U', 'COM.VBUS', 'AUD.VBUS', 'XMOS.5V0', 'XMOS.VDD', 'XMOS.PLL.VDD']):
     x, y = fx + k * 30.48, H - 25.4
     items.append(f'\t(symbol\n\t\t(lib_id "{flag_full}")\n\t\t(at {x:.2f} {y:.2f} 0)\n\t\t(unit 1)\n\t\t(body_style 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(in_pos_files yes)\n\t\t(dnp no)\n\t\t(uuid "{U()}")\n'
                  + prop('Reference', f'#FLG{k + 1:02d}', x, y - 5, True) + '\n' + prop('Value', 'PWR_FLAG', x, y - 3) + '\n'
