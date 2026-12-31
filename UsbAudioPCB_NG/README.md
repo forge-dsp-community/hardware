@@ -52,7 +52,9 @@ Micro-USB (X105) ─────────────────────
 - **Umriss:** 52,1 × 38,1 mm, das sind 11,4 mm weniger Breite als beim Original (63,5 × 38,1 mm). Der Ausleger rechts entfällt: Der CP2102N sitzt neben X101,
   die Versorgung hinter dem microSD-Halter. Stecker, Taster und die Aussparung über X-PDI liegen wie im Original.
 - **Taster SW101:** Panasonic EVPAEBB2A in der Aussparung der Platinenkante wie im Original (siehe oben).
-- **Bauhöhe auf Seite F:** Als Platz zum Mainboard sind 6 mm angenommen (freie Stiftlänge der Stiftleisten ohne Kunststoffsockel). Das höchste neue Teil hat 1,75 mm.
+- **Bauhöhe auf Seite F:** Die Platine liegt rechnerisch 11,1 mm über dem Mainboard (Buchsenleiste 8,5 mm und Kunststoff der Stiftleiste 2,5 mm). Das höchste neue Teil hat 1,75 mm.
+  Über den 9,7 mm hohen Toslink-Buchsen (am Gerät gemessen) dürfen Bauteile höchstens 1,0 mm hoch sein. Deshalb sind C25 und C27 flache Typen (höchstens 0,95 und 1,0 mm, GRM219R61C475KE15D und GRM219R61C226ME15L),
+  L1 hat laut Hersteller höchstens 1,0 mm. Damit bleiben rund 0,4 mm. Übliche 0805-Kondensatoren mit 1,25 mm hätten nur rund 0,1 mm Luft, beim Bestücken also **nicht ersetzen**.
 - **Lagenaufbau:** JLC04161H-7628, vier Lagen: F, In1 = Masse der jeweiligen Seite, In2 = Versorgungen, B. Unter den High-Speed-Paaren ist In2 Masse.
   Die Paare (0,25 mm breit, 0,15 mm Abstand, rechnerisch etwa 90 Ω) liegen auf B ohne Lagenwechsel.
   **Impedanzkontrolle mitbestellen**, die Werte sind nicht vom Fertiger bestätigt.
