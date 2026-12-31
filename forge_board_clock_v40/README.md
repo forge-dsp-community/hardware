@@ -23,7 +23,9 @@ Umriss, Steckzunge, Bauteilplätze, Leiterbahnführung und Netze stammen aus den
 | Kondensatoren | 100 nF und 10 µF, C107 10 nF | Stützung, C107 am Rauschfilter des Reglers |
 | IC102 | 24,576 MHz, 3,3 V, DIP-14 | Frequenz aus der Firmware (`BAS_SI5338_MCLK_INIT`). Der 96ELN-3 braucht 49,152 MHz |
 
-**Abweichung vom Original-Schaltplan:** IC101 ist ein LT1761-**3.3**. Im Original steht „LT1761-5V0“. Aus 5 V lassen sich aber keine geregelten 5 V machen, und der Takteingang des Si5338 verträgt höchstens 3,73 V. Was auf der echten Platine bestückt ist, sollte jemand am Gerät ablesen.
+**Versorgung:** Der Kontakt heißt im Original-Schaltplan „5V0“, das Mainboard liefert dort aber **7,5 V** (im Gerät ab Werk über einen roten Draht). An diesem Netz hängen nur P101, C102, C106 und IC101, alle vertragen 7,5 V.
+
+**Offen ist IC101:** Im Original-Schaltplan steht „LT1761-5V0“. Mit 7,5 V am Eingang ist das möglich. Dann liefe der Oszillator mit 5 V, und R101 mit R5 müsste den Takt als Teiler auf höchstens 3,73 V bringen, mehr verträgt der Eingang des Si5338 nicht. Der Nachbau nimmt den LT1761-**3.3** mit einem 3,3-V-Oszillator, damit braucht er keinen Teiler. Klären lässt es sich am Originalgerät: Spannung am Oszillator zwischen Pin 14 und Pin 7 messen.
 
 Der Oszillator steht wie im Original über den Bauteilen des Reglers. Er braucht deshalb etwas Abstand zur Platine.
 
@@ -55,7 +57,7 @@ Grau: beide, rot: nur Original, blau: nur Nachbau. Rote Säume an Leiterbahnen h
 
 ## Am Aufbau zu prüfen
 
-1. Aufdruck von IC101 auf einer Originalplatine: 3,3 V oder 5 V?
+1. Spannung am Oszillator einer Originalplatine (Pin 14 gegen Pin 7): 3,3 V oder 5 V?
 2. Passform der Steckzunge und der Höhe von IC102.
 3. 3,3 V am Oszillator, bevor der Si5338 bestückt wird.
 4. Alle fünf Takte mit dem Oszilloskop: Frequenz, Pegel, Überschwingen.

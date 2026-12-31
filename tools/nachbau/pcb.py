@@ -7,6 +7,7 @@ from fp import FPS
 from pcbnew import VECTOR2I, FromMM as mm
 NAME, LIB, off = B.NAME, B.LIB, 100.0; uid = lambda s: str(uuid.uuid5(uuid.uuid5(uuid.NAMESPACE_URL, 'forge-nachbau/' + NAME), s))
 J = json.load(open(D + '/tools/layout.json')); LN = {'F.Cu': pn.F_Cu, 'In1.Cu': pn.In1_Cu, 'In2.Cu': pn.In2_Cu, 'B.Cu': pn.B_Cu}
+getattr(B, 'aenderung', lambda J: None)(J)                 # bewusste Abweichungen vom Originalkupfer
 P = lambda x, y: VECTOR2I(mm(round(off + x, 4)), mm(round(off + y, 4)))
 f = D + '/' + NAME + '.kicad_pcb'
 if os.path.exists(f): os.remove(f)
@@ -35,7 +36,7 @@ for p in B.PARTS:
     fp.SetOrientationDegrees(r); fp.SetReference(p['ref']); fp.SetValue(p['value']); fp.SetPath(pn.KIID_PATH(''.join('/' + uid(q) for q in ([p['sheet']] if p.get('sheet') else []) + ['sym' + p['ref']])))
     fp.SetSheetname('/' + (p.get('sheet') + '/' if p.get('sheet') else '')); fp.SetSheetfile((p.get('sheet') or NAME) + '.kicad_sch')
     fd = pn.PCB_FIELD(fp, pn.FIELD_T_USER, 'MPN'); fd.SetText(p['mpn']); fd.SetVisible(False); fd.SetLayer(pn.F_Fab if p['side'] == 'F' else pn.B_Fab); fp.Add(fd)
-    if p.get('dnp'): fp.SetDNP(True); fp.SetExcludedFromBOM(True); fp.SetExcludedFromPosFiles(True)
+    if p.get('dnp'): fp.SetDNP(True); fp.SetExcludedFromBOM(True); fp.SetExcludedFromPosFiles(True); fp.Models().clear()
     FP[p['ref']] = fp; want = [(q['num'], x, y) for q, x, y, *_ in match.pads(p)]
     for pad in fp.Pads():
         k = pad.GetNumber()
