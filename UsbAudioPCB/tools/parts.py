@@ -106,8 +106,8 @@ SYMBOLS = {
     'UFL': (
         [('1', 'SIG', 'passive')], [('2', 'GND', 'passive')], 'Hirose U.FL-R-SMT-1'),
     'SW_SIDE': (
-        [('1', '1', 'passive')], [('2', '2', 'passive'), ('MP', 'MP', 'passive')],
-        'Side-actuated tact switch with mounting pads'),
+        [('1', '1', 'passive')], [('2', '2', 'passive')],
+        'Side-actuated tact switch in a cut-out of the board edge'),
 }
 
 # ref, symbol, value, footprint, lcsc, side, pins
@@ -143,8 +143,8 @@ part('RN101', 'Device:R_Pack04', '4x47K', 'Resistor_SMD:R_Array_Convex_4x0603', 
      _1='SD.DAT1', _8=V33, _2='SPI1.MISO', _7=V33, _3='CARD.SWITCH', _6=V33, _4=GND, _5='FIRMWARE.UPDATE')
 C('C104', '100nF', V33, GND)
 C('C105', '4.7µF/6.3V', V33, GND, fp=C0805)
-part('SW101', 'UA:SW_SIDE', 'FIRMWARE UPDATE', 'Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010', '', 'B',
-     _1='FIRMWARE.UPDATE', _2='SW.UPD', MP=GND)
+part('SW101', 'UA:SW_SIDE', 'EVPAEBB2A', 'UsbAudioPCB:SW_Panasonic_EVPAE_Kante', 'C79149', 'B',
+     _1='FIRMWARE.UPDATE', _2='SW.UPD')
 R('RN105B', '2K2', 'SW.UPD', V33)       # PORT: single resistors instead of the 2K2 array RN105
 
 # ---------------- sheet 2: XMOS, clock select, QSPI flash shared with the base board

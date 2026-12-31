@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "UsbAudioPCB_NG") (type "KiCad") (uri "${KIPRJMOD}/UsbAudioPCB_NG.pretty") (options "") (descr "Footprints dieser Platine"))
+)

@@ -19,7 +19,7 @@ def V(x, y): return pcbnew.VECTOR2I(mm(ORIGIN[0] + x), mm(ORIGIN[1] + y))
 # outline in mil (Eagle grid of the original), clockwise from the lower left
 MIL = 0.0254
 OUTLINE = [(0, 1070), (100, 1070), (100, 160), (900, 160), (900, 0), (1480, 0), (1480, 60), (1495, 66), (1615, 66),
-           (1630, 60), (1630, 0), (1965, 0), (1965, 160), (2500, 160), (2500, 650), (1870, 650), (1770, 750),
+           (1630, 60), (1630, 0), (1965, 0), (1965, 160), (2050, 160), (2050, 650), (1870, 650), (1770, 750),
            (1770, 1500), (0, 1500)]
 from placement import PLACE, KEEPOUT_B      # ref -> (x, y, rot, side) in board mm
 # placement variants (tools/place_search.py): JSON {ref: [x, y, rot, side]} on top of placement.py; the board is
@@ -204,7 +204,7 @@ t = t.replace('Oscillator.3dshapes/Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm.ste
 # parts without a model in the KiCad packages: same body with another pad size, or a simplified body from tools/models3d.py
 t = t.replace('QFN-24-1EP_4x4mm_P0.5mm_EP2.5x2.5mm.step', 'QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm.step')
 for _old, _new in (('Connector_USB.3dshapes/USB_B_OST_USB-B1HSxx_Horizontal', 'USB_B_vereinfacht'), ('Connector_Card.3dshapes/microSD_HC_Hirose_DM3BT-DSF-PEJS', 'microSD_DM3BT_vereinfacht'),
-                   ('Button_Switch_SMD.3dshapes/SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010', 'SW_SKRTLAE010_vereinfacht'), ('Connector_USB.3dshapes/USB_Micro-B_Molex-105017-0001', 'USB_Micro-B_105017_vereinfacht'),
+                   ('Connector_USB.3dshapes/USB_Micro-B_Molex-105017-0001', 'USB_Micro-B_105017_vereinfacht'),
                    ('Package_DFN_QFN.3dshapes/Texas_UQFN-10_1.5x2mm_P0.5mm', 'UQFN-10_1.5x2mm_vereinfacht')):
     assert _old in t, _old
     t = t.replace('${KICAD10_3DMODEL_DIR}/' + _old + '.step', '${KIPRJMOD}/3d/' + _new + '.step')
