@@ -4548,7 +4548,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "Side-actuated tact switch with mounting pads"
+			(property "Description" "Side-actuated tact switch in a cut-out of the board edge"
 				(at 0 0.00 0)
 				(effects
 					(font
@@ -4600,24 +4600,6 @@
 				)
 					)
 					(number "2"
-						(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-					)
-				)
-				(pin passive line
-					(at 7.62 -2.54 180)
-					(length 2.54)
-					(name "MP"
-						(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-					)
-					(number "MP"
 						(effects
 					(font
 						(size 1.27 1.27)
@@ -7867,15 +7849,15 @@
 				)
 			)
 		)
-		(property "Value" "FIRMWARE UPDATE"
-			(at 137.16 168.60 0)
+		(property "Value" "EVPAEBB2A"
+			(at 137.16 166.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010"
+		(property "Footprint" "UsbAudioPCB:SW_Panasonic_EVPAE_Kante"
 			(at 137.16 162.56 0)
 			(effects
 				(font
@@ -7902,13 +7884,19 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C79149"
+			(at 137.16 162.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "154be36e-7c90-4a88-8095-5dab044118df")
 		)
 		(pin "2"
-			(uuid "343944a4-b78c-4640-a287-0a294d28958a")
-		)
-		(pin "MP"
 			(uuid "7f507eae-8158-40d8-99e4-8d76ad04e919")
 		)
 		(instances
@@ -15241,16 +15229,6 @@
 				(justify left bottom)
 			)
 		(uuid "178f794b-a886-47af-a85c-99c187eb1e8d")
-	)
-	(label "GND"
-		(at 144.78 165.1 0)
-		(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		(uuid "532e5847-d633-426e-a049-a75ab4fef0c6")
 	)
 	(label "SW.UPD"
 		(at 190.5 163.83 90)

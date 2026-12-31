@@ -2,7 +2,7 @@
 # KiCad 10): python3 tools/models3d.py   (needs cadquery, writes 3d/*.step; the results are in the repository)
 # They are plain boxes with openings, NOT the models of the manufacturers. Outlines from the footprints, heights:
 #   DM3BT 1.83 mm (Hirose), UQFN-10 0.55 mm (TI RSW/RSE max.), Micro-USB 2.7 mm (KiCad model of the Molex 47346-0001),
-#   USB-B 10.9 mm (usual shape), SKRTLAE010 1.65 mm (assumed, outline 4.5 x 2.56 mm from Alps).
+#   USB-B 10.9 mm (usual shape), EVPAE 0.95 mm above and 0.35 mm below the board (Panasonic, 2.9 mm in all).
 import os
 import cadquery as cq
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '3d')
@@ -21,8 +21,8 @@ save('USB_B_vereinfacht',
 save('microSD_DM3BT_vereinfacht', (box(-6.97, 6.97, -8.2, 7.9, .05, 1.83).cut(box(-5.6, 5.6, -8.3, 6, .45, 1.45)), METAL),
      *[(box(x - .35, x + .35, 6.9, 8.3, 0, .3), GOLD) for x in [-2.77 + 1.1 * i for i in range(8)]])
 # side push button with metal frame
-save('SW_SKRTLAE010_vereinfacht', (box(-2.25, 2.25, -1.16, 1.4, .05, 1.65), METAL), (box(-1.0, 1.0, -2.05, -1.16, .4, 1.3), BLACK),
-     *[(box(x - .3, x + .3, 1.2, 1.7, 0, .2), GOLD) for x in (-1.22, 0, 1.22)])
+save('SW_EVPAE_vereinfacht', (box(-1.65, 1.65, -1.6, -.42, -1.95, .9), METAL), *[(box(min(a, b), max(a, b), -1.9, -.42, .02, .3), METAL) for a, b in ((-2.4, -1.65), (1.65, 2.4))],
+     (box(-1.35, 1.35, -2.5, -.9, .02, .95), BLACK), (box(-1.2, 1.2, -.42, .15, -1.35, .35), BLACK), *[(box(x - .3, x + .3, -3.2, -2.4, 0, .15), GOLD) for x in (-1.19, 0, 1.19)])
 # micro USB with legs through the board
 save('USB_Micro-B_105017_vereinfacht', (box(-3.75, 3.75, -3.4, 1.6, .05, 2.7).cut(box(-3.4, 3.4, -3.5, 1.0, .5, 2.35)), METAL), (box(-1.8, 1.8, -2.9, 1.0, 1.25, 1.85), BLACK),
      *[(box(x - .11, x + .11, 1.3, 2.1, 0, .15), GOLD) for x in [-1.3 + .65 * i for i in range(5)]],

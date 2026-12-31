@@ -129,8 +129,8 @@ SYMBOLS = {
     'UFL': (
         [('1', 'SIG', 'passive')], [('2', 'GND', 'passive')], 'Hirose U.FL-R-SMT-1'),
     'SW_SIDE': (
-        [('1', '1', 'passive')], [('2', '2', 'passive'), ('MP', 'MP', 'passive')],
-        'Side-actuated tact switch with mounting pads'),
+        [('1', '1', 'passive')], [('2', '2', 'passive')],
+        'Side-actuated tact switch in a cut-out of the board edge'),
     'ISO7741': (
         [('1', 'VCC1', 'power_in'), ('3', 'INA', 'input'), ('4', 'INB', 'input'), ('5', 'INC', 'input'), ('6', 'OUTD', 'tri_state'),
          ('7', 'EN1', 'input'), ('2', 'GND1', 'power_in'), ('8', 'GND1', 'passive')],
@@ -179,7 +179,7 @@ part('SC101', 'UA:TPD2E001', 'TPD2E001DRLR', 'Package_TO_SOT_SMD:SOT-553', '', '
      _1='COM.VBUS', _2='', _3='COM.D+', _4=GNDU, _5='COM.D-')
 C('C103', '4.7µF/16V', 'COM.VBUS', GNDU, fp=C0805)
 part('D101', 'Device:D_TVS', 'SD05C', 'Diode_SMD:D_SOD-323', 'C85200', 'B', _1='COM.VBUS', _2=GNDU)   # PORT: VBUS surge protection
-C('C101', '100nF', V33U, GNDU)
+C('C101', '100nF', V33U, GNDU, fp=C0402)
 C('C102', '4.7µF/16V', V33U, GNDU, fp=C0805)
 part('IC101', 'UA:CP2102N', 'CP2102N-A02-GQFN28R', 'Package_DFN_QFN:QFN-28-1EP_5x5mm_P0.5mm_EP3.35x3.35mm', 'C964632', 'B',
      _7=V33U,                   # PORT: CP2102N, VREGIN tied to VDD (3.3 V supply, regulator unused)
@@ -190,8 +190,8 @@ part('IC101', 'UA:CP2102N', 'CP2102N-A02-GQFN28R', 'Package_DFN_QFN:QFN-28-1EP_5
      _9='COM.RST', _12='', _11='COM.SUSPEND', _2=V33U, _1=GNDU, _28='COM.DTR', _27='',      # DSR carried the update button in the original, no host software reads it
      _26='COM.TXD', _25='COM.RXD', _24='COM.RTS_CTS', _23='COM.RTS_CTS',
      **{f'_{n}': '' for n in [10] + list(range(13, 23))})
-R('R102', '1K', V33U, 'COM.RST')         # PORT: 1K as recommended for the CP2102N (was 4K7)
-R('R101', '10K', 'COM.SUSPEND', GNDU)
+R('R102', '1K', V33U, 'COM.RST', fp=R0402)         # PORT: 1K as recommended for the CP2102N (was 4K7)
+R('R101', '10K', 'COM.SUSPEND', GNDU, fp=R0402)
 part('X101', 'Connector_Generic:Conn_02x06_Odd_Even', 'X-COM 2x6 2.54', 'Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Vertical', '', 'B',
      _1=GND, _2=GND, _3='FIRMWARE.UPDATE', _4='SPI1.~{CS}', _5='EXT.USB.TX', _6='SPI1.MOSI', _7='EXT.USB.RX',
      _8='SPI1.SCK', _9='EXT.USB.DTR_DSR', _10='SPI1.MISO', _11=V33, _12='CARD.SWITCH')
@@ -202,9 +202,10 @@ part('RN101', 'Device:R_Pack04', '4x47K', 'Resistor_SMD:R_Array_Convex_4x0603', 
      _1='SPI1.MISO', _8=V33, _2='CARD.SWITCH', _7=V33, _3='SD.DAT1', _6=V33, _4=GND, _5='FIRMWARE.UPDATE')
 C('C104', '100nF', V33, GND)
 C('C105', '4.7µF/6.3V', V33, GND, fp=C0805)
-# The metal frame of the button stays free: it lies next to the shell of X105, which belongs to the other side (hardware#18)
-part('SW101', 'UA:SW_SIDE', 'FIRMWARE UPDATE', 'Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010', '', 'B',
-     _1='FIRMWARE.UPDATE', _2='SW.UPD', MP='')
+# As on the original the button sits in the cut-out of the board edge, which takes the force. Its metal frame has no pads
+# and touches no copper: it lies next to the shell of X105, which belongs to the other side (hardware#18)
+part('SW101', 'UA:SW_SIDE', 'EVPAEBB2A', 'UsbAudioPCB_NG:SW_Panasonic_EVPAE_Kante', 'C79149', 'B',
+     _1='FIRMWARE.UPDATE', _2='SW.UPD')
 R('R126', '2K2', 'SW.UPD', V33)       # PORT: R121..R126 are single resistors instead of the arrays RN102, RN104, RN105
 
 # ---------------- sheet 2: XMOS, clock select, QSPI flash shared with the base board

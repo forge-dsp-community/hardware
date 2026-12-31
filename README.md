@@ -34,7 +34,7 @@ CAN über MCP2515 ([firmware#73](https://github.com/forge-dsp-community/firmware
 
 3D-Renderings aus KiCad, alle im selben Blickwinkel (`kicad-cli pcb render --rotate '-35,0,±30' --zoom 0.9`, + für Seite F, − für Seite B). Beide USB-Audio-Platinen sitzen im Forge mit **Seite B nach oben**:
 Seite F zeigt zum Mainboard, die Stiftleisten X101/X104 stecken von B durch die Platine ins Mainboard. Der Originalnachbau trägt auf F nur microSD-Halter
-und USB-B-Buchse, die UsbAudioPCB_NG dazu einen Teil der kleinen Bauteile. Beim Originalnachbau fehlen im Bild USB-B-Buchse, microSD-Halter und Taster,
+und USB-B-Buchse, die UsbAudioPCB_NG dazu einen Teil der kleinen Bauteile. Beim Originalnachbau fehlen im Bild USB-B-Buchse und microSD-Halter,
 weil die KiCad-Bibliothek dafür keine Modelle hat.
 
 ## ExtensionPCB: Einbau und Anschlüsse
@@ -62,8 +62,12 @@ Schaltung und Lage der Bauteile folgen der Platine V4.0i. Abweichungen sind in d
 - Das High-Speed-Paar zum XU208 ist nicht gekoppelt geroutet, und in der Platine ist kein Lagenaufbau eingetragen
   ([#10](https://github.com/forge-dsp-community/hardware/issues/10)). Vor einer Bestellung nachbessern.
 - REGIN des CP2102 ist offen wie im Original, und an den USB-Buchsen fehlt ein Schutz gegen Überspannung.
-- Der DRC meldet 7 Überlappungen der Bauteilhöfe um X102, X103, X105 und SW101. Der Abgleich mit dem Schaltplan meldet 199 Abweichungen,
+- Der DRC meldet 3 Überlappungen der Bauteilhöfe um X102, X103, X105 und SW101. Der Abgleich mit dem Schaltplan meldet 199 Abweichungen,
   weil die Netznamen dort mit „/“ beginnen.
+
+**Taster SW101:** Wie im Original sitzt er in der Aussparung der Platinenkante und stützt sich dort ab, der Druck geht nicht in die Lötstellen. Nach Fotos und
+Kupferbild des Originals ist es ein Panasonic EVPAE, eingetragen ist der EVPAEBB2A (LCSC C79149). Der Footprint ist aus dem Kupfer der V4.0i abgeleitet und
+noch nicht mit der Zeichnung von Panasonic verglichen ([#17](https://github.com/forge-dsp-community/hardware/issues/17)).
 
 **Erzeugen:** Alles unter `UsbAudioPCB/tools/`, pcbnew-Python von KiCad 10 (`/usr/bin/python3`):
 
@@ -92,11 +96,13 @@ Micro-USB (X105) ─────────────────────
 - **Galvanische Trennung ([#18](https://github.com/forge-dsp-community/hardware/issues/18)):** Zwischen USB und Mainboard gibt es keine leitende
   Verbindung mehr, auch keine gemeinsame Masse. Alle Signale laufen über drei digitale Isolatoren (ISO7761, ISO7741, ISO7742). Auf jeder Lage hält das Kupfer
   der beiden Seiten mindestens 1,0 mm Abstand (DRC-Regel „Trennabstand“). Nur unter dem microSD-Halter liegen beide Seiten übereinander, dort mit dem
-  1,1 mm dicken Kern dazwischen und zusammen etwa 7 pF. Die Trennung dient der Störarmut und ist **keine Schutztrennung** gegen Netzspannung.
+  1,1 mm dicken Kern dazwischen und zusammen etwa 4 pF. Das Kupfer der Mainboard-Seite ist dort auf einen Ring um die Lötflächen des Halters begrenzt.
+  Zwischen den Pads von Taster (Mainboard-Seite) und X105 (USB-Seite) sind es 0,84 mm. Die Trennung dient der Störarmut und ist **keine Schutztrennung** gegen Netzspannung.
 - **Was die Trennung bewirkt:** Sie unterbricht die Masseschleife über das USB-Kabel und hält Störungen der USB-Versorgung vom Gerät fern. Über die Sperre
-  koppeln rechnerisch noch etwa 13 pF, das sind bei 8 kHz rund 1,5 MΩ. Ob damit die gemessenen 6 bis 7 dB verschwinden, zeigt erst die Messung am Gerät.
+  koppeln rechnerisch noch etwa 9 pF, das sind bei 8 kHz rund 2 MΩ. Ob damit die gemessenen 6 bis 7 dB verschwinden, zeigt erst die Messung am Gerät.
 - **Beim Einbau:** Die Schirme von X102 und X105 gehören zur USB-Seite. Berühren sie ein mit der Gerätemasse verbundenes Gehäuse oder den Blechdeckel des
-  microSD-Halters (Abstand zu X102 nur etwa 0,5 mm), ist die Trennung überbrückt. Ein Streifen Kapton dazwischen beugt vor.
+  microSD-Halters (Abstand zu X102 nur etwa 0,5 mm), ist die Trennung überbrückt. Auch der Metallrahmen des Tasters liegt nur Zehntelmillimeter neben X105, er ist selbst
+  nirgends angeschlossen. Ein Streifen Kapton dazwischen beugt vor.
 - **Versorgung:** Hub, XMOS und CP2102N laufen aus dem VBUS: IC109 nimmt X102, wenn dort Spannung anliegt, sonst X105, und sperrt den Weg zurück.
   IC118 macht daraus 3,3 V. Die 3V3 des Mainboards versorgt nur noch microSD, Taktwahl und eine Seite der Isolatoren.
 - **Forge ausgeschaltet:** IC119 hält XMOS und CP2102N im Reset, solange das Mainboard keine 3V3 hat. Am PC bleibt dann nur der Hub sichtbar. In das
@@ -107,20 +113,22 @@ Micro-USB (X105) ─────────────────────
 - **Micro-USB X105:** gleiche Stelle wie im Original. Am Original sind die Lötflächen des Gehäuses abgerissen, deshalb hat der Footprint jetzt vier durchkontaktierte
   Löcher für die Haltelaschen des Molex 105017-0001. Die Lötflächen des bisherigen 47346-0001 liegen deckungsgleich, er passt also weiterhin.
   Vor der Bestellung die Höhe der Öffnung beider Typen in den Molex-Zeichnungen vergleichen.
-- **Umriss:** 63,5 × 38,1 mm wie das Original, abzüglich der Aussparung über X-PDI.
+- **Umriss:** 52,1 × 38,1 mm, das sind 11,4 mm weniger Breite als beim Original (63,5 × 38,1 mm). Der Ausleger rechts entfällt: Der CP2102N sitzt neben X101,
+  die Versorgung hinter dem microSD-Halter. Stecker, Taster und die Aussparung über X-PDI liegen wie im Original.
+- **Taster SW101:** Panasonic EVPAEBB2A in der Aussparung der Platinenkante wie im Original (siehe oben).
 - **Bauhöhe auf Seite F:** Als Platz zum Mainboard sind 6 mm angenommen (freie Stiftlänge der Stiftleisten ohne Kunststoffsockel). Das höchste neue Teil hat 1,75 mm.
 - **Lagenaufbau:** JLC04161H-7628, vier Lagen: F, In1 = Masse der jeweiligen Seite, In2 = Versorgungen, B. Unter den High-Speed-Paaren ist In2 Masse.
   Die Paare (0,25 mm breit, 0,15 mm Abstand, rechnerisch etwa 90 Ω) liegen auf B ohne Lagenwechsel.
   **Impedanzkontrolle mitbestellen**, die Werte sind nicht vom Fertiger bestätigt.
-- **DRC:** Gemeldet werden 13 Überlappungen der Bauteilhöfe rund um X102, X103, X105 und SW101, die wie im Original eng beieinander liegen.
+- **DRC:** Gemeldet werden 8 Überlappungen der Bauteilhöfe rund um X102, X103, X105 und SW101, die wie im Original eng beieinander liegen.
 
 ### UsbAudioPCB_NG erzeugen
 
 Schaltplan und Platine entstehen aus Python-Skripten, Änderungen also dort machen und nicht in KiCad. In `UsbAudioPCB_NG/`, mit KiCad 10:
 
 - `tools/build.sh` baut alles neu, mit dem gespeicherten Router-Ergebnis, und prüft es mit ERC und DRC.
-- `ROUTE="5 8" tools/build.sh` routet neu (braucht `g++`, rund 1 min). Die Zahlen sind die Startwerte für Mainboard- und USB-Seite. Nicht jeder
-  findet eine vollständige Lösung, nach einer Änderung mehrere probieren.
+- `ROUTE="12 15" tools/build.sh` routet neu (braucht `g++`, rund 1 min). Die Zahlen sind die Startwerte für Mainboard- und USB-Seite. Nicht jeder
+  findet eine vollständige Lösung, nach einer Änderung mehrere probieren. Das gespeicherte Ergebnis ist an CP2102N und IC119 von Hand nachgebessert.
 
 | Datei in `tools/` | Inhalt |
 |---|---|
@@ -144,9 +152,9 @@ Belegung von X-EXT_AUDIO, X105 und EXT-SPDIF sowie die Versorgung stehen in
 - `ExtensionPCB/Straddle.pretty/MEC1-120-02-F-D-EM2-TR.stp`: Platinenrandstecker MEC1-120-02-F-D-EM2 von
   **Samtec, Inc.** (© Samtec, über [samtec.com](https://www.samtec.com/products/mec1)/TraceParts).
 
-Für beide gelten die Nutzungsbedingungen der Hersteller, nicht die Lizenz dieses Repos. `UsbAudioPCB_NG/3d/` enthält **selbst gezeichnete, vereinfachte Körper**
+Für beide gelten die Nutzungsbedingungen der Hersteller, nicht die Lizenz dieses Repos. `UsbAudioPCB_NG/3d/` und `UsbAudioPCB/3d/` enthalten **selbst gezeichnete, vereinfachte Körper**
 für USB-B-Buchse, Micro-USB, microSD-Halter, Taster und IC116, weil die KiCad-Bibliothek dafür keine Modelle hat. Die Höhen stehen in `tools/models3d.py`,
-die des Tasters ist angenommen. Die übrigen Modelle kommen aus der KiCad-Bibliothek.
+die Form des Tasters ist nach Fotos geschätzt. Die übrigen Modelle kommen aus der KiCad-Bibliothek.
 
 Der Footprint `Samtec_MEC1-120-02-F-D-EM2` ist nach der Samtec-Zeichnung „Recommended PCB layout
 MEC1-1XX-XX-XX-D-EMX-XX“ (Rev. H) gezeichnet; die Zeichnung selbst liegt nicht im Repo.

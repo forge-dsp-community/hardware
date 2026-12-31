@@ -4,8 +4,3 @@
 	(condition "A.memberOfFootprint('X103') || A.memberOfFootprint('X105') || A.intersectsCourtyard('X103')")
 	(constraint edge_clearance (min 0mm))
 	(severity ignore))
-# Alps SKRTLAE010: Fixierstifte nah an den eigenen Pads (Footprint aus der KiCad-Bibliothek)
-(rule "Taster Fixierstifte"
-	(condition "A.memberOfFootprint('SW101') && B.memberOfFootprint('SW101')")
-	(constraint hole_clearance (min 0mm))
-	(severity ignore))

@@ -34,7 +34,8 @@ for z in [z for f in b.GetFootprints() for z in f.Zones()] + [z for z in b.Zones
     m = sum(1 << i for l, i in L.items() if z.IsOnLayer(l)) if z.GetIsRuleArea() else 0
     if m and (z.GetDoNotAllowTracks() or z.GetDoNotAllowVias()):
         for pts in poly(z.Outline()): out.append(f'K {m} {int(z.GetDoNotAllowTracks())} {int(z.GetDoNotAllowVias())}'); wr('O', pts)
-out.append('K 2 1 0'); wr('O', [(18.9, 13.8), (21.0, 13.8), (21.0, 21.0), (18.9, 21.0)]); out.append('K 2 1 0'); wr('O', [(36.7, 19.6), (41.0, 19.6), (41.0, 21.9), (36.7, 21.9)])          # necks of the +3V3U plane
+out.append('K 2 1 0'); wr('O', [(18.9, 13.8), (21.0, 13.8), (21.0, 21.0), (18.9, 21.0)]); out.append('K 2 1 0'); wr('O', [(36.7, 19.6), (41.0, 19.6), (41.0, 21.9), (36.7, 21.9)])
+for q in ([(32.0, 13.3), (41.0, 13.3), (41.0, 14.6), (32.0, 14.6)], [(36.6, 22.7), (38.6, 22.7), (38.6, 25.6), (36.6, 25.6)]): out.append('K 2 1 0'); wr('O', q)          # necks of the +3V3U plane
 sys.path.insert(0, __import__('os').path.dirname(__file__) + '/..')
 from route_fixed import KEEP_B, KEEP_VIA
 from placement import REGIONS, side
