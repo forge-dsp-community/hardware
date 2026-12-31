@@ -2713,181 +2713,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "UsbAudioPCB_NG:ADM1085"
-			(pin_names
-				(offset 1.016)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "U"
-				(at 0 10.16 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "ADM1085"
-				(at 0 -10.16 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0.00 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0.00 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "ADI ADM1085 simple sequencer, active-high, SC70-6"
-				(at 0 0.00 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "ADM1085_0_1"
-				(rectangle
-					(start -10.16 7.62)
-					(end 10.16 -7.62)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "ADM1085_1_1"
-				(pin power_in line
-					(at -12.70 5.08 0)
-					(length 2.54)
-					(name "VCC"
-						(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-					)
-					(number "6"
-						(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-					)
-				)
-				(pin input line
-					(at -12.70 2.54 0)
-					(length 2.54)
-					(name "VIN"
-						(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-					)
-					(number "3"
-						(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-					)
-				)
-				(pin input line
-					(at -12.70 0.00 0)
-					(length 2.54)
-					(name "ENIN"
-						(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-					)
-					(number "1"
-						(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-					)
-				)
-				(pin passive line
-					(at -12.70 -2.54 0)
-					(length 2.54)
-					(name "CEXT"
-						(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-					)
-					(number "5"
-						(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-					)
-				)
-				(pin power_in line
-					(at -12.70 -5.08 0)
-					(length 2.54)
-					(name "GND"
-						(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-					)
-					(number "2"
-						(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-					)
-				)
-				(pin output line
-					(at 12.70 5.08 180)
-					(length 2.54)
-					(name "ENOUT"
-						(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-					)
-					(number "4"
-						(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "UsbAudioPCB_NG:CMC_2012"
 			(pin_names
 				(offset 1.016)
@@ -3616,7 +3441,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "UsbAudioPCB_NG:IS25LQ016B"
+		(symbol "UsbAudioPCB_NG:IS25LP016D"
 			(pin_names
 				(offset 1.016)
 			)
@@ -3631,7 +3456,7 @@
 					)
 				)
 			)
-			(property "Value" "IS25LQ016B"
+			(property "Value" "IS25LP016D"
 				(at 0 -10.16 0)
 				(effects
 					(font
@@ -3657,7 +3482,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "ISSI IS25LQ016B 16 Mbit QSPI flash, SOIC-8 150 mil"
+			(property "Description" "ISSI IS25LP016D 16 Mbit QSPI flash, SOIC-8 150 mil"
 				(at 0 0.00 0)
 				(effects
 					(font
@@ -3666,7 +3491,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "IS25LQ016B_0_1"
+			(symbol "IS25LP016D_0_1"
 				(rectangle
 					(start -12.7 7.62)
 					(end 12.7 -7.62)
@@ -3679,7 +3504,7 @@
 					)
 				)
 			)
-			(symbol "IS25LQ016B_1_1"
+			(symbol "IS25LP016D_1_1"
 				(pin input line
 					(at -15.24 5.08 0)
 					(length 2.54)
@@ -4882,163 +4707,6 @@
 				)
 					)
 					(number "9"
-						(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
-		(symbol "UsbAudioPCB_NG:LM3674-ADJ"
-			(pin_names
-				(offset 1.016)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "U"
-				(at 0 7.62 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "LM3674-ADJ"
-				(at 0 -7.62 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0.00 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0.00 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "TI LM3674 2 MHz 600 mA step-down, adjustable, SOT-23-5"
-				(at 0 0.00 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "LM3674-ADJ_0_1"
-				(rectangle
-					(start -7.62 5.08)
-					(end 7.62 -5.08)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "LM3674-ADJ_1_1"
-				(pin power_in line
-					(at -10.16 2.54 0)
-					(length 2.54)
-					(name "VIN"
-						(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-					)
-					(number "1"
-						(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-					)
-				)
-				(pin input line
-					(at -10.16 0.00 0)
-					(length 2.54)
-					(name "EN"
-						(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-					)
-					(number "3"
-						(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-					)
-				)
-				(pin power_in line
-					(at -10.16 -2.54 0)
-					(length 2.54)
-					(name "GND"
-						(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-					)
-					(number "2"
-						(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-					)
-				)
-				(pin power_out line
-					(at 10.16 2.54 180)
-					(length 2.54)
-					(name "SW"
-						(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-					)
-					(number "5"
-						(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-					)
-				)
-				(pin input line
-					(at 10.16 0.00 180)
-					(length 2.54)
-					(name "FB"
-						(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-					)
-					(number "4"
 						(effects
 					(font
 						(size 1.27 1.27)
@@ -6735,6 +6403,356 @@
 				)
 					)
 					(number "8"
+						(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "UsbAudioPCB_NG:TPS3808G01"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 10.16 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TPS3808G01"
+				(at 0 -10.16 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0.00 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0.00 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "TI TPS3808G01 supervisor, 0.405 V sense input, adjustable delay, open drain, SOT-23-6"
+				(at 0 0.00 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "TPS3808G01_0_1"
+				(rectangle
+					(start -10.16 7.62)
+					(end 10.16 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "TPS3808G01_1_1"
+				(pin power_in line
+					(at -12.70 5.08 0)
+					(length 2.54)
+					(name "VDD"
+						(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+					)
+					(number "6"
+						(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+					)
+				)
+				(pin input line
+					(at -12.70 2.54 0)
+					(length 2.54)
+					(name "SENSE"
+						(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+					)
+					(number "5"
+						(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+					)
+				)
+				(pin input line
+					(at -12.70 0.00 0)
+					(length 2.54)
+					(name "~{MR}"
+						(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+					)
+					(number "3"
+						(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+					)
+				)
+				(pin passive line
+					(at -12.70 -2.54 0)
+					(length 2.54)
+					(name "CT"
+						(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+					)
+					(number "4"
+						(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+					)
+				)
+				(pin power_in line
+					(at -12.70 -5.08 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+					)
+					(number "2"
+						(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+					)
+				)
+				(pin open_collector line
+					(at 12.70 5.08 180)
+					(length 2.54)
+					(name "~{RESET}"
+						(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+					)
+					(number "1"
+						(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "UsbAudioPCB_NG:TPS62A01A"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 7.62 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TPS62A01A"
+				(at 0 -7.62 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0.00 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0.00 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "TI TPS62A01A 2.4 MHz 1 A step-down, forced PWM, adjustable, SOT-563 (DRL)"
+				(at 0 0.00 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "TPS62A01A_0_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 7.62 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "TPS62A01A_1_1"
+				(pin power_in line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "VIN"
+						(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+					)
+					(number "3"
+						(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+					)
+				)
+				(pin input line
+					(at -10.16 0.00 0)
+					(length 2.54)
+					(name "EN"
+						(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+					)
+					(number "4"
+						(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+					)
+				)
+				(pin power_in line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name "GND"
+						(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+					)
+					(number "1"
+						(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+					)
+				)
+				(pin power_out line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "SW"
+						(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+					)
+					(number "2"
+						(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+					)
+				)
+				(pin input line
+					(at 10.16 0.00 180)
+					(length 2.54)
+					(name "FB"
+						(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+					)
+					(number "5"
+						(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+					)
+				)
+				(pin open_collector line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "PG"
+						(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+					)
+					(number "6"
 						(effects
 					(font
 						(size 1.27 1.27)
@@ -9306,7 +9324,7 @@
 				)
 				(justify left bottom)
 			)
-		(uuid "3430e1bf-5bbb-5ecd-8d58-ab728482a4b8")
+		(uuid "45ecb93d-dc2c-5d5c-9319-d12d03aaf2dd")
 	)
 	(text "XMOS, Takt, QSPI-Flash"
 		(exclude_from_sim no)
@@ -9317,7 +9335,7 @@
 				)
 				(justify left bottom)
 			)
-		(uuid "30a1c5f3-49d1-594d-8352-95651f02c071")
+		(uuid "ac4b68ae-bbed-522c-95b8-483fc61eac38")
 	)
 	(text "USB-Audio-Buchse, Versorgung XMOS"
 		(exclude_from_sim no)
@@ -9328,7 +9346,7 @@
 				)
 				(justify left bottom)
 			)
-		(uuid "c1b53497-5a24-5827-9c43-ebf130848420")
+		(uuid "3c04ea46-f9e5-5cf9-b348-c4506a3b4b53")
 	)
 	(text "USB-Hub, Umschaltung Seriell (PORT)"
 		(exclude_from_sim no)
@@ -9339,7 +9357,7 @@
 				)
 				(justify left bottom)
 			)
-		(uuid "43803cd4-bf07-522c-9ac7-3135fb8dc774")
+		(uuid "7e8f306c-df5f-5844-952c-928fc32abbf2")
 	)
 	(text "Nachbau der Forge-DSP-USB-Audio-Platine V4.0i (Original: Mark Duprau, pcbs/usb/com_audio/V40i, CC BY-NC-SA 4.0).\nVerbindungen über Netzlabels. Abweichungen vom Original sind in tools/parts.py mit PORT markiert (hardware#3)."
 		(exclude_from_sim no)
@@ -9350,7 +9368,7 @@
 				)
 				(justify left bottom)
 			)
-		(uuid "598e910b-b99c-52d1-bcb1-8a0834068d13")
+		(uuid "48cde426-c3e5-54f8-be11-fb2dd47383c3")
 	)
 	(symbol
 		(lib_id "UsbAudioPCB_NG:USB_MICRO_B")
@@ -9488,6 +9506,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 121.92 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C150526"
 			(at 121.92 40.64 0)
 			(effects
 				(font
@@ -12257,7 +12284,7 @@
 				)
 			)
 		)
-		(property "Value" "24.000MHz"
+		(property "Value" "24.000MHz OT322524MJBA4SL"
 			(at 345.44 214.32 0)
 			(effects
 				(font
@@ -12284,6 +12311,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 345.44 208.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C717686"
 			(at 345.44 208.28 0)
 			(effects
 				(font
@@ -13375,6 +13411,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C2653303"
+			(at 299.72 304.80 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "2"
 			(uuid "41b39149-f2a3-52f2-9f13-5296e0608f59")
 		)
@@ -13814,7 +13859,7 @@
 		)
 	)
 	(symbol
-		(lib_id "UsbAudioPCB_NG:IS25LQ016B")
+		(lib_id "UsbAudioPCB_NG:IS25LP016D")
 		(at 304.80 363.22 0)
 		(unit 1)
 		(body_style 1)
@@ -13832,7 +13877,7 @@
 				)
 			)
 		)
-		(property "Value" "IS25LQ016B-JNLE"
+		(property "Value" "IS25LP016D-JNLE"
 			(at 304.80 371.80 0)
 			(effects
 				(font
@@ -13859,6 +13904,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 304.80 363.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C2653501"
 			(at 304.80 363.22 0)
 			(effects
 				(font
@@ -14947,6 +15001,15 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C97502"
+			(at 711.20 38.10 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
 			(uuid "9a2530d0-3ddd-5aae-953e-e283ae2bd902")
 		)
@@ -14984,7 +15047,7 @@
 				)
 			)
 		)
-		(property "Value" "ACM2012-900-2P"
+		(property "Value" "DLW21SN900SQ2L"
 			(at 551.18 69.54 0)
 			(effects
 				(font
@@ -15011,6 +15074,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 551.18 63.50 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C97856"
 			(at 551.18 63.50 0)
 			(effects
 				(font
@@ -15206,7 +15278,7 @@
 				)
 			)
 		)
-		(property "Value" "BLM21BB050SN1"
+		(property "Value" "BLM21PG221SN1D"
 			(at 703.58 73.35 0)
 			(effects
 				(font
@@ -15233,6 +15305,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 703.58 66.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C85840"
 			(at 703.58 66.04 0)
 			(effects
 				(font
@@ -15371,6 +15452,15 @@
 			)
 		)
 		(property "Description" ""
+			(at 594.36 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C3235557"
 			(at 594.36 91.44 0)
 			(effects
 				(font
@@ -15620,7 +15710,7 @@
 		)
 	)
 	(symbol
-		(lib_id "UsbAudioPCB_NG:LM3674-ADJ")
+		(lib_id "UsbAudioPCB_NG:TPS62A01A")
 		(at 594.36 111.76 0)
 		(unit 1)
 		(body_style 1)
@@ -15638,7 +15728,7 @@
 				)
 			)
 		)
-		(property "Value" "LM3674MF-ADJ"
+		(property "Value" "TPS62A01ADRLR"
 			(at 594.36 117.80 0)
 			(effects
 				(font
@@ -15646,7 +15736,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-563"
 			(at 594.36 111.76 0)
 			(effects
 				(font
@@ -15673,20 +15763,32 @@
 				(hide yes)
 			)
 		)
-		(pin "1"
-			(uuid "cff451b2-a311-5df6-9b42-98bd2c773321")
+		(property "LCSC" "C5181455"
+			(at 594.36 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
 		)
 		(pin "3"
-			(uuid "7e527bca-67cf-572f-8bf6-c4e46f033573")
-		)
-		(pin "2"
-			(uuid "941fe51c-ffe0-5326-ba32-9cdfcdbc5a9a")
-		)
-		(pin "5"
-			(uuid "643fcfe9-a4e1-5ae7-a8bd-01a9122fe15d")
+			(uuid "cff451b2-a311-5df6-9b42-98bd2c773321")
 		)
 		(pin "4"
+			(uuid "7e527bca-67cf-572f-8bf6-c4e46f033573")
+		)
+		(pin "1"
+			(uuid "941fe51c-ffe0-5326-ba32-9cdfcdbc5a9a")
+		)
+		(pin "2"
+			(uuid "643fcfe9-a4e1-5ae7-a8bd-01a9122fe15d")
+		)
+		(pin "5"
 			(uuid "80963cdf-77b3-51e6-92f1-71d58e536c8d")
+		)
+		(pin "6"
+			(uuid "48c6d65a-f4eb-55ee-9551-84d4da2f8a2a")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -15707,7 +15809,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "73a12c7e-14e1-57d9-a82d-bf9b73a9e0e2")
+		(uuid "9004503f-60bc-536f-b570-242f649905ba")
 		(property "Reference" "L2"
 			(at 650.24 106.99 0)
 			(effects
@@ -15716,7 +15818,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2µH LQM2HPN2R2MG0L"
+		(property "Value" "1µH LQM2HPN1R0MG0L"
 			(at 650.24 121.61 0)
 			(effects
 				(font
@@ -15752,10 +15854,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "ecf89fd1-79a8-5df3-89ca-3a6861db4b61")
+			(uuid "ff57b6c1-1e0c-5652-8951-ba80472e75c4")
 		)
 		(pin "2"
-			(uuid "9004503f-60bc-536f-b570-242f649905ba")
+			(uuid "58bde22b-b7c7-5b81-b1c8-97f7d6ba8db4")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -15776,7 +15878,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d6198c51-7cfd-5db7-a760-90a6265db2c5")
+		(uuid "dd468ae3-27b6-5362-a275-a179a17dfe8b")
 		(property "Reference" "R130"
 			(at 695.96 106.99 0)
 			(effects
@@ -15785,7 +15887,7 @@
 				)
 			)
 		)
-		(property "Value" "562K 1%"
+		(property "Value" "100K 1%"
 			(at 695.96 121.61 0)
 			(effects
 				(font
@@ -15821,10 +15923,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "a2e94681-7613-51f1-8827-4529b9c44bdb")
+			(uuid "ea111e21-7cdc-5daa-ac9d-a230f9bc8ef4")
 		)
 		(pin "2"
-			(uuid "dd468ae3-27b6-5362-a275-a179a17dfe8b")
+			(uuid "a6a61e00-9a87-5ece-a31c-c9ef955d34cf")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -15845,7 +15947,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1fa350c6-cdd5-57c4-9e39-cf2e61fd58c1")
+		(uuid "93156a0c-940b-571e-a273-32edb9b5d02f")
 		(property "Reference" "R131"
 			(at 541.02 129.85 0)
 			(effects
@@ -15854,7 +15956,7 @@
 				)
 			)
 		)
-		(property "Value" "100K 1%"
+		(property "Value" "22.1K 1%"
 			(at 541.02 144.47 0)
 			(effects
 				(font
@@ -15890,10 +15992,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "313b1b38-89d4-5981-bc5f-ec250aacafd1")
+			(uuid "acb45f7b-6d76-5551-8d33-db10a58bb6c2")
 		)
 		(pin "2"
-			(uuid "93156a0c-940b-571e-a273-32edb9b5d02f")
+			(uuid "5b4961c8-63af-55b8-b922-7a3d2e169cc4")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -15914,8 +16016,8 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f86b1e9d-b66a-5784-bb27-feb634b1f45f")
-		(property "Reference" "C37"
+		(uuid "4fad302a-e82a-5cb3-ab2c-bafdae30b000")
+		(property "Reference" "C39"
 			(at 584.20 129.85 0)
 			(effects
 				(font
@@ -15923,7 +16025,7 @@
 				)
 			)
 		)
-		(property "Value" "6.8pF"
+		(property "Value" "22µF/10V"
 			(at 584.20 144.47 0)
 			(effects
 				(font
@@ -15931,146 +16033,8 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 584.20 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 584.20 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 584.20 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "200a3fab-18f9-53c9-82eb-428224284870")
-		)
-		(pin "2"
-			(uuid "4fad302a-e82a-5cb3-ab2c-bafdae30b000")
-		)
-		(instances
-			(project "UsbAudioPCB_NG"
-				(path "/a89cc2f5-889a-53c2-97b4-8bf74caf5a7a"
-					(reference "C37")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 629.92 137.16 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "dede8784-5c9f-55e0-9b23-10f7c3f9ccfd")
-		(property "Reference" "C38"
-			(at 629.92 129.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "33pF"
-			(at 629.92 144.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 629.92 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 629.92 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 629.92 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "6fe2d6c5-ef04-5a8b-98ed-b27e38940156")
-		)
-		(pin "2"
-			(uuid "c1d55457-5a8d-5c75-9de2-57eb98f32e33")
-		)
-		(instances
-			(project "UsbAudioPCB_NG"
-				(path "/a89cc2f5-889a-53c2-97b4-8bf74caf5a7a"
-					(reference "C38")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 675.64 137.16 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2e05c356-3b54-5d10-88ab-f851f9eb315c")
-		(property "Reference" "C39"
-			(at 675.64 129.85 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10µF/10V"
-			(at 675.64 144.47 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 675.64 137.16 0)
+			(at 584.20 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16079,7 +16043,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 675.64 137.16 0)
+			(at 584.20 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16088,7 +16052,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 675.64 137.16 0)
+			(at 584.20 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16097,10 +16061,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "5daf7c67-6a2a-5f4c-aae6-eaf2df3dcd8b")
+			(uuid "010be394-7e35-5827-9f81-f4d236d6a25c")
 		)
 		(pin "2"
-			(uuid "a26958fe-a563-5542-9fbc-8ff0d131a3c2")
+			(uuid "86256646-0b3e-5168-b13d-241fa2786b8e")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -16113,7 +16077,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 721.36 137.16 0)
+		(at 629.92 137.16 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16121,9 +16085,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "3c84ee90-4179-5b1b-90ab-ece797f38890")
+		(uuid "c1d55457-5a8d-5c75-9de2-57eb98f32e33")
 		(property "Reference" "R13"
-			(at 721.36 129.85 0)
+			(at 629.92 129.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16131,7 +16095,7 @@
 			)
 		)
 		(property "Value" "10K"
-			(at 721.36 144.47 0)
+			(at 629.92 144.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16139,7 +16103,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 721.36 137.16 0)
+			(at 629.92 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16148,7 +16112,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 721.36 137.16 0)
+			(at 629.92 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16157,7 +16121,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 721.36 137.16 0)
+			(at 629.92 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16166,10 +16130,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "1e3f723e-349b-54f9-a939-ece7c9e45bea")
+			(uuid "eef628dc-850c-5be8-9bc8-d5b3d091126b")
 		)
 		(pin "2"
-			(uuid "58bed4f5-7895-5ed4-beb4-c30b315eb1cc")
+			(uuid "acf64697-db4f-500d-aed5-6092299a3ac6")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -16182,7 +16146,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 541.02 160.02 0)
+		(at 675.64 137.16 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16190,9 +16154,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "74a89213-f4a6-505b-b30a-d868df670152")
+		(uuid "a26958fe-a563-5542-9fbc-8ff0d131a3c2")
 		(property "Reference" "R5"
-			(at 541.02 152.71 0)
+			(at 675.64 129.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16200,7 +16164,7 @@
 			)
 		)
 		(property "Value" "22K"
-			(at 541.02 167.33 0)
+			(at 675.64 144.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16208,7 +16172,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 541.02 160.02 0)
+			(at 675.64 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16217,7 +16181,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 541.02 160.02 0)
+			(at 675.64 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16226,7 +16190,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 541.02 160.02 0)
+			(at 675.64 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16235,10 +16199,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "d671357d-9ae9-5bfe-b335-c0a9f57f0889")
+			(uuid "6ed4da22-8cd8-5e8a-a513-8d4b811b44ee")
 		)
 		(pin "2"
-			(uuid "1cc8a007-daac-5839-9c3b-4ce6f8235890")
+			(uuid "f0b94c5a-a27e-5a1e-99ff-ac7db5618380")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -16251,7 +16215,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 584.20 160.02 0)
+		(at 721.36 137.16 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16259,9 +16223,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "72ea1521-3db4-55b2-9278-79787543ff27")
+		(uuid "58bed4f5-7895-5ed4-beb4-c30b315eb1cc")
 		(property "Reference" "C23"
-			(at 584.20 152.71 0)
+			(at 721.36 129.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16269,7 +16233,7 @@
 			)
 		)
 		(property "Value" "4.7µF/16V"
-			(at 584.20 167.33 0)
+			(at 721.36 144.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16277,7 +16241,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 584.20 160.02 0)
+			(at 721.36 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16286,7 +16250,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 584.20 160.02 0)
+			(at 721.36 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16295,7 +16259,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 584.20 160.02 0)
+			(at 721.36 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16304,10 +16268,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "7c69f503-a5dd-5623-b18f-72ffbc990623")
+			(uuid "b3cceb08-4a15-57df-8e09-e31c431fd5ef")
 		)
 		(pin "2"
-			(uuid "d8fd3531-99fa-5fb7-992f-180dd4dc138a")
+			(uuid "07f11489-028f-5521-987a-39c402d641b2")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -16320,7 +16284,7 @@
 	)
 	(symbol
 		(lib_id "UsbAudioPCB_NG:STM1061")
-		(at 642.62 154.94 0)
+		(at 553.72 154.94 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16328,9 +16292,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7275027c-0735-5669-b879-b159fec9bf43")
+		(uuid "1cc8a007-daac-5839-9c3b-4ce6f8235890")
 		(property "Reference" "IC108"
-			(at 642.62 151.44 0)
+			(at 553.72 151.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16338,7 +16302,7 @@
 			)
 		)
 		(property "Value" "STM1061N27WX6F"
-			(at 642.62 160.98 0)
+			(at 553.72 160.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16346,7 +16310,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 642.62 154.94 0)
+			(at 553.72 154.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16355,7 +16319,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 642.62 154.94 0)
+			(at 553.72 154.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16364,7 +16328,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 642.62 154.94 0)
+			(at 553.72 154.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16373,13 +16337,13 @@
 			)
 		)
 		(pin "3"
-			(uuid "7e757710-b9e7-5de3-b96e-efba52bab25d")
+			(uuid "ed2d652c-0078-5704-a130-d60e41d9bca1")
 		)
 		(pin "2"
-			(uuid "aa511b73-74cc-566f-ad15-e531057d07c3")
+			(uuid "ff66e744-2e00-5ad5-9ecb-4ce16d4db809")
 		)
 		(pin "1"
-			(uuid "251f867f-3ef6-50fa-bf5b-b98e65a43492")
+			(uuid "72ea1521-3db4-55b2-9278-79787543ff27")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -16392,7 +16356,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 701.04 160.02 0)
+		(at 609.60 160.02 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16400,9 +16364,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "c16840d0-371d-5b0e-9b20-14910f95a6ee")
+		(uuid "94f6a18d-7d87-513b-8a29-efc0d08fb851")
 		(property "Reference" "R125"
-			(at 701.04 152.71 0)
+			(at 609.60 152.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16410,7 +16374,7 @@
 			)
 		)
 		(property "Value" "2K2"
-			(at 701.04 167.33 0)
+			(at 609.60 167.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16418,7 +16382,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 701.04 160.02 0)
+			(at 609.60 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16427,7 +16391,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 701.04 160.02 0)
+			(at 609.60 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16436,7 +16400,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 701.04 160.02 0)
+			(at 609.60 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16445,10 +16409,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "ff3289a6-c366-5ccc-a713-513e173671d6")
+			(uuid "7275027c-0735-5669-b879-b159fec9bf43")
 		)
 		(pin "2"
-			(uuid "a157cff0-5cea-5cd0-a104-e8933530d061")
+			(uuid "7e757710-b9e7-5de3-b96e-efba52bab25d")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -16461,7 +16425,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 541.02 182.88 0)
+		(at 655.32 160.02 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16469,9 +16433,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7503acd7-8cd1-52e9-ab8c-888b94ecd8a1")
+		(uuid "a2c99821-6ec4-592c-bd39-43de2279665f")
 		(property "Reference" "C24"
-			(at 541.02 175.57 0)
+			(at 655.32 152.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16479,7 +16443,7 @@
 			)
 		)
 		(property "Value" "100nF"
-			(at 541.02 190.19 0)
+			(at 655.32 167.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16487,7 +16451,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 541.02 182.88 0)
+			(at 655.32 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16496,7 +16460,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 541.02 182.88 0)
+			(at 655.32 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16505,7 +16469,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 541.02 182.88 0)
+			(at 655.32 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16514,10 +16478,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "5dbb3a0b-1abd-5982-ba69-0b76fae41393")
+			(uuid "012c168e-fe2d-5deb-baa7-08c51dddbfea")
 		)
 		(pin "2"
-			(uuid "625cef97-d5f8-59f9-af25-f1429fdbfef5")
+			(uuid "38c421c6-2be3-555c-99d7-8ac0ed06fa54")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -16529,8 +16493,8 @@
 		)
 	)
 	(symbol
-		(lib_id "UsbAudioPCB_NG:LM3674-ADJ")
-		(at 594.36 180.34 0)
+		(lib_id "UsbAudioPCB_NG:TPS62A01A")
+		(at 711.20 157.48 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16538,25 +16502,25 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d6b5b256-9683-501d-9bc8-a81db441d53d")
+		(uuid "a157cff0-5cea-5cd0-a104-e8933530d061")
 		(property "Reference" "IC110"
-			(at 594.36 174.30 0)
+			(at 711.20 151.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "LM3674MF-ADJ"
-			(at 594.36 186.38 0)
+		(property "Value" "TPS62A01ADRLR"
+			(at 711.20 163.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
-			(at 594.36 180.34 0)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-563"
+			(at 711.20 157.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16565,7 +16529,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 594.36 180.34 0)
+			(at 711.20 157.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16574,7 +16538,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 594.36 180.34 0)
+			(at 711.20 157.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16582,20 +16546,32 @@
 				(hide yes)
 			)
 		)
-		(pin "1"
-			(uuid "3a801b25-5f5d-5ecd-9614-2a64e08943bd")
+		(property "LCSC" "C5181455"
+			(at 711.20 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
 		)
 		(pin "3"
-			(uuid "64708109-f48a-5aa5-8a6d-f276a62e31cf")
-		)
-		(pin "2"
-			(uuid "18012972-8f2e-522a-8704-bbe78d60d3fb")
-		)
-		(pin "5"
-			(uuid "c78a84e8-8192-54e6-b847-83aaa5441eb8")
+			(uuid "68edf316-f565-5d6e-87b8-63a488467d76")
 		)
 		(pin "4"
-			(uuid "8bd5bd2a-6e86-5106-8c34-6fbf221be633")
+			(uuid "ff82b294-caf3-5597-861c-660ee5b4e719")
+		)
+		(pin "1"
+			(uuid "7503acd7-8cd1-52e9-ab8c-888b94ecd8a1")
+		)
+		(pin "2"
+			(uuid "5dbb3a0b-1abd-5982-ba69-0b76fae41393")
+		)
+		(pin "5"
+			(uuid "625cef97-d5f8-59f9-af25-f1429fdbfef5")
+		)
+		(pin "6"
+			(uuid "39aa2226-0cc8-51c5-9854-b623f54e1543")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -16608,7 +16584,7 @@
 	)
 	(symbol
 		(lib_id "Device:L")
-		(at 650.24 182.88 0)
+		(at 541.02 182.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16616,17 +16592,17 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6fdf1f08-b5c3-5891-9c42-05a841adcaaa")
+		(uuid "8bd5bd2a-6e86-5106-8c34-6fbf221be633")
 		(property "Reference" "L1"
-			(at 650.24 175.57 0)
+			(at 541.02 175.57 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "2.2µH LQM2HPN2R2MG0L"
-			(at 650.24 190.19 0)
+		(property "Value" "1µH LQM2HPN1R0MG0L"
+			(at 541.02 190.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16634,7 +16610,7 @@
 			)
 		)
 		(property "Footprint" "Inductor_SMD:L_1008_2520Metric"
-			(at 650.24 182.88 0)
+			(at 541.02 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16643,7 +16619,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 650.24 182.88 0)
+			(at 541.02 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16652,7 +16628,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 650.24 182.88 0)
+			(at 541.02 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16661,10 +16637,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "bd133208-aeda-5322-a2c7-30fe6fa4e309")
+			(uuid "39852aa1-669c-5fba-b44d-0e6dfca40a27")
 		)
 		(pin "2"
-			(uuid "52250f06-3cc3-538e-aba6-6bf0f8c8d43b")
+			(uuid "17984e86-0a55-5462-8ea2-0da652f50f31")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -16677,7 +16653,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 695.96 182.88 0)
+		(at 584.20 182.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16685,9 +16661,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8b8670b4-d375-533f-a9a6-8bdb08390522")
+		(uuid "5b772a29-6ae9-5841-a5eb-83bbe8e2fa0c")
 		(property "Reference" "C25"
-			(at 695.96 175.57 0)
+			(at 584.20 175.57 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16695,7 +16671,7 @@
 			)
 		)
 		(property "Value" "4.7µF/16V"
-			(at 695.96 190.19 0)
+			(at 584.20 190.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16703,7 +16679,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 695.96 182.88 0)
+			(at 584.20 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16712,7 +16688,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 695.96 182.88 0)
+			(at 584.20 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16721,7 +16697,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 695.96 182.88 0)
+			(at 584.20 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16730,10 +16706,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "d6902a82-617a-51aa-a976-04150e7107fd")
+			(uuid "6fdf1f08-b5c3-5891-9c42-05a841adcaaa")
 		)
 		(pin "2"
-			(uuid "49d21ce5-f146-540a-aa70-d67f87da428f")
+			(uuid "bd133208-aeda-5322-a2c7-30fe6fa4e309")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -16745,77 +16721,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:C")
-		(at 541.02 205.74 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "bbc8f64b-bc08-5a25-94c2-6ad04bfd8888")
-		(property "Reference" "C26"
-			(at 541.02 198.43 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "330pF"
-			(at 541.02 213.05 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 541.02 205.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 541.02 205.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 541.02 205.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "c4bb447e-bc54-513c-966e-4196866a46e3")
-		)
-		(pin "2"
-			(uuid "d97e0d61-e976-5ee3-b749-7f8d080bc6c3")
-		)
-		(instances
-			(project "UsbAudioPCB_NG"
-				(path "/a89cc2f5-889a-53c2-97b4-8bf74caf5a7a"
-					(reference "C26")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
-		(at 584.20 205.74 0)
+		(at 629.92 182.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16823,17 +16730,17 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "445e941b-8636-5dce-80a8-20d5aec48657")
+		(uuid "dfef67a6-96e4-51df-a68b-342ebc05abf3")
 		(property "Reference" "R123"
-			(at 584.20 198.43 0)
+			(at 629.92 175.57 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "10K"
-			(at 584.20 213.05 0)
+		(property "Value" "10K 1%"
+			(at 629.92 190.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16841,7 +16748,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 584.20 205.74 0)
+			(at 629.92 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16850,7 +16757,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 584.20 205.74 0)
+			(at 629.92 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16859,7 +16766,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 584.20 205.74 0)
+			(at 629.92 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16868,10 +16775,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "dc10858e-96f9-5a0d-a5d4-f7946e07e284")
+			(uuid "8b8670b4-d375-533f-a9a6-8bdb08390522")
 		)
 		(pin "2"
-			(uuid "bd24801d-c4ff-5ea6-9d58-ef9f2f657d6d")
+			(uuid "d6902a82-617a-51aa-a976-04150e7107fd")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -16884,7 +16791,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 629.92 205.74 0)
+		(at 675.64 182.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16892,17 +16799,17 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "bd9af238-c5b8-5d24-b400-51f971effdc8")
+		(uuid "758bb3d0-7948-5882-8b66-5133fe6e271f")
 		(property "Reference" "R124"
-			(at 629.92 198.43 0)
+			(at 675.64 175.57 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "10K"
-			(at 629.92 213.05 0)
+		(property "Value" "15K 1%"
+			(at 675.64 190.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16910,7 +16817,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 629.92 205.74 0)
+			(at 675.64 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16919,7 +16826,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 629.92 205.74 0)
+			(at 675.64 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16928,7 +16835,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 629.92 205.74 0)
+			(at 675.64 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16937,10 +16844,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "6e6c4766-5ee0-5b7b-bc26-31338b4218c0")
+			(uuid "bbc8f64b-bc08-5a25-94c2-6ad04bfd8888")
 		)
 		(pin "2"
-			(uuid "5c1ff00b-8f44-59ee-9a11-c0a34d7f96e2")
+			(uuid "c4bb447e-bc54-513c-966e-4196866a46e3")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -16953,7 +16860,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 675.64 205.74 0)
+		(at 721.36 182.88 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16961,17 +16868,17 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e38759aa-6386-5fd6-852b-55f606c058b6")
+		(uuid "f547aae5-cce8-5af9-8ee9-1af2cc3eb1f3")
 		(property "Reference" "C27"
-			(at 675.64 198.43 0)
+			(at 721.36 175.57 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "10µF/10V"
-			(at 675.64 213.05 0)
+		(property "Value" "22µF/10V"
+			(at 721.36 190.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16979,7 +16886,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 675.64 205.74 0)
+			(at 721.36 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16988,7 +16895,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 675.64 205.74 0)
+			(at 721.36 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16997,7 +16904,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 675.64 205.74 0)
+			(at 721.36 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17006,10 +16913,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "1cc81645-fa13-5c82-a83e-cc0f57014c7c")
+			(uuid "445e941b-8636-5dce-80a8-20d5aec48657")
 		)
 		(pin "2"
-			(uuid "446f533a-498b-5018-9214-4ae1435068a3")
+			(uuid "dc10858e-96f9-5a0d-a5d4-f7946e07e284")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -17021,8 +16928,8 @@
 		)
 	)
 	(symbol
-		(lib_id "UsbAudioPCB_NG:ADM1085")
-		(at 553.72 228.60 0)
+		(lib_id "UsbAudioPCB_NG:TPS3808G01")
+		(at 553.72 205.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17030,25 +16937,25 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "009c15b0-031d-5222-bc27-5f10c6c70255")
+		(uuid "ff431a42-8262-5bc9-90e9-6fe6a228dda2")
 		(property "Reference" "IC111"
-			(at 553.72 220.02 0)
+			(at 553.72 197.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "ADM1085AKSZ"
-			(at 553.72 237.18 0)
+		(property "Value" "TPS3808G01DBVR"
+			(at 553.72 214.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-363_SC-70-6"
-			(at 553.72 228.60 0)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
+			(at 553.72 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17057,7 +16964,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 553.72 228.60 0)
+			(at 553.72 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17066,7 +16973,16 @@
 			)
 		)
 		(property "Description" ""
-			(at 553.72 228.60 0)
+			(at 553.72 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C19653"
+			(at 553.72 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17075,22 +16991,22 @@
 			)
 		)
 		(pin "6"
-			(uuid "6ee68cb2-096f-5272-be36-c8153f7c3bc9")
-		)
-		(pin "3"
-			(uuid "ca83579b-c4d6-5dc8-bd33-844fe305e8b6")
-		)
-		(pin "1"
-			(uuid "f44d0a6a-10c1-5e46-9042-aff0ab085730")
+			(uuid "bd9af238-c5b8-5d24-b400-51f971effdc8")
 		)
 		(pin "5"
-			(uuid "3dfd63cb-8761-5be1-a43e-72ef829a6c2b")
+			(uuid "6e6c4766-5ee0-5b7b-bc26-31338b4218c0")
 		)
-		(pin "2"
-			(uuid "f97247e8-7538-5965-83bd-42b0553e8180")
+		(pin "3"
+			(uuid "5c1ff00b-8f44-59ee-9a11-c0a34d7f96e2")
 		)
 		(pin "4"
-			(uuid "2ad6c9da-b559-58ae-840b-11cf4e21c16f")
+			(uuid "19d66a88-bc04-5f88-b9f3-6cb739832594")
+		)
+		(pin "2"
+			(uuid "c75cb1f1-bfca-5e22-bccd-8ddd2b3108ad")
+		)
+		(pin "1"
+			(uuid "e38759aa-6386-5fd6-852b-55f606c058b6")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -17103,7 +17019,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 609.60 228.60 0)
+		(at 609.60 205.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17111,25 +17027,25 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1b5e43ba-b82a-55fe-93cf-482db8f10d52")
-		(property "Reference" "R8"
-			(at 609.60 221.29 0)
+		(uuid "ca83579b-c4d6-5dc8-bd33-844fe305e8b6")
+		(property "Reference" "R132"
+			(at 609.60 198.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "3K9"
-			(at 609.60 235.91 0)
+		(property "Value" "10K"
+			(at 609.60 213.05 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 609.60 228.60 0)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 609.60 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17138,7 +17054,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 609.60 228.60 0)
+			(at 609.60 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17147,7 +17063,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 609.60 228.60 0)
+			(at 609.60 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17156,10 +17072,79 @@
 			)
 		)
 		(pin "1"
-			(uuid "ad57cc41-c144-5641-80cf-f99c1be8bdf6")
+			(uuid "f44d0a6a-10c1-5e46-9042-aff0ab085730")
 		)
 		(pin "2"
-			(uuid "a26464fe-0ed7-51e3-999b-5621245e4bb3")
+			(uuid "3dfd63cb-8761-5be1-a43e-72ef829a6c2b")
+		)
+		(instances
+			(project "UsbAudioPCB_NG"
+				(path "/a89cc2f5-889a-53c2-97b4-8bf74caf5a7a"
+					(reference "R132")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 655.32 205.74 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2c59ab98-feeb-59de-963f-d562d12e8ed3")
+		(property "Reference" "R8"
+			(at 655.32 198.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "12K 1%"
+			(at 655.32 213.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 655.32 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 655.32 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 655.32 205.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "03b6d312-b63c-5541-bbc6-6bed68c0c4b7")
+		)
+		(pin "2"
+			(uuid "fbb2d277-b512-55b1-bfd9-ce72bfd468b5")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -17172,7 +17157,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 655.32 228.60 0)
+		(at 701.04 205.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17180,17 +17165,17 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "abac08a3-ff04-5555-97cd-aae379586db6")
+		(uuid "32ab52e9-b849-5316-89dd-c2b39588a9f6")
 		(property "Reference" "R9"
-			(at 655.32 221.29 0)
+			(at 701.04 198.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "10K"
-			(at 655.32 235.91 0)
+		(property "Value" "10K 1%"
+			(at 701.04 213.05 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17198,7 +17183,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 655.32 228.60 0)
+			(at 701.04 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17207,7 +17192,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 655.32 228.60 0)
+			(at 701.04 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17216,7 +17201,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 655.32 228.60 0)
+			(at 701.04 205.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17225,10 +17210,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "3654bfeb-dc71-5b01-9ed1-3d6f392dfad2")
+			(uuid "1b5e43ba-b82a-55fe-93cf-482db8f10d52")
 		)
 		(pin "2"
-			(uuid "2e00479f-75ec-5ef0-9f7c-0cadd07363db")
+			(uuid "ad57cc41-c144-5641-80cf-f99c1be8bdf6")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -17241,7 +17226,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 701.04 228.60 0)
+		(at 541.02 228.60 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17249,9 +17234,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ec94277c-e1ab-55dc-8f5c-f975eee1735e")
+		(uuid "7b377c08-cdd1-5416-8fe7-149cef7555ae")
 		(property "Reference" "C28"
-			(at 701.04 221.29 0)
+			(at 541.02 221.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17259,7 +17244,7 @@
 			)
 		)
 		(property "Value" "2.2nF"
-			(at 701.04 235.91 0)
+			(at 541.02 235.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17267,7 +17252,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 701.04 228.60 0)
+			(at 541.02 228.60 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17276,7 +17261,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 701.04 228.60 0)
+			(at 541.02 228.60 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17285,7 +17270,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 701.04 228.60 0)
+			(at 541.02 228.60 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17294,10 +17279,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "8b821ea3-3f80-584d-b34b-aa7507d203f8")
+			(uuid "abac08a3-ff04-5555-97cd-aae379586db6")
 		)
 		(pin "2"
-			(uuid "cbf0cdf9-27df-5216-a15e-76e87e53bd1e")
+			(uuid "3654bfeb-dc71-5b01-9ed1-3d6f392dfad2")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -17318,7 +17303,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "22ec0a92-df63-50f6-8709-0be0fe6210c0")
+		(uuid "43721c5e-4063-5207-acf0-ed31f4c16ab5")
 		(property "Reference" "IC115"
 			(at 812.80 34.60 0)
 			(effects
@@ -17372,79 +17357,79 @@
 			)
 		)
 		(pin "20"
-			(uuid "1d9abd7d-d718-5a9a-94bb-76e9bc7e5143")
+			(uuid "ec94277c-e1ab-55dc-8f5c-f975eee1735e")
 		)
 		(pin "19"
-			(uuid "4513bf3e-77b2-5714-80f5-4efe622a0153")
+			(uuid "8b821ea3-3f80-584d-b34b-aa7507d203f8")
 		)
 		(pin "16"
-			(uuid "15f16d18-e1b6-5788-bb4b-47ade06be7ed")
+			(uuid "cbf0cdf9-27df-5216-a15e-76e87e53bd1e")
 		)
 		(pin "22"
-			(uuid "5c348575-cf81-5294-aefa-90f61b51c933")
+			(uuid "11f075bc-7ef4-541d-97fb-1a28124c987c")
 		)
 		(pin "21"
-			(uuid "9412ef92-78a6-5c57-bb1b-e8b7925d07ec")
+			(uuid "2aedad4d-96aa-5977-9159-8b42951df366")
 		)
 		(pin "24"
-			(uuid "aec89f23-6c45-5b06-bd8a-f0c51ef15ba4")
+			(uuid "22ec0a92-df63-50f6-8709-0be0fe6210c0")
 		)
 		(pin "15"
-			(uuid "fa0fae22-b296-5eb5-b620-70b0049f52e7")
+			(uuid "1d9abd7d-d718-5a9a-94bb-76e9bc7e5143")
 		)
 		(pin "14"
-			(uuid "7390915a-7dad-5451-8921-019fce01285c")
+			(uuid "4513bf3e-77b2-5714-80f5-4efe622a0153")
 		)
 		(pin "13"
-			(uuid "49ef39db-733b-5c68-b198-40e8be41ac50")
+			(uuid "15f16d18-e1b6-5788-bb4b-47ade06be7ed")
 		)
 		(pin "17"
-			(uuid "9f798748-efc2-55b6-baf2-569e1e12b1b3")
+			(uuid "5c348575-cf81-5294-aefa-90f61b51c933")
 		)
 		(pin "6"
-			(uuid "1a3228fc-cd9f-5c53-a513-e92cf263f75b")
+			(uuid "9412ef92-78a6-5c57-bb1b-e8b7925d07ec")
 		)
 		(pin "25"
-			(uuid "3ae0e678-0176-5419-8530-c3ef5795cb5f")
+			(uuid "aec89f23-6c45-5b06-bd8a-f0c51ef15ba4")
 		)
 		(pin "3"
-			(uuid "f7683a88-5946-5cf5-a5bc-1ab8bbd8953f")
+			(uuid "fa0fae22-b296-5eb5-b620-70b0049f52e7")
 		)
 		(pin "2"
-			(uuid "97180b40-fdac-5d6c-b6dc-6242448f7719")
+			(uuid "7390915a-7dad-5451-8921-019fce01285c")
 		)
 		(pin "5"
-			(uuid "82921d09-08f1-57fe-8464-d4eeaa0d2653")
+			(uuid "49ef39db-733b-5c68-b198-40e8be41ac50")
 		)
 		(pin "4"
-			(uuid "40385bed-85bf-5bca-a853-99546f803128")
+			(uuid "9f798748-efc2-55b6-baf2-569e1e12b1b3")
 		)
 		(pin "7"
-			(uuid "d33a04e0-de0b-5ea6-8890-3aa1837217dc")
+			(uuid "1a3228fc-cd9f-5c53-a513-e92cf263f75b")
 		)
 		(pin "8"
-			(uuid "c0b10275-f72b-5a3a-be41-710b5df976e7")
+			(uuid "3ae0e678-0176-5419-8530-c3ef5795cb5f")
 		)
 		(pin "11"
-			(uuid "8d5f676a-6a8d-59c9-bf16-de001e2725c3")
+			(uuid "f7683a88-5946-5cf5-a5bc-1ab8bbd8953f")
 		)
 		(pin "12"
-			(uuid "649d0e05-cb8f-5ae5-916c-7d925fce37b6")
+			(uuid "97180b40-fdac-5d6c-b6dc-6242448f7719")
 		)
 		(pin "1"
-			(uuid "69aa2117-e3ff-5959-b6f8-5073916bc473")
+			(uuid "82921d09-08f1-57fe-8464-d4eeaa0d2653")
 		)
 		(pin "9"
-			(uuid "40c2c485-3eea-5863-971d-e70fb9a37974")
+			(uuid "40385bed-85bf-5bca-a853-99546f803128")
 		)
 		(pin "18"
-			(uuid "7adbf016-f697-593c-bbe1-f3cd175edcb0")
+			(uuid "d33a04e0-de0b-5ea6-8890-3aa1837217dc")
 		)
 		(pin "10"
-			(uuid "3c966021-c74a-597d-8b49-e8b841c1c23e")
+			(uuid "c0b10275-f72b-5a3a-be41-710b5df976e7")
 		)
 		(pin "23"
-			(uuid "758e6b6c-86b1-55ea-b447-ca26f85f6adf")
+			(uuid "8d5f676a-6a8d-59c9-bf16-de001e2725c3")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -17465,7 +17450,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e202f73a-bafd-5ca7-b919-275570a169ca")
+		(uuid "81a31a5f-539a-5050-a5b8-b6f028dcaf97")
 		(property "Reference" "C106"
 			(at 881.38 33.33 0)
 			(effects
@@ -17510,10 +17495,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "4f996358-99b5-58c3-b65b-7849aa9070e3")
+			(uuid "71c12e26-4b4e-52ee-a83b-3c5751f13b2e")
 		)
 		(pin "2"
-			(uuid "8f986e4a-f59f-590a-8704-a247c804af57")
+			(uuid "94adb1a2-f373-53dc-8bcc-512a64d1fad5")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -17534,7 +17519,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7241025e-b86e-529f-86ee-29b5a47456b8")
+		(uuid "d7c6c3bf-345c-52c7-9d39-2cab7d40d7b6")
 		(property "Reference" "C107"
 			(at 927.10 33.33 0)
 			(effects
@@ -17579,10 +17564,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "0b70d61c-b4e1-5186-ac67-1214e37dfd79")
+			(uuid "e202f73a-bafd-5ca7-b919-275570a169ca")
 		)
 		(pin "2"
-			(uuid "87972884-c503-588e-86d5-315ee8952f16")
+			(uuid "4f996358-99b5-58c3-b65b-7849aa9070e3")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -17603,7 +17588,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9a5a0617-0be8-5bc7-bd13-59122ef93b6d")
+		(uuid "c950ff26-4acb-5261-81b1-538aa45ba800")
 		(property "Reference" "C114"
 			(at 970.28 33.33 0)
 			(effects
@@ -17648,10 +17633,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "3ae7c08f-dbef-5070-a0e6-e5bfc3b1328c")
+			(uuid "7241025e-b86e-529f-86ee-29b5a47456b8")
 		)
 		(pin "2"
-			(uuid "c3aadca5-6819-5fbf-b1e7-a7f558da5d93")
+			(uuid "0b70d61c-b4e1-5186-ac67-1214e37dfd79")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -17672,7 +17657,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ca3a3c56-0548-50e0-be47-f4e3c1b5584e")
+		(uuid "3e13a1b2-1320-50a7-9af4-43d4ad4f0394")
 		(property "Reference" "C108"
 			(at 789.94 79.05 0)
 			(effects
@@ -17717,10 +17702,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "3d49224f-2ebc-5cd0-b58c-37ee653ee8bf")
+			(uuid "9a5a0617-0be8-5bc7-bd13-59122ef93b6d")
 		)
 		(pin "2"
-			(uuid "d751ec3c-bcec-5955-bff0-e7ab41f70fb8")
+			(uuid "3ae7c08f-dbef-5070-a0e6-e5bfc3b1328c")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -17741,7 +17726,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0dcdd328-ece9-50a4-82b0-80bbbf96655b")
+		(uuid "a3d2da43-88e7-5f9b-bdff-431531b58765")
 		(property "Reference" "R103"
 			(at 835.66 79.05 0)
 			(effects
@@ -17786,10 +17771,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "7bdedfd8-2f11-5e01-bef4-79c7be458161")
+			(uuid "ca3a3c56-0548-50e0-be47-f4e3c1b5584e")
 		)
 		(pin "2"
-			(uuid "68a2dfd9-941b-5a89-b838-f9b841be94d9")
+			(uuid "3d49224f-2ebc-5cd0-b58c-37ee653ee8bf")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -17810,7 +17795,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "3cc47e4b-ad51-5124-bda0-36bc8f0f5505")
+		(uuid "5361277d-a9ba-5cd2-81ae-71188cb07c32")
 		(property "Reference" "Y101"
 			(at 883.92 80.32 0)
 			(effects
@@ -17819,7 +17804,7 @@
 				)
 			)
 		)
-		(property "Value" "24.000MHz CL12pF"
+		(property "Value" "24.000MHz X322524MOB4SI"
 			(at 883.92 92.40 0)
 			(effects
 				(font
@@ -17854,17 +17839,26 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C70590"
+			(at 883.92 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
-			(uuid "73feb931-98d5-5d6b-80f7-144d489c400b")
+			(uuid "0dcdd328-ece9-50a4-82b0-80bbbf96655b")
 		)
 		(pin "2"
-			(uuid "10216257-ebb5-557a-8fa3-8132bb8bb233")
+			(uuid "7bdedfd8-2f11-5e01-bef4-79c7be458161")
 		)
 		(pin "3"
-			(uuid "adb549c3-b913-581d-ac65-8218de032b14")
+			(uuid "68a2dfd9-941b-5a89-b838-f9b841be94d9")
 		)
 		(pin "4"
-			(uuid "3a954a42-308c-50ea-bb01-d73e34292d3e")
+			(uuid "39616168-133f-5db0-a5ba-d9294c9450be")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -17885,7 +17879,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0e724b03-6681-5b67-8cf7-994cf9dbfc5f")
+		(uuid "adb549c3-b913-581d-ac65-8218de032b14")
 		(property "Reference" "C109"
 			(at 932.18 79.05 0)
 			(effects
@@ -17930,10 +17924,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "033c3360-aaa5-50dd-8641-9d73281aa6fb")
+			(uuid "3a954a42-308c-50ea-bb01-d73e34292d3e")
 		)
 		(pin "2"
-			(uuid "2f496100-789a-506f-89fd-b74070f63291")
+			(uuid "0eeeb7fd-9a11-5aad-85a4-94df30dcf7bd")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -17954,7 +17948,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0196cccc-2cdb-5c83-afee-acbbb4cf50ac")
+		(uuid "133fe027-7051-5c20-9515-6b876bca773a")
 		(property "Reference" "C110"
 			(at 789.94 101.91 0)
 			(effects
@@ -17999,10 +17993,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "f7013ea4-fde6-57a0-92d6-d44b27bdf4d5")
+			(uuid "0e724b03-6681-5b67-8cf7-994cf9dbfc5f")
 		)
 		(pin "2"
-			(uuid "abc446ac-0e47-5427-bb60-2da28e2d12d0")
+			(uuid "033c3360-aaa5-50dd-8641-9d73281aa6fb")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -18023,7 +18017,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f4c505d8-0804-5c43-86a0-331087b571a2")
+		(uuid "4b631484-1cdb-5355-8fb6-0d593d87d0bd")
 		(property "Reference" "R104"
 			(at 835.66 101.91 0)
 			(effects
@@ -18068,10 +18062,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "619e5c25-8d6e-5193-a746-32ccc3de9afc")
+			(uuid "0196cccc-2cdb-5c83-afee-acbbb4cf50ac")
 		)
 		(pin "2"
-			(uuid "670b2f7e-8db8-5e35-bc2c-022b83684bd6")
+			(uuid "f7013ea4-fde6-57a0-92d6-d44b27bdf4d5")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -18092,7 +18086,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d0da4902-74ab-587e-8e1c-f375005b4d72")
+		(uuid "5c532cdd-2f48-5c03-a3d2-a22f1f25596c")
 		(property "Reference" "R105"
 			(at 881.38 101.91 0)
 			(effects
@@ -18137,10 +18131,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "fc2d1d9c-5206-5741-8101-6c5b3197ed15")
+			(uuid "f4c505d8-0804-5c43-86a0-331087b571a2")
 		)
 		(pin "2"
-			(uuid "727a78a0-7625-5484-ab8f-e78eb307d4b3")
+			(uuid "619e5c25-8d6e-5193-a746-32ccc3de9afc")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -18161,7 +18155,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a513c56f-a21d-5381-9d97-063aaddf38d6")
+		(uuid "eca54023-2594-5ae3-81b5-a5b590f7dd24")
 		(property "Reference" "R106"
 			(at 924.56 101.91 0)
 			(effects
@@ -18206,10 +18200,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "12242440-7488-5344-bbf8-d9127df95e6d")
+			(uuid "d0da4902-74ab-587e-8e1c-f375005b4d72")
 		)
 		(pin "2"
-			(uuid "9bffde11-72c3-5a22-87bd-52bc037d257a")
+			(uuid "fc2d1d9c-5206-5741-8101-6c5b3197ed15")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -18230,7 +18224,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d58f9733-f9ab-5490-a836-10160bff2814")
+		(uuid "fb87255e-7bda-5ab1-bacc-f7fd3f7b50cb")
 		(property "Reference" "R107"
 			(at 970.28 101.91 0)
 			(effects
@@ -18275,10 +18269,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "b42ef7b0-8e08-5843-8509-a9bbec59322b")
+			(uuid "a513c56f-a21d-5381-9d97-063aaddf38d6")
 		)
 		(pin "2"
-			(uuid "663033a9-17f1-567f-8844-ac5d4afa1011")
+			(uuid "12242440-7488-5344-bbf8-d9127df95e6d")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -18299,7 +18293,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a60e7e98-dbf6-58ad-adf0-8eba02b6aae0")
+		(uuid "50ac01fa-5e59-59b6-ad75-37eef1016411")
 		(property "Reference" "R108"
 			(at 789.94 124.77 0)
 			(effects
@@ -18344,10 +18338,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "59d0ac56-c9db-527b-9056-0b91bae35d15")
+			(uuid "d58f9733-f9ab-5490-a836-10160bff2814")
 		)
 		(pin "2"
-			(uuid "fb1250fe-6a11-5b9d-b19f-0051f7024f1d")
+			(uuid "b42ef7b0-8e08-5843-8509-a9bbec59322b")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -18368,7 +18362,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "449a476a-a09d-5e7a-9b0e-85cb6206f565")
+		(uuid "0ee13d20-6994-5e08-a3de-cdf3075a8222")
 		(property "Reference" "C111"
 			(at 835.66 124.77 0)
 			(effects
@@ -18413,10 +18407,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "b087db79-f5af-5a5d-8fb4-03f2e7d7bb51")
+			(uuid "a60e7e98-dbf6-58ad-adf0-8eba02b6aae0")
 		)
 		(pin "2"
-			(uuid "fcea7f65-2025-5ad8-8aca-922c1100da6b")
+			(uuid "59d0ac56-c9db-527b-9056-0b91bae35d15")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -18437,7 +18431,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e7b0e214-04e0-5629-86ba-783027ae8702")
+		(uuid "0c03e2ab-7a73-598d-9277-1b2995c65201")
 		(property "Reference" "IC116"
 			(at 891.54 123.50 0)
 			(effects
@@ -18491,34 +18485,34 @@
 			)
 		)
 		(pin "8"
-			(uuid "283c96af-008b-5bf4-96f8-b33b3854b524")
+			(uuid "449a476a-a09d-5e7a-9b0e-85cb6206f565")
 		)
 		(pin "7"
-			(uuid "09633817-0535-5990-913b-bc977b272e0e")
+			(uuid "b087db79-f5af-5a5d-8fb4-03f2e7d7bb51")
 		)
 		(pin "9"
-			(uuid "dc59b0f7-b699-5b5e-b72f-6c41cc11d8ad")
+			(uuid "fcea7f65-2025-5ad8-8aca-922c1100da6b")
 		)
 		(pin "6"
-			(uuid "afc9a580-a7bf-5865-9b00-7d48b9be346a")
+			(uuid "5f541ccc-3f8f-58dd-abc1-0c27ae556ad1")
 		)
 		(pin "5"
-			(uuid "ab04df9d-f4e7-5933-944f-eadfb33367b7")
+			(uuid "df1997ea-3a4d-56fb-a0ef-47e43cdfdd26")
 		)
 		(pin "1"
-			(uuid "8711b8fa-3b1b-56c4-b4f7-290884751f66")
+			(uuid "e7b0e214-04e0-5629-86ba-783027ae8702")
 		)
 		(pin "2"
-			(uuid "3a00d95a-5886-54d2-a28b-7fedb299cf81")
+			(uuid "283c96af-008b-5bf4-96f8-b33b3854b524")
 		)
 		(pin "3"
-			(uuid "3e5e994b-1789-5d6f-b993-35110fd5eeed")
+			(uuid "09633817-0535-5990-913b-bc977b272e0e")
 		)
 		(pin "4"
-			(uuid "184f1343-8310-590a-bdd5-d0cd632eea52")
+			(uuid "dc59b0f7-b699-5b5e-b72f-6c41cc11d8ad")
 		)
 		(pin "10"
-			(uuid "a5b753d0-cbaf-5404-b52a-d99bbe944853")
+			(uuid "afc9a580-a7bf-5865-9b00-7d48b9be346a")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -18539,7 +18533,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "73f224dc-3cba-51cb-addc-fa6d571778b4")
+		(uuid "13c68a80-efcb-51e9-9a3d-2acc0211c397")
 		(property "Reference" "C112"
 			(at 944.88 124.77 0)
 			(effects
@@ -18584,10 +18578,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "01a775a5-68d7-5a6b-854d-6994780f0c68")
+			(uuid "a3785c4c-498e-5cb6-bf61-6219d4ac422c")
 		)
 		(pin "2"
-			(uuid "38f193c8-c15d-5912-9959-f585d60a8230")
+			(uuid "dd1cd489-4bac-5385-9254-3cb55d11f9ba")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -18608,7 +18602,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1e0cd6e8-4fd0-5735-b00e-7e2e3f48f5b1")
+		(uuid "afde4669-d926-5cff-b14c-37139fd88ccd")
 		(property "Reference" "R109"
 			(at 789.94 150.17 0)
 			(effects
@@ -18653,10 +18647,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "45e5c2ca-5a1f-55d3-9203-53c9cd6b7cdf")
+			(uuid "73f224dc-3cba-51cb-addc-fa6d571778b4")
 		)
 		(pin "2"
-			(uuid "9d63d303-2c73-5098-904f-eb0534fcab71")
+			(uuid "01a775a5-68d7-5a6b-854d-6994780f0c68")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -18677,7 +18671,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "cf7f4650-a4bd-5fa3-933e-5495c3ab10ab")
+		(uuid "bb415bc7-2baa-5280-8d36-a3bce8b5f443")
 		(property "Reference" "R110"
 			(at 835.66 150.17 0)
 			(effects
@@ -18722,10 +18716,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "ec847ebf-c508-529f-84a4-30041876228d")
+			(uuid "1e0cd6e8-4fd0-5735-b00e-7e2e3f48f5b1")
 		)
 		(pin "2"
-			(uuid "5ef8bd12-f7c4-5325-abfa-d2b54d0d4f52")
+			(uuid "45e5c2ca-5a1f-55d3-9203-53c9cd6b7cdf")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -18746,7 +18740,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "3ce64910-a4fb-5dde-a523-bc4911928ca6")
+		(uuid "2ce86478-806d-5e27-82b6-f1f7ce974ef2")
 		(property "Reference" "R111"
 			(at 881.38 150.17 0)
 			(effects
@@ -18791,10 +18785,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "fea5bdbb-c7af-57c5-ba55-5be529eb7c00")
+			(uuid "cf7f4650-a4bd-5fa3-933e-5495c3ab10ab")
 		)
 		(pin "2"
-			(uuid "f1b0c25b-becd-53e4-9ac9-7e4f342d2ce8")
+			(uuid "ec847ebf-c508-529f-84a4-30041876228d")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -18815,7 +18809,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
-		(uuid "ddd06199-457f-523d-b86b-5f53d7662f4d")
+		(uuid "619e69bd-47b5-5fe6-a3b7-3e7187595119")
 		(property "Reference" "R113"
 			(at 924.56 150.17 0)
 			(effects
@@ -18860,10 +18854,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "83a72ed1-448e-5296-8472-63c0193fb1ac")
+			(uuid "3ce64910-a4fb-5dde-a523-bc4911928ca6")
 		)
 		(pin "2"
-			(uuid "a304b596-c0dd-536d-bf1c-a08cc9a0aedc")
+			(uuid "fea5bdbb-c7af-57c5-ba55-5be529eb7c00")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -18884,7 +18878,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
-		(uuid "887ac2b7-9aca-55df-a851-8bce06786d21")
+		(uuid "c8e18268-84d2-54a5-ad96-a4c74997ea30")
 		(property "Reference" "R114"
 			(at 970.28 150.17 0)
 			(effects
@@ -18929,10 +18923,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "4d1a92f3-23ec-5abd-a819-8909e7ae058a")
+			(uuid "ddd06199-457f-523d-b86b-5f53d7662f4d")
 		)
 		(pin "2"
-			(uuid "3f6efb31-cf16-5b22-9f80-a9329eabb817")
+			(uuid "83a72ed1-448e-5296-8472-63c0193fb1ac")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -18953,7 +18947,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0cbc63e1-ee7c-5799-b5b7-5129b3601ab0")
+		(uuid "640cac72-1dee-5d29-b771-efde5cc22177")
 		(property "Reference" "IC117"
 			(at 800.10 171.76 0)
 			(effects
@@ -18997,53 +18991,62 @@
 				(hide yes)
 			)
 		)
+		(property "LCSC" "C2868557"
+			(at 800.10 185.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
 		(pin "1"
-			(uuid "eda2d23b-8cb6-5aa4-8db3-2922195aac32")
+			(uuid "887ac2b7-9aca-55df-a851-8bce06786d21")
 		)
 		(pin "3"
-			(uuid "e238ec19-8e0a-58b9-8e96-920bb5202628")
+			(uuid "4d1a92f3-23ec-5abd-a819-8909e7ae058a")
 		)
 		(pin "4"
-			(uuid "9f054f44-26b1-59b2-95f2-a64eade4b6bf")
+			(uuid "3f6efb31-cf16-5b22-9f80-a9329eabb817")
 		)
 		(pin "5"
-			(uuid "1eb7f0f2-7395-5cae-a87f-6907104908ff")
+			(uuid "d6a1ee85-30b6-54ab-a182-0a990437e41f")
 		)
 		(pin "6"
-			(uuid "7858bede-ef53-58d2-a897-4886f28a9ef8")
+			(uuid "6e847c83-d087-574c-b223-990aaf418922")
 		)
 		(pin "7"
-			(uuid "1022b508-c1fe-54a2-a4b5-163af9c971a8")
+			(uuid "0cbc63e1-ee7c-5799-b5b7-5129b3601ab0")
 		)
 		(pin "2"
-			(uuid "d070c311-2fb0-53a1-8ab8-abf6ab010a9f")
+			(uuid "eda2d23b-8cb6-5aa4-8db3-2922195aac32")
 		)
 		(pin "8"
-			(uuid "98439dc5-e999-52be-90f3-883b1659342d")
+			(uuid "e238ec19-8e0a-58b9-8e96-920bb5202628")
 		)
 		(pin "16"
-			(uuid "dccaa6e0-1b56-5588-844a-a3b384dfce76")
+			(uuid "9f054f44-26b1-59b2-95f2-a64eade4b6bf")
 		)
 		(pin "14"
-			(uuid "6dccd107-6148-5fbc-8243-e6f487d1e1cf")
+			(uuid "1eb7f0f2-7395-5cae-a87f-6907104908ff")
 		)
 		(pin "13"
-			(uuid "2571c581-375c-5c74-b454-c42dabd209fc")
+			(uuid "7858bede-ef53-58d2-a897-4886f28a9ef8")
 		)
 		(pin "12"
-			(uuid "2d10ccac-418f-534f-a439-8ea89fb08893")
+			(uuid "1022b508-c1fe-54a2-a4b5-163af9c971a8")
 		)
 		(pin "11"
-			(uuid "31d9a53e-13b6-52c2-b5c9-f719605d2b4e")
+			(uuid "d070c311-2fb0-53a1-8ab8-abf6ab010a9f")
 		)
 		(pin "10"
-			(uuid "a6f27b0f-c831-5632-98b7-97efb41092ad")
+			(uuid "98439dc5-e999-52be-90f3-883b1659342d")
 		)
 		(pin "9"
-			(uuid "81c109bd-1250-5209-8cc8-e81ba5b6b2e2")
+			(uuid "dccaa6e0-1b56-5588-844a-a3b384dfce76")
 		)
 		(pin "15"
-			(uuid "55143213-3a24-52cc-9f0e-9d8e1a330b0b")
+			(uuid "6dccd107-6148-5fbc-8243-e6f487d1e1cf")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -19064,7 +19067,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1f6c07af-2c21-5946-ae8c-d6f3989aa22c")
+		(uuid "495beede-6c57-54b3-bd30-aeda555ecacf")
 		(property "Reference" "C40"
 			(at 855.98 173.03 0)
 			(effects
@@ -19109,10 +19112,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "5e40102c-c84d-5c30-abe9-3f732681ae89")
+			(uuid "adebb2cf-34cb-5264-8d63-ff5224b3a0b5")
 		)
 		(pin "2"
-			(uuid "092000e7-81f1-5fa2-ba1b-7f234abd3596")
+			(uuid "97b8370b-0d6c-59e4-ac4d-502568b660d1")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -19133,7 +19136,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8c74eaed-8f22-5d00-8b8d-8d4204cc9f83")
+		(uuid "4ea3f15b-eadb-5bc4-a980-db4444e10e80")
 		(property "Reference" "C41"
 			(at 901.70 173.03 0)
 			(effects
@@ -19178,10 +19181,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "9d4375a6-5e4b-553a-806f-540b1f603666")
+			(uuid "1f6c07af-2c21-5946-ae8c-d6f3989aa22c")
 		)
 		(pin "2"
-			(uuid "1e9c2d60-38e9-5854-aa20-cc1ff90e0125")
+			(uuid "5e40102c-c84d-5c30-abe9-3f732681ae89")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -19202,7 +19205,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9f12a880-3580-5f22-886c-bc28b07bddb7")
+		(uuid "2b6d6b5b-c6cb-5028-8b09-4b27fc6a8ff3")
 		(property "Reference" "IC119"
 			(at 955.04 171.76 0)
 			(effects
@@ -19256,22 +19259,22 @@
 			)
 		)
 		(pin "1"
-			(uuid "83023829-ca9e-5cb1-8b63-40479f69e455")
+			(uuid "8c74eaed-8f22-5d00-8b8d-8d4204cc9f83")
 		)
 		(pin "3"
-			(uuid "9e4d3651-2e48-50ef-89f6-5b4a9c8e63cb")
+			(uuid "9d4375a6-5e4b-553a-806f-540b1f603666")
 		)
 		(pin "2"
-			(uuid "9c2097f6-3c7d-53e3-a55f-21b80199a7b9")
+			(uuid "1e9c2d60-38e9-5854-aa20-cc1ff90e0125")
 		)
 		(pin "6"
-			(uuid "dc362a82-844f-5bf7-93be-9f5c37222978")
+			(uuid "afe4f942-6593-5557-ad09-4ea3f994b245")
 		)
 		(pin "4"
-			(uuid "1df79a9b-5a78-5031-b1fc-f9ca0fb7daed")
+			(uuid "e8b763cb-c32e-503f-b44c-a4f15060af59")
 		)
 		(pin "5"
-			(uuid "2dbe4811-169e-509a-802e-7515a6bb2f69")
+			(uuid "9f12a880-3580-5f22-886c-bc28b07bddb7")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -19292,7 +19295,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "49873367-9c0c-5411-b7af-2b08a4bac6df")
+		(uuid "26dacca0-bd4b-5f8d-9e20-885215819c35")
 		(property "Reference" "R128"
 			(at 789.94 206.05 0)
 			(effects
@@ -19337,10 +19340,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "48dfd3c1-e865-5abe-89ff-b9d86453f3dd")
+			(uuid "4c320a00-ce69-5b6d-a089-1ddf5df21124")
 		)
 		(pin "2"
-			(uuid "5687fdac-00b0-575f-91ea-15720fef28be")
+			(uuid "14ad2bb0-63f9-5439-a481-544764008c43")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -19361,7 +19364,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp yes)
-		(uuid "f6ca708b-f441-59dc-a18e-42c8148d09a6")
+		(uuid "7afc6829-530a-5bbd-9680-9b87361075ca")
 		(property "Reference" "C117"
 			(at 835.66 206.05 0)
 			(effects
@@ -19406,10 +19409,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "1c369644-4ef5-5447-9f39-d0ceda3ba20c")
+			(uuid "49873367-9c0c-5411-b7af-2b08a4bac6df")
 		)
 		(pin "2"
-			(uuid "9c8890a8-2707-5d9a-b6e2-231179773d76")
+			(uuid "48dfd3c1-e865-5abe-89ff-b9d86453f3dd")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -19430,7 +19433,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "2bb23b31-8080-5aeb-a118-3e834cb4849b")
+		(uuid "6e5d23e8-1fe7-5409-b6cf-0cd7453507b1")
 		(property "Reference" "#FLG01"
 			(at 20.32 449.66 0)
 			(effects
@@ -19476,7 +19479,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "b3c64007-3794-59e1-906e-a86421f22322")
+			(uuid "f6ca708b-f441-59dc-a18e-42c8148d09a6")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -19497,7 +19500,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "17346ae1-0f7a-51b5-9b03-4add8bacbe5c")
+		(uuid "9c8890a8-2707-5d9a-b6e2-231179773d76")
 		(property "Reference" "#FLG02"
 			(at 50.80 449.66 0)
 			(effects
@@ -19543,7 +19546,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "1f7f752a-874e-5c83-a7ef-0a5073e512e1")
+			(uuid "f4e6974e-1fa3-5871-a006-72ae19ab987e")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -19564,7 +19567,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "cd60b4bc-bee1-53c9-a892-b6e0909426e0")
+		(uuid "2bb23b31-8080-5aeb-a118-3e834cb4849b")
 		(property "Reference" "#FLG03"
 			(at 81.28 449.66 0)
 			(effects
@@ -19610,7 +19613,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "ea8e310a-4efe-5d6d-83d4-29171b113614")
+			(uuid "b3c64007-3794-59e1-906e-a86421f22322")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -19631,7 +19634,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0cb5e256-3fbd-5d04-83d6-0b584c877b6c")
+		(uuid "17346ae1-0f7a-51b5-9b03-4add8bacbe5c")
 		(property "Reference" "#FLG04"
 			(at 111.76 449.66 0)
 			(effects
@@ -19677,7 +19680,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "b1eb1a00-397b-5ea0-adca-5f43b2f48fc5")
+			(uuid "1f7f752a-874e-5c83-a7ef-0a5073e512e1")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -19698,7 +19701,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d222a57c-8424-53c8-9a81-86951f97b5eb")
+		(uuid "cd60b4bc-bee1-53c9-a892-b6e0909426e0")
 		(property "Reference" "#FLG05"
 			(at 142.24 449.66 0)
 			(effects
@@ -19744,7 +19747,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "1fecf9b1-d45e-5b19-adf2-548881c232f0")
+			(uuid "ea8e310a-4efe-5d6d-83d4-29171b113614")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -19765,7 +19768,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "fe1bf68b-99b4-5c99-8a6d-9064750c5586")
+		(uuid "0cb5e256-3fbd-5d04-83d6-0b584c877b6c")
 		(property "Reference" "#FLG06"
 			(at 172.72 449.66 0)
 			(effects
@@ -19811,7 +19814,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "dc6cf456-f0c5-5c0f-92dd-a69127bf30e8")
+			(uuid "b1eb1a00-397b-5ea0-adca-5f43b2f48fc5")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -19832,7 +19835,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5ffc12a9-22ed-5a35-810a-a418735fe058")
+		(uuid "d222a57c-8424-53c8-9a81-86951f97b5eb")
 		(property "Reference" "#FLG07"
 			(at 203.20 449.66 0)
 			(effects
@@ -19878,7 +19881,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "8720ee9e-66b8-5df2-8c06-7bfdd4564f7e")
+			(uuid "1fecf9b1-d45e-5b19-adf2-548881c232f0")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -19899,7 +19902,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "45ecb93d-dc2c-5d5c-9319-d12d03aaf2dd")
+		(uuid "fe1bf68b-99b4-5c99-8a6d-9064750c5586")
 		(property "Reference" "#FLG08"
 			(at 233.68 449.66 0)
 			(effects
@@ -19945,7 +19948,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "ac4b68ae-bbed-522c-95b8-483fc61eac38")
+			(uuid "dc6cf456-f0c5-5c0f-92dd-a69127bf30e8")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -19966,7 +19969,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7e8f306c-df5f-5844-952c-928fc32abbf2")
+		(uuid "5ffc12a9-22ed-5a35-810a-a418735fe058")
 		(property "Reference" "#FLG09"
 			(at 264.16 449.66 0)
 			(effects
@@ -20012,7 +20015,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "48cde426-c3e5-54f8-be11-fb2dd47383c3")
+			(uuid "8720ee9e-66b8-5df2-8c06-7bfdd4564f7e")
 		)
 		(instances
 			(project "UsbAudioPCB_NG"
@@ -20204,28 +20207,36 @@
 		(uuid "28c1c667-1560-581d-b5e2-471234f6da6a")
 	)
 	(no_connect
+		(at 604.52 114.3)
+		(uuid "ecf89fd1-79a8-5df3-89ca-3a6861db4b61")
+	)
+	(no_connect
+		(at 721.36 160.02)
+		(uuid "c78a84e8-8192-54e6-b847-83aaa5441eb8")
+	)
+	(no_connect
 		(at 789.94 63.5)
-		(uuid "3b573da7-737e-5801-9547-0cfbed8a8f37")
+		(uuid "2b82870c-85f2-5031-9d04-65d3be3dce11")
 	)
 	(no_connect
 		(at 835.66 48.26)
-		(uuid "c7b45be2-dadd-5925-8b6a-324648452580")
+		(uuid "3b573da7-737e-5801-9547-0cfbed8a8f37")
 	)
 	(no_connect
 		(at 835.66 50.8)
-		(uuid "1842ecc2-5613-5389-8e29-b167590bba7d")
+		(uuid "43ad51ef-44f3-5e8f-bdfb-0ec4884d87b9")
 	)
 	(no_connect
 		(at 835.66 53.34)
-		(uuid "cb046e90-fae7-525c-9c60-b71aac1477c6")
+		(uuid "563ae369-a131-529c-ac0f-dc062753ba1b")
 	)
 	(no_connect
 		(at 835.66 55.88)
-		(uuid "81a31a5f-539a-5050-a5b8-b6f028dcaf97")
+		(uuid "4c9a5f44-b517-5ed6-bcbc-dd8cba968571")
 	)
 	(no_connect
 		(at 835.66 68.58)
-		(uuid "d7c6c3bf-345c-52c7-9d39-2cab7d40d7b6")
+		(uuid "cb046e90-fae7-525c-9c60-b71aac1477c6")
 	)
 	(global_label "COM.VBUS"
 		(shape bidirectional)
@@ -23679,7 +23690,7 @@
 				)
 				(justify right)
 			)
-		(uuid "48c6d65a-f4eb-55ee-9551-84d4da2f8a2a")
+		(uuid "7761bcf1-ec39-53fd-b6be-6a3ee44ad30b")
 	)
 	(global_label "VBUS.SYS"
 		(shape bidirectional)
@@ -23690,7 +23701,7 @@
 				)
 				(justify right)
 			)
-		(uuid "7761bcf1-ec39-53fd-b6be-6a3ee44ad30b")
+		(uuid "a6a79e9d-a20d-59e6-b1a1-6185228f8e95")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -23701,7 +23712,7 @@
 				)
 				(justify right)
 			)
-		(uuid "a6a79e9d-a20d-59e6-b1a1-6185228f8e95")
+		(uuid "5d66a86f-ff89-5201-a4bb-1e29a85f6844")
 	)
 	(global_label "V33U.SW"
 		(shape bidirectional)
@@ -23712,7 +23723,7 @@
 				)
 				(justify left)
 			)
-		(uuid "5d66a86f-ff89-5201-a4bb-1e29a85f6844")
+		(uuid "25de9e51-620b-508c-a7ec-6f42686a17d6")
 	)
 	(global_label "V33U.FB"
 		(shape bidirectional)
@@ -23723,7 +23734,7 @@
 				)
 				(justify left)
 			)
-		(uuid "25de9e51-620b-508c-a7ec-6f42686a17d6")
+		(uuid "73a12c7e-14e1-57d9-a82d-bf9b73a9e0e2")
 	)
 	(global_label "V33U.SW"
 		(shape bidirectional)
@@ -23734,7 +23745,7 @@
 				)
 				(justify left)
 			)
-		(uuid "ff57b6c1-1e0c-5652-8951-ba80472e75c4")
+		(uuid "d6198c51-7cfd-5db7-a760-90a6265db2c5")
 	)
 	(global_label "+3V3U"
 		(shape bidirectional)
@@ -23745,7 +23756,7 @@
 				)
 				(justify right)
 			)
-		(uuid "58bde22b-b7c7-5b81-b1c8-97f7d6ba8db4")
+		(uuid "a2e94681-7613-51f1-8827-4529b9c44bdb")
 	)
 	(global_label "+3V3U"
 		(shape bidirectional)
@@ -23756,7 +23767,7 @@
 				)
 				(justify left)
 			)
-		(uuid "ea111e21-7cdc-5daa-ac9d-a230f9bc8ef4")
+		(uuid "1fa350c6-cdd5-57c4-9e39-cf2e61fd58c1")
 	)
 	(global_label "V33U.FB"
 		(shape bidirectional)
@@ -23767,7 +23778,7 @@
 				)
 				(justify right)
 			)
-		(uuid "a6a61e00-9a87-5ece-a31c-c9ef955d34cf")
+		(uuid "313b1b38-89d4-5981-bc5f-ec250aacafd1")
 	)
 	(global_label "V33U.FB"
 		(shape bidirectional)
@@ -23778,7 +23789,7 @@
 				)
 				(justify left)
 			)
-		(uuid "acb45f7b-6d76-5551-8d33-db10a58bb6c2")
+		(uuid "f86b1e9d-b66a-5784-bb27-feb634b1f45f")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -23789,7 +23800,7 @@
 				)
 				(justify right)
 			)
-		(uuid "5b4961c8-63af-55b8-b922-7a3d2e169cc4")
+		(uuid "200a3fab-18f9-53c9-82eb-428224284870")
 	)
 	(global_label "+3V3U"
 		(shape bidirectional)
@@ -23800,9 +23811,9 @@
 				)
 				(justify left)
 			)
-		(uuid "010be394-7e35-5827-9f81-f4d236d6a25c")
+		(uuid "dede8784-5c9f-55e0-9b23-10f7c3f9ccfd")
 	)
-	(global_label "V33U.FB"
+	(global_label "GNDU"
 		(shape bidirectional)
 		(at 584.2 140.97 270)
 		(effects
@@ -23811,9 +23822,9 @@
 				)
 				(justify right)
 			)
-		(uuid "86256646-0b3e-5168-b13d-241fa2786b8e")
+		(uuid "6fe2d6c5-ef04-5a8b-98ed-b27e38940156")
 	)
-	(global_label "V33U.FB"
+	(global_label "XMOS.5V0"
 		(shape bidirectional)
 		(at 629.92 133.35 90)
 		(effects
@@ -23822,9 +23833,9 @@
 				)
 				(justify left)
 			)
-		(uuid "eef628dc-850c-5be8-9bc8-d5b3d091126b")
+		(uuid "2e05c356-3b54-5d10-88ab-f851f9eb315c")
 	)
-	(global_label "GNDU"
+	(global_label "XMOS.EN"
 		(shape bidirectional)
 		(at 629.92 140.97 270)
 		(effects
@@ -23833,9 +23844,9 @@
 				)
 				(justify right)
 			)
-		(uuid "acf64697-db4f-500d-aed5-6092299a3ac6")
+		(uuid "5daf7c67-6a2a-5f4c-aae6-eaf2df3dcd8b")
 	)
-	(global_label "+3V3U"
+	(global_label "XMOS.EN"
 		(shape bidirectional)
 		(at 675.64 133.35 90)
 		(effects
@@ -23844,7 +23855,7 @@
 				)
 				(justify left)
 			)
-		(uuid "6ed4da22-8cd8-5e8a-a513-8d4b811b44ee")
+		(uuid "3c84ee90-4179-5b1b-90ab-ece797f38890")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -23855,9 +23866,9 @@
 				)
 				(justify right)
 			)
-		(uuid "f0b94c5a-a27e-5a1e-99ff-ac7db5618380")
+		(uuid "1e3f723e-349b-54f9-a939-ece7c9e45bea")
 	)
-	(global_label "XMOS.5V0"
+	(global_label "+3V3U"
 		(shape bidirectional)
 		(at 721.36 133.35 90)
 		(effects
@@ -23866,9 +23877,9 @@
 				)
 				(justify left)
 			)
-		(uuid "b3cceb08-4a15-57df-8e09-e31c431fd5ef")
+		(uuid "74a89213-f4a6-505b-b30a-d868df670152")
 	)
-	(global_label "XMOS.EN"
+	(global_label "GNDU"
 		(shape bidirectional)
 		(at 721.36 140.97 270)
 		(effects
@@ -23877,33 +23888,33 @@
 				)
 				(justify right)
 			)
-		(uuid "07f11489-028f-5521-987a-39c402d641b2")
+		(uuid "d671357d-9ae9-5bfe-b335-c0a9f57f0889")
 	)
-	(global_label "XMOS.EN"
+	(global_label "+3V3U"
 		(shape bidirectional)
-		(at 541.02 156.21 90)
-		(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		(uuid "ed2d652c-0078-5704-a130-d60e41d9bca1")
-	)
-	(global_label "GNDU"
-		(shape bidirectional)
-		(at 541.02 163.83 270)
+		(at 541.02 154.94 180)
 		(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
-		(uuid "ff66e744-2e00-5ad5-9ecb-4ce16d4db809")
+		(uuid "7c69f503-a5dd-5623-b18f-72ffbc990623")
 	)
-	(global_label "+3V3U"
+	(global_label "GNDU"
 		(shape bidirectional)
-		(at 584.2 156.21 90)
+		(at 541.02 157.48 180)
+		(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		(uuid "d8fd3531-99fa-5fb7-992f-180dd4dc138a")
+	)
+	(global_label "XMOS.3V3.PG"
+		(shape bidirectional)
+		(at 566.42 154.94 0)
 		(effects
 				(font
 					(size 1.27 1.27)
@@ -23912,86 +23923,53 @@
 			)
 		(uuid "ad778ffb-c459-5978-8c44-5132676d46e0")
 	)
-	(global_label "GNDU"
-		(shape bidirectional)
-		(at 584.2 163.83 270)
-		(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		(uuid "94f6a18d-7d87-513b-8a29-efc0d08fb851")
-	)
 	(global_label "+3V3U"
 		(shape bidirectional)
-		(at 629.92 154.94 180)
+		(at 609.6 156.21 90)
 		(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
-		(uuid "a2c99821-6ec4-592c-bd39-43de2279665f")
-	)
-	(global_label "GNDU"
-		(shape bidirectional)
-		(at 629.92 157.48 180)
-		(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		(uuid "012c168e-fe2d-5deb-baa7-08c51dddbfea")
+		(uuid "aa511b73-74cc-566f-ad15-e531057d07c3")
 	)
 	(global_label "XMOS.3V3.PG"
 		(shape bidirectional)
-		(at 655.32 154.94 0)
-		(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		(uuid "38c421c6-2be3-555c-99d7-8ac0ed06fa54")
-	)
-	(global_label "+3V3U"
-		(shape bidirectional)
-		(at 701.04 156.21 90)
-		(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		(uuid "68edf316-f565-5d6e-87b8-63a488467d76")
-	)
-	(global_label "XMOS.3V3.PG"
-		(shape bidirectional)
-		(at 701.04 163.83 270)
+		(at 609.6 163.83 270)
 		(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
-		(uuid "ff82b294-caf3-5597-861c-660ee5b4e719")
+		(uuid "251f867f-3ef6-50fa-bf5b-b98e65a43492")
 	)
 	(global_label "+3V3U"
 		(shape bidirectional)
-		(at 541.02 179.07 90)
+		(at 655.32 156.21 90)
 		(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
 			)
-		(uuid "39aa2226-0cc8-51c5-9854-b623f54e1543")
+		(uuid "c16840d0-371d-5b0e-9b20-14910f95a6ee")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
-		(at 541.02 186.69 270)
+		(at 655.32 163.83 270)
+		(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		(uuid "ff3289a6-c366-5ccc-a713-513e173671d6")
+	)
+	(global_label "+3V3U"
+		(shape bidirectional)
+		(at 701.04 154.94 180)
 		(effects
 				(font
 					(size 1.27 1.27)
@@ -24000,185 +23978,196 @@
 			)
 		(uuid "43e98997-6608-5351-82c9-0a1976c15c9e")
 	)
-	(global_label "+3V3U"
-		(shape bidirectional)
-		(at 584.2 177.8 180)
-		(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		(uuid "39852aa1-669c-5fba-b44d-0e6dfca40a27")
-	)
 	(global_label "XMOS.3V3.PG"
 		(shape bidirectional)
-		(at 584.2 180.34 180)
+		(at 701.04 157.48 180)
 		(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
-		(uuid "17984e86-0a55-5462-8ea2-0da652f50f31")
+		(uuid "d6b5b256-9683-501d-9bc8-a81db441d53d")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
-		(at 584.2 182.88 180)
+		(at 701.04 160.02 180)
 		(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
-		(uuid "7d4c31fb-2d13-5d84-800d-069ee6fa45b0")
+		(uuid "3a801b25-5f5d-5ecd-9614-2a64e08943bd")
 	)
 	(global_label "XMOS.SW"
 		(shape bidirectional)
-		(at 604.52 177.8 0)
+		(at 721.36 154.94 0)
 		(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
 			)
-		(uuid "5a3e9f8e-7576-5502-a400-f98f2ae03ec3")
+		(uuid "64708109-f48a-5aa5-8a6d-f276a62e31cf")
 	)
 	(global_label "XMOS.FB"
 		(shape bidirectional)
-		(at 604.52 180.34 0)
+		(at 721.36 157.48 0)
 		(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
 			)
-		(uuid "5b772a29-6ae9-5841-a5eb-83bbe8e2fa0c")
+		(uuid "18012972-8f2e-522a-8704-bbe78d60d3fb")
 	)
 	(global_label "XMOS.SW"
 		(shape bidirectional)
-		(at 650.24 179.07 90)
+		(at 541.02 179.07 90)
 		(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		(uuid "7d4c31fb-2d13-5d84-800d-069ee6fa45b0")
+	)
+	(global_label "XMOS.1V0"
+		(shape bidirectional)
+		(at 541.02 186.69 270)
+		(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		(uuid "5a3e9f8e-7576-5502-a400-f98f2ae03ec3")
+	)
+	(global_label "+3V3U"
+		(shape bidirectional)
+		(at 584.2 179.07 90)
+		(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		(uuid "52250f06-3cc3-538e-aba6-6bf0f8c8d43b")
+	)
+	(global_label "GNDU"
+		(shape bidirectional)
+		(at 584.2 186.69 270)
+		(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		(uuid "06134439-9751-5849-9628-30bdf1cf9255")
 	)
 	(global_label "XMOS.1V0"
 		(shape bidirectional)
-		(at 650.24 186.69 270)
-		(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		(uuid "dfef67a6-96e4-51df-a68b-342ebc05abf3")
-	)
-	(global_label "+3V3U"
-		(shape bidirectional)
-		(at 695.96 179.07 90)
+		(at 629.92 179.07 90)
 		(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		(uuid "49d21ce5-f146-540a-aa70-d67f87da428f")
+	)
+	(global_label "XMOS.FB"
+		(shape bidirectional)
+		(at 629.92 186.69 270)
+		(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		(uuid "848b29ae-1a05-5e3f-94da-89f25d3ffdb2")
 	)
-	(global_label "GNDU"
+	(global_label "XMOS.FB"
 		(shape bidirectional)
-		(at 695.96 186.69 270)
-		(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		(uuid "758bb3d0-7948-5882-8b66-5133fe6e271f")
-	)
-	(global_label "XMOS.1V0"
-		(shape bidirectional)
-		(at 541.02 201.93 90)
+		(at 675.64 179.07 90)
 		(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		(uuid "d97e0d61-e976-5ee3-b749-7f8d080bc6c3")
+	)
+	(global_label "GNDU"
+		(shape bidirectional)
+		(at 675.64 186.69 270)
+		(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		(uuid "743c7ce5-ac93-5ca4-a67c-b1acad965c4c")
 	)
-	(global_label "XMOS.FB"
-		(shape bidirectional)
-		(at 541.02 209.55 270)
-		(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		(uuid "f547aae5-cce8-5af9-8ee9-1af2cc3eb1f3")
-	)
 	(global_label "XMOS.1V0"
 		(shape bidirectional)
-		(at 584.2 201.93 90)
+		(at 721.36 179.07 90)
 		(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		(uuid "bd24801d-c4ff-5ea6-9d58-ef9f2f657d6d")
+	)
+	(global_label "GNDU"
+		(shape bidirectional)
+		(at 721.36 186.69 270)
+		(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		(uuid "c3bd3409-6225-5a36-86ed-0c146f013194")
 	)
-	(global_label "XMOS.FB"
+	(global_label "+3V3U"
 		(shape bidirectional)
-		(at 584.2 209.55 270)
+		(at 541.02 200.66 180)
 		(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
-		(uuid "ff431a42-8262-5bc9-90e9-6fe6a228dda2")
+		(uuid "1cc81645-fa13-5c82-a83e-cc0f57014c7c")
 	)
-	(global_label "XMOS.FB"
+	(global_label "XMOS.1V0.DIV"
 		(shape bidirectional)
-		(at 629.92 201.93 90)
-		(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		(uuid "19d66a88-bc04-5f88-b9f3-6cb739832594")
-	)
-	(global_label "GNDU"
-		(shape bidirectional)
-		(at 629.92 209.55 270)
+		(at 541.02 203.2 180)
 		(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
-		(uuid "c75cb1f1-bfca-5e22-bccd-8ddd2b3108ad")
+		(uuid "446f533a-498b-5018-9214-4ae1435068a3")
 	)
-	(global_label "XMOS.1V0"
+	(global_label "XMOS.EN"
 		(shape bidirectional)
-		(at 675.64 201.93 90)
+		(at 541.02 205.74 180)
 		(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		(uuid "eed9d8ac-fa2b-545c-a655-3efb43f48740")
 	)
-	(global_label "GNDU"
+	(global_label "XMOS.CEXT"
 		(shape bidirectional)
-		(at 675.64 209.55 270)
+		(at 541.02 208.28 180)
 		(effects
 				(font
 					(size 1.27 1.27)
@@ -24187,53 +24176,64 @@
 			)
 		(uuid "d7b812a4-080b-5e98-975d-5dcf1ae9a8d9")
 	)
+	(global_label "GNDU"
+		(shape bidirectional)
+		(at 541.02 210.82 180)
+		(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		(uuid "009c15b0-031d-5222-bc27-5f10c6c70255")
+	)
+	(global_label "XMOS.POR"
+		(shape bidirectional)
+		(at 566.42 200.66 0)
+		(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		(uuid "6ee68cb2-096f-5272-be36-c8153f7c3bc9")
+	)
 	(global_label "+3V3U"
 		(shape bidirectional)
-		(at 541.02 223.52 180)
+		(at 609.6 201.93 90)
+		(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		(uuid "f97247e8-7538-5965-83bd-42b0553e8180")
+	)
+	(global_label "XMOS.POR"
+		(shape bidirectional)
+		(at 609.6 209.55 270)
 		(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
-		(uuid "2c59ab98-feeb-59de-963f-d562d12e8ed3")
+		(uuid "2ad6c9da-b559-58ae-840b-11cf4e21c16f")
 	)
-	(global_label "XMOS.1V0.DIV"
+	(global_label "XMOS.1V0"
 		(shape bidirectional)
-		(at 541.02 226.06 180)
+		(at 655.32 201.93 90)
 		(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
-			)
-		(uuid "03b6d312-b63c-5541-bbc6-6bed68c0c4b7")
-	)
-	(global_label "XMOS.EN"
-		(shape bidirectional)
-		(at 541.02 228.6 180)
-		(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		(uuid "fbb2d277-b512-55b1-bfd9-ce72bfd468b5")
-	)
-	(global_label "XMOS.CEXT"
-		(shape bidirectional)
-		(at 541.02 231.14 180)
-		(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
+				(justify left)
 			)
 		(uuid "3f6b7983-fc9a-5b5b-98e6-51143fdc9977")
 	)
-	(global_label "GNDU"
+	(global_label "XMOS.1V0.DIV"
 		(shape bidirectional)
-		(at 541.02 233.68 180)
+		(at 655.32 209.55 270)
 		(effects
 				(font
 					(size 1.27 1.27)
@@ -24242,82 +24242,49 @@
 			)
 		(uuid "915c146d-00df-5e3f-8fc7-c7be733014d6")
 	)
-	(global_label "XMOS.POR"
+	(global_label "XMOS.1V0.DIV"
 		(shape bidirectional)
-		(at 566.42 223.52 0)
+		(at 701.04 201.93 90)
 		(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
 			)
-		(uuid "32ab52e9-b849-5316-89dd-c2b39588a9f6")
+		(uuid "a26464fe-0ed7-51e3-999b-5621245e4bb3")
 	)
-	(global_label "XMOS.1V0"
+	(global_label "GNDU"
 		(shape bidirectional)
-		(at 609.6 224.79 90)
+		(at 701.04 209.55 270)
 		(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		(uuid "b5ce04fe-08a6-5f86-9a6e-5ad117addc2e")
 	)
-	(global_label "XMOS.1V0.DIV"
-		(shape bidirectional)
-		(at 609.6 232.41 270)
-		(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		(uuid "7b377c08-cdd1-5416-8fe7-149cef7555ae")
-	)
-	(global_label "XMOS.1V0.DIV"
-		(shape bidirectional)
-		(at 655.32 224.79 90)
-		(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		(uuid "5f2a1cc6-f0c5-5c2f-aec3-f75350bbba9f")
-	)
-	(global_label "GNDU"
-		(shape bidirectional)
-		(at 655.32 232.41 270)
-		(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		(uuid "43721c5e-4063-5207-acf0-ed31f4c16ab5")
-	)
 	(global_label "XMOS.CEXT"
 		(shape bidirectional)
-		(at 701.04 224.79 90)
+		(at 541.02 224.79 90)
 		(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
 			)
-		(uuid "11f075bc-7ef4-541d-97fb-1a28124c987c")
+		(uuid "2e00479f-75ec-5ef0-9f7c-0cadd07363db")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
-		(at 701.04 232.41 270)
+		(at 541.02 232.41 270)
 		(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify right)
 			)
-		(uuid "2aedad4d-96aa-5977-9159-8b42951df366")
+		(uuid "5f2a1cc6-f0c5-5c2f-aec3-f75350bbba9f")
 	)
 	(global_label "USB.UP.DP"
 		(shape bidirectional)
@@ -24328,7 +24295,7 @@
 				)
 				(justify right)
 			)
-		(uuid "9949c13a-112b-553f-bd39-2533902d9b71")
+		(uuid "649d0e05-cb8f-5ae5-916c-7d925fce37b6")
 	)
 	(global_label "USB.UP.DM"
 		(shape bidirectional)
@@ -24339,7 +24306,7 @@
 				)
 				(justify right)
 			)
-		(uuid "0a0d0cf2-c5ff-5ed3-bdfe-b10b0b6a97f5")
+		(uuid "69aa2117-e3ff-5959-b6f8-5073916bc473")
 	)
 	(global_label "HUB.VBUS_DET"
 		(shape bidirectional)
@@ -24350,7 +24317,7 @@
 				)
 				(justify right)
 			)
-		(uuid "ac8a0519-beb7-5b8b-b714-7295aa8917a9")
+		(uuid "40c2c485-3eea-5863-971d-e70fb9a37974")
 	)
 	(global_label "HUB.XI"
 		(shape bidirectional)
@@ -24361,7 +24328,7 @@
 				)
 				(justify right)
 			)
-		(uuid "9b318c6d-0af1-5328-b84a-d2e141f399de")
+		(uuid "7adbf016-f697-593c-bbe1-f3cd175edcb0")
 	)
 	(global_label "HUB.XO"
 		(shape bidirectional)
@@ -24372,7 +24339,7 @@
 				)
 				(justify right)
 			)
-		(uuid "2b82870c-85f2-5031-9d04-65d3be3dce11")
+		(uuid "3c966021-c74a-597d-8b49-e8b841c1c23e")
 	)
 	(global_label "HUB.RBIAS"
 		(shape bidirectional)
@@ -24383,7 +24350,7 @@
 				)
 				(justify right)
 			)
-		(uuid "02e66983-3634-5c3c-bc4c-92964fe1eeee")
+		(uuid "758e6b6c-86b1-55ea-b447-ca26f85f6adf")
 	)
 	(global_label "HUB.RST"
 		(shape bidirectional)
@@ -24394,7 +24361,7 @@
 				)
 				(justify right)
 			)
-		(uuid "392c538e-d661-578f-bd90-dd5c32034941")
+		(uuid "9949c13a-112b-553f-bd39-2533902d9b71")
 	)
 	(global_label "HUB.CFG_SEL"
 		(shape bidirectional)
@@ -24405,7 +24372,7 @@
 				)
 				(justify right)
 			)
-		(uuid "d31275f2-10d3-5d08-ae82-36cc255146a3")
+		(uuid "0a0d0cf2-c5ff-5ed3-bdfe-b10b0b6a97f5")
 	)
 	(global_label "HUB.CFG_SEL"
 		(shape bidirectional)
@@ -24416,7 +24383,7 @@
 				)
 				(justify right)
 			)
-		(uuid "cd7f5622-e69b-5381-9a82-4343159b4436")
+		(uuid "ac8a0519-beb7-5b8b-b714-7295aa8917a9")
 	)
 	(global_label "HUB.NON_REM0"
 		(shape bidirectional)
@@ -24427,7 +24394,7 @@
 				)
 				(justify right)
 			)
-		(uuid "87e691e9-0211-574b-abc0-10f463107d67")
+		(uuid "9b318c6d-0af1-5328-b84a-d2e141f399de")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -24438,7 +24405,7 @@
 				)
 				(justify right)
 			)
-		(uuid "43ad51ef-44f3-5e8f-bdfb-0ec4884d87b9")
+		(uuid "02e66983-3634-5c3c-bc4c-92964fe1eeee")
 	)
 	(global_label "USB.1.DP"
 		(shape bidirectional)
@@ -24449,7 +24416,7 @@
 				)
 				(justify left)
 			)
-		(uuid "563ae369-a131-529c-ac0f-dc062753ba1b")
+		(uuid "392c538e-d661-578f-bd90-dd5c32034941")
 	)
 	(global_label "USB.1.DM"
 		(shape bidirectional)
@@ -24460,7 +24427,7 @@
 				)
 				(justify left)
 			)
-		(uuid "4c9a5f44-b517-5ed6-bcbc-dd8cba968571")
+		(uuid "d31275f2-10d3-5d08-ae82-36cc255146a3")
 	)
 	(global_label "HUB.2.DP"
 		(shape bidirectional)
@@ -24471,7 +24438,7 @@
 				)
 				(justify left)
 			)
-		(uuid "3fc64464-7bc2-558c-9c02-b1d566eb207f")
+		(uuid "cd7f5622-e69b-5381-9a82-4343159b4436")
 	)
 	(global_label "HUB.2.DM"
 		(shape bidirectional)
@@ -24482,7 +24449,7 @@
 				)
 				(justify left)
 			)
-		(uuid "65f7ebd1-6568-5cbb-a2c6-cd08d3647f39")
+		(uuid "87e691e9-0211-574b-abc0-10f463107d67")
 	)
 	(global_label "+3V3U"
 		(shape bidirectional)
@@ -24493,7 +24460,7 @@
 				)
 				(justify left)
 			)
-		(uuid "71c12e26-4b4e-52ee-a83b-3c5751f13b2e")
+		(uuid "3fc64464-7bc2-558c-9c02-b1d566eb207f")
 	)
 	(global_label "+3V3U"
 		(shape bidirectional)
@@ -24504,7 +24471,7 @@
 				)
 				(justify left)
 			)
-		(uuid "94adb1a2-f373-53dc-8bcc-512a64d1fad5")
+		(uuid "65f7ebd1-6568-5cbb-a2c6-cd08d3647f39")
 	)
 	(global_label "+3V3U"
 		(shape bidirectional)
@@ -24515,7 +24482,7 @@
 				)
 				(justify left)
 			)
-		(uuid "f1dc402d-729e-5f9e-b942-39bd3a5271c8")
+		(uuid "c7b45be2-dadd-5925-8b6a-324648452580")
 	)
 	(global_label "HUB.CRFILT"
 		(shape bidirectional)
@@ -24526,7 +24493,7 @@
 				)
 				(justify left)
 			)
-		(uuid "1d72e433-d757-5a17-84a0-b85c3c977b22")
+		(uuid "1842ecc2-5613-5389-8e29-b167590bba7d")
 	)
 	(global_label "+3V3U"
 		(shape bidirectional)
@@ -24537,7 +24504,7 @@
 				)
 				(justify left)
 			)
-		(uuid "e4cd0058-6a10-54b7-9344-61c5333878de")
+		(uuid "f1dc402d-729e-5f9e-b942-39bd3a5271c8")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -24548,7 +24515,7 @@
 				)
 				(justify right)
 			)
-		(uuid "c950ff26-4acb-5261-81b1-538aa45ba800")
+		(uuid "1d72e433-d757-5a17-84a0-b85c3c977b22")
 	)
 	(global_label "+3V3U"
 		(shape bidirectional)
@@ -24559,7 +24526,7 @@
 				)
 				(justify left)
 			)
-		(uuid "32aa76b5-fd7e-5e2e-bdb8-278a2fbc0d0c")
+		(uuid "8f986e4a-f59f-590a-8704-a247c804af57")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -24570,7 +24537,7 @@
 				)
 				(justify right)
 			)
-		(uuid "3e13a1b2-1320-50a7-9af4-43d4ad4f0394")
+		(uuid "e4cd0058-6a10-54b7-9344-61c5333878de")
 	)
 	(global_label "+3V3U"
 		(shape bidirectional)
@@ -24581,7 +24548,7 @@
 				)
 				(justify left)
 			)
-		(uuid "c43d3c03-952f-5924-a700-8630539dfc47")
+		(uuid "87972884-c503-588e-86d5-315ee8952f16")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -24592,7 +24559,7 @@
 				)
 				(justify right)
 			)
-		(uuid "a3d2da43-88e7-5f9b-bdff-431531b58765")
+		(uuid "32aa76b5-fd7e-5e2e-bdb8-278a2fbc0d0c")
 	)
 	(global_label "HUB.CRFILT"
 		(shape bidirectional)
@@ -24603,7 +24570,7 @@
 				)
 				(justify left)
 			)
-		(uuid "cd14b3bb-e64e-515d-bdc9-ee9fa04c3a0e")
+		(uuid "c3aadca5-6819-5fbf-b1e7-a7f558da5d93")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -24614,7 +24581,7 @@
 				)
 				(justify right)
 			)
-		(uuid "5361277d-a9ba-5cd2-81ae-71188cb07c32")
+		(uuid "c43d3c03-952f-5924-a700-8630539dfc47")
 	)
 	(global_label "HUB.RBIAS"
 		(shape bidirectional)
@@ -24625,7 +24592,7 @@
 				)
 				(justify left)
 			)
-		(uuid "39616168-133f-5db0-a5ba-d9294c9450be")
+		(uuid "d751ec3c-bcec-5955-bff0-e7ab41f70fb8")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -24636,7 +24603,7 @@
 				)
 				(justify right)
 			)
-		(uuid "ae01f541-7afb-5d36-a615-c53609d45749")
+		(uuid "cd14b3bb-e64e-515d-bdc9-ee9fa04c3a0e")
 	)
 	(global_label "HUB.XI"
 		(shape bidirectional)
@@ -24647,7 +24614,7 @@
 				)
 				(justify right)
 			)
-		(uuid "0eeeb7fd-9a11-5aad-85a4-94df30dcf7bd")
+		(uuid "ae01f541-7afb-5d36-a615-c53609d45749")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -24658,7 +24625,7 @@
 				)
 				(justify right)
 			)
-		(uuid "508f347f-718c-56fc-b5cc-0e4ef6af727b")
+		(uuid "3cc47e4b-ad51-5124-bda0-36bc8f0f5505")
 	)
 	(global_label "HUB.XO"
 		(shape bidirectional)
@@ -24669,7 +24636,7 @@
 				)
 				(justify left)
 			)
-		(uuid "30e6d531-608c-5d38-b712-850cdcc319c1")
+		(uuid "73feb931-98d5-5d6b-80f7-144d489c400b")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -24680,7 +24647,7 @@
 				)
 				(justify right)
 			)
-		(uuid "133fe027-7051-5c20-9515-6b876bca773a")
+		(uuid "10216257-ebb5-557a-8fa3-8132bb8bb233")
 	)
 	(global_label "HUB.XI"
 		(shape bidirectional)
@@ -24691,7 +24658,7 @@
 				)
 				(justify left)
 			)
-		(uuid "86056af6-260a-51d5-a2cf-065f3a05bae3")
+		(uuid "508f347f-718c-56fc-b5cc-0e4ef6af727b")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -24702,7 +24669,7 @@
 				)
 				(justify right)
 			)
-		(uuid "4b631484-1cdb-5355-8fb6-0d593d87d0bd")
+		(uuid "30e6d531-608c-5d38-b712-850cdcc319c1")
 	)
 	(global_label "HUB.XO"
 		(shape bidirectional)
@@ -24713,7 +24680,7 @@
 				)
 				(justify left)
 			)
-		(uuid "4dc8c1ea-c38d-5fd4-9ece-051dcbbfa60d")
+		(uuid "2f496100-789a-506f-89fd-b74070f63291")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -24724,7 +24691,7 @@
 				)
 				(justify right)
 			)
-		(uuid "5c532cdd-2f48-5c03-a3d2-a22f1f25596c")
+		(uuid "86056af6-260a-51d5-a2cf-065f3a05bae3")
 	)
 	(global_label "AUD.VBUS"
 		(shape bidirectional)
@@ -24735,7 +24702,7 @@
 				)
 				(justify left)
 			)
-		(uuid "fcebcdb7-1eb3-5383-90b4-80b7c200b5f0")
+		(uuid "abc446ac-0e47-5427-bb60-2da28e2d12d0")
 	)
 	(global_label "HUB.VBUS_DET"
 		(shape bidirectional)
@@ -24746,7 +24713,7 @@
 				)
 				(justify right)
 			)
-		(uuid "eca54023-2594-5ae3-81b5-a5b590f7dd24")
+		(uuid "4dc8c1ea-c38d-5fd4-9ece-051dcbbfa60d")
 	)
 	(global_label "HUB.VBUS_DET"
 		(shape bidirectional)
@@ -24757,7 +24724,7 @@
 				)
 				(justify left)
 			)
-		(uuid "d8c4b7fc-3f97-568a-8f84-3a628ffdfea4")
+		(uuid "670b2f7e-8db8-5e35-bc2c-022b83684bd6")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -24768,7 +24735,7 @@
 				)
 				(justify right)
 			)
-		(uuid "fb87255e-7bda-5ab1-bacc-f7fd3f7b50cb")
+		(uuid "fcebcdb7-1eb3-5383-90b4-80b7c200b5f0")
 	)
 	(global_label "+3V3U"
 		(shape bidirectional)
@@ -24779,7 +24746,7 @@
 				)
 				(justify left)
 			)
-		(uuid "22cec43c-d526-54f1-bd76-369c7b68919f")
+		(uuid "727a78a0-7625-5484-ab8f-e78eb307d4b3")
 	)
 	(global_label "HUB.NON_REM0"
 		(shape bidirectional)
@@ -24790,7 +24757,7 @@
 				)
 				(justify right)
 			)
-		(uuid "50ac01fa-5e59-59b6-ad75-37eef1016411")
+		(uuid "d8c4b7fc-3f97-568a-8f84-3a628ffdfea4")
 	)
 	(global_label "HUB.CFG_SEL"
 		(shape bidirectional)
@@ -24801,7 +24768,7 @@
 				)
 				(justify left)
 			)
-		(uuid "37d5f36b-c100-593d-bdcc-4a76e6a0310d")
+		(uuid "9bffde11-72c3-5a22-87bd-52bc037d257a")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -24812,7 +24779,7 @@
 				)
 				(justify right)
 			)
-		(uuid "0ee13d20-6994-5e08-a3de-cdf3075a8222")
+		(uuid "22cec43c-d526-54f1-bd76-369c7b68919f")
 	)
 	(global_label "+3V3U"
 		(shape bidirectional)
@@ -24823,7 +24790,7 @@
 				)
 				(justify left)
 			)
-		(uuid "4e11611f-b8c8-5045-9c63-7950167c33f4")
+		(uuid "663033a9-17f1-567f-8844-ac5d4afa1011")
 	)
 	(global_label "HUB.RST"
 		(shape bidirectional)
@@ -24834,7 +24801,7 @@
 				)
 				(justify right)
 			)
-		(uuid "0c03e2ab-7a73-598d-9277-1b2995c65201")
+		(uuid "37d5f36b-c100-593d-bdcc-4a76e6a0310d")
 	)
 	(global_label "HUB.RST"
 		(shape bidirectional)
@@ -24845,7 +24812,7 @@
 				)
 				(justify left)
 			)
-		(uuid "5f541ccc-3f8f-58dd-abc1-0c27ae556ad1")
+		(uuid "fb1250fe-6a11-5b9d-b19f-0051f7024f1d")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -24856,7 +24823,7 @@
 				)
 				(justify right)
 			)
-		(uuid "df1997ea-3a4d-56fb-a0ef-47e43cdfdd26")
+		(uuid "4e11611f-b8c8-5045-9c63-7950167c33f4")
 	)
 	(global_label "CP.D+"
 		(shape bidirectional)
@@ -24867,7 +24834,7 @@
 				)
 				(justify right)
 			)
-		(uuid "45520e78-9d8d-5623-a79e-25f78cfdc58f")
+		(uuid "ab04df9d-f4e7-5933-944f-eadfb33367b7")
 	)
 	(global_label "CP.D-"
 		(shape bidirectional)
@@ -24878,7 +24845,7 @@
 				)
 				(justify right)
 			)
-		(uuid "da1f6cb3-742e-5bba-8ed9-67ea77ab8368")
+		(uuid "8711b8fa-3b1b-56c4-b4f7-290884751f66")
 	)
 	(global_label "MUX.S"
 		(shape bidirectional)
@@ -24889,7 +24856,7 @@
 				)
 				(justify right)
 			)
-		(uuid "2986d3e2-0743-5bd0-9180-3c4e873fd5d0")
+		(uuid "3a00d95a-5886-54d2-a28b-7fedb299cf81")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -24900,7 +24867,7 @@
 				)
 				(justify right)
 			)
-		(uuid "e67f496b-4847-5c21-a50a-8fc7d1ba90c4")
+		(uuid "3e5e994b-1789-5d6f-b993-35110fd5eeed")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -24911,7 +24878,7 @@
 				)
 				(justify right)
 			)
-		(uuid "13c68a80-efcb-51e9-9a3d-2acc0211c397")
+		(uuid "184f1343-8310-590a-bdd5-d0cd632eea52")
 	)
 	(global_label "HUB.2.DP"
 		(shape bidirectional)
@@ -24922,7 +24889,7 @@
 				)
 				(justify left)
 			)
-		(uuid "a3785c4c-498e-5cb6-bf61-6219d4ac422c")
+		(uuid "a5b753d0-cbaf-5404-b52a-d99bbe944853")
 	)
 	(global_label "HUB.2.DM"
 		(shape bidirectional)
@@ -24933,7 +24900,7 @@
 				)
 				(justify left)
 			)
-		(uuid "dd1cd489-4bac-5385-9254-3cb55d11f9ba")
+		(uuid "45520e78-9d8d-5623-a79e-25f78cfdc58f")
 	)
 	(global_label "COM.D+"
 		(shape bidirectional)
@@ -24944,7 +24911,7 @@
 				)
 				(justify left)
 			)
-		(uuid "5204c9ee-9957-5409-bd57-939d1ba117dc")
+		(uuid "da1f6cb3-742e-5bba-8ed9-67ea77ab8368")
 	)
 	(global_label "COM.D-"
 		(shape bidirectional)
@@ -24955,7 +24922,7 @@
 				)
 				(justify left)
 			)
-		(uuid "7224e895-ce9d-5ba7-85a7-8a2c4d098bb8")
+		(uuid "2986d3e2-0743-5bd0-9180-3c4e873fd5d0")
 	)
 	(global_label "+3V3U"
 		(shape bidirectional)
@@ -24966,7 +24933,7 @@
 				)
 				(justify left)
 			)
-		(uuid "afde4669-d926-5cff-b14c-37139fd88ccd")
+		(uuid "e67f496b-4847-5c21-a50a-8fc7d1ba90c4")
 	)
 	(global_label "+3V3U"
 		(shape bidirectional)
@@ -24977,7 +24944,7 @@
 				)
 				(justify left)
 			)
-		(uuid "4122c05d-4eb2-52c2-b0d2-39b97f2d2979")
+		(uuid "5204c9ee-9957-5409-bd57-939d1ba117dc")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -24988,7 +24955,7 @@
 				)
 				(justify right)
 			)
-		(uuid "bb415bc7-2baa-5280-8d36-a3bce8b5f443")
+		(uuid "7224e895-ce9d-5ba7-85a7-8a2c4d098bb8")
 	)
 	(global_label "COM.VBUS"
 		(shape bidirectional)
@@ -24999,7 +24966,7 @@
 				)
 				(justify left)
 			)
-		(uuid "0aae8c52-f67a-5780-bc8c-6aef06bb66e3")
+		(uuid "38f193c8-c15d-5912-9959-f585d60a8230")
 	)
 	(global_label "COM.VBUS.DIV"
 		(shape bidirectional)
@@ -25010,7 +24977,7 @@
 				)
 				(justify right)
 			)
-		(uuid "2ce86478-806d-5e27-82b6-f1f7ce974ef2")
+		(uuid "4122c05d-4eb2-52c2-b0d2-39b97f2d2979")
 	)
 	(global_label "COM.VBUS.DIV"
 		(shape bidirectional)
@@ -25021,7 +24988,7 @@
 				)
 				(justify left)
 			)
-		(uuid "a554ce5e-a333-5d4d-a830-9315415f5370")
+		(uuid "9d63d303-2c73-5098-904f-eb0534fcab71")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -25032,7 +24999,7 @@
 				)
 				(justify right)
 			)
-		(uuid "619e69bd-47b5-5fe6-a3b7-3e7187595119")
+		(uuid "0aae8c52-f67a-5780-bc8c-6aef06bb66e3")
 	)
 	(global_label "COM.VBUS.DIV"
 		(shape bidirectional)
@@ -25043,7 +25010,7 @@
 				)
 				(justify left)
 			)
-		(uuid "d4fd290c-ace4-51f1-a83c-5298e92e1dea")
+		(uuid "5ef8bd12-f7c4-5325-abfa-d2b54d0d4f52")
 	)
 	(global_label "MUX.S"
 		(shape bidirectional)
@@ -25054,7 +25021,7 @@
 				)
 				(justify right)
 			)
-		(uuid "c8e18268-84d2-54a5-ad96-a4c74997ea30")
+		(uuid "a554ce5e-a333-5d4d-a830-9315415f5370")
 	)
 	(global_label "MUX.S"
 		(shape bidirectional)
@@ -25065,7 +25032,7 @@
 				)
 				(justify left)
 			)
-		(uuid "7c401649-3c1f-5b3a-b57d-8a790faeef4c")
+		(uuid "f1b0c25b-becd-53e4-9ac9-7e4f342d2ce8")
 	)
 	(global_label "+3V3U"
 		(shape bidirectional)
@@ -25076,7 +25043,7 @@
 				)
 				(justify right)
 			)
-		(uuid "640cac72-1dee-5d29-b771-efde5cc22177")
+		(uuid "d4fd290c-ace4-51f1-a83c-5298e92e1dea")
 	)
 	(global_label "MUX.S"
 		(shape bidirectional)
@@ -25087,7 +25054,7 @@
 				)
 				(justify left)
 			)
-		(uuid "d6a1ee85-30b6-54ab-a182-0a990437e41f")
+		(uuid "a304b596-c0dd-536d-bf1c-a08cc9a0aedc")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -25098,7 +25065,7 @@
 				)
 				(justify right)
 			)
-		(uuid "6e847c83-d087-574c-b223-990aaf418922")
+		(uuid "7c401649-3c1f-5b3a-b57d-8a790faeef4c")
 	)
 	(global_label "+3V3"
 		(shape bidirectional)
@@ -25109,7 +25076,7 @@
 				)
 				(justify right)
 			)
-		(uuid "917039e9-03da-5d47-b2e7-32cb1cb97417")
+		(uuid "2571c581-375c-5c74-b454-c42dabd209fc")
 	)
 	(global_label "EXT.USB.TX"
 		(shape bidirectional)
@@ -25120,7 +25087,7 @@
 				)
 				(justify right)
 			)
-		(uuid "3789e042-f69b-53fc-b378-1fa4525138b4")
+		(uuid "2d10ccac-418f-534f-a439-8ea89fb08893")
 	)
 	(global_label "GND"
 		(shape bidirectional)
@@ -25131,7 +25098,7 @@
 				)
 				(justify right)
 			)
-		(uuid "f463cd19-bd93-5114-b9b2-bd47d155f2cf")
+		(uuid "31d9a53e-13b6-52c2-b5c9-f719605d2b4e")
 	)
 	(global_label "EXT.USB.RX"
 		(shape bidirectional)
@@ -25142,7 +25109,7 @@
 				)
 				(justify right)
 			)
-		(uuid "4c3bfe14-5d44-523d-a5a8-5ac98762689e")
+		(uuid "a6f27b0f-c831-5632-98b7-97efb41092ad")
 	)
 	(global_label "EXT.USB.DTR_DSR"
 		(shape bidirectional)
@@ -25153,7 +25120,7 @@
 				)
 				(justify right)
 			)
-		(uuid "ba69743c-473d-523f-912c-4f4d05996694")
+		(uuid "81c109bd-1250-5209-8cc8-e81ba5b6b2e2")
 	)
 	(global_label "+3V3"
 		(shape bidirectional)
@@ -25164,7 +25131,7 @@
 				)
 				(justify right)
 			)
-		(uuid "28fdddf3-c051-5ec7-98cb-0072a34ba7f9")
+		(uuid "55143213-3a24-52cc-9f0e-9d8e1a330b0b")
 	)
 	(global_label "GND"
 		(shape bidirectional)
@@ -25175,7 +25142,7 @@
 				)
 				(justify right)
 			)
-		(uuid "dddb9075-7f12-5067-9d7c-f7bd4a782c73")
+		(uuid "917039e9-03da-5d47-b2e7-32cb1cb97417")
 	)
 	(global_label "GND"
 		(shape bidirectional)
@@ -25186,7 +25153,7 @@
 				)
 				(justify right)
 			)
-		(uuid "53a3a25e-2dba-5feb-88df-fe6a9c3cbda7")
+		(uuid "3789e042-f69b-53fc-b378-1fa4525138b4")
 	)
 	(global_label "+3V3U"
 		(shape bidirectional)
@@ -25197,7 +25164,7 @@
 				)
 				(justify left)
 			)
-		(uuid "ba548f4f-0a5b-5a69-b741-9c581b0892eb")
+		(uuid "f463cd19-bd93-5114-b9b2-bd47d155f2cf")
 	)
 	(global_label "COM.RXD"
 		(shape bidirectional)
@@ -25208,7 +25175,7 @@
 				)
 				(justify left)
 			)
-		(uuid "3eb79299-555a-58ea-8f05-5e65201b640a")
+		(uuid "4c3bfe14-5d44-523d-a5a8-5ac98762689e")
 	)
 	(global_label "MB.OFF"
 		(shape bidirectional)
@@ -25219,7 +25186,7 @@
 				)
 				(justify left)
 			)
-		(uuid "495beede-6c57-54b3-bd30-aeda555ecacf")
+		(uuid "ba69743c-473d-523f-912c-4f4d05996694")
 	)
 	(global_label "COM.TXD"
 		(shape bidirectional)
@@ -25230,7 +25197,7 @@
 				)
 				(justify left)
 			)
-		(uuid "adebb2cf-34cb-5264-8d63-ff5224b3a0b5")
+		(uuid "28fdddf3-c051-5ec7-98cb-0072a34ba7f9")
 	)
 	(global_label "COM.DTR"
 		(shape bidirectional)
@@ -25241,7 +25208,7 @@
 				)
 				(justify left)
 			)
-		(uuid "97b8370b-0d6c-59e4-ac4d-502568b660d1")
+		(uuid "dddb9075-7f12-5067-9d7c-f7bd4a782c73")
 	)
 	(global_label "+3V3U"
 		(shape bidirectional)
@@ -25252,7 +25219,7 @@
 				)
 				(justify left)
 			)
-		(uuid "8928ac53-f3b6-54fa-b87d-473a4148c247")
+		(uuid "53a3a25e-2dba-5feb-88df-fe6a9c3cbda7")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -25263,7 +25230,7 @@
 				)
 				(justify left)
 			)
-		(uuid "45de6f7d-dd55-5417-a767-3eebefe66267")
+		(uuid "ba548f4f-0a5b-5a69-b741-9c581b0892eb")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -25274,7 +25241,7 @@
 				)
 				(justify left)
 			)
-		(uuid "4ea3f15b-eadb-5bc4-a980-db4444e10e80")
+		(uuid "3eb79299-555a-58ea-8f05-5e65201b640a")
 	)
 	(global_label "+3V3"
 		(shape bidirectional)
@@ -25285,7 +25252,7 @@
 				)
 				(justify left)
 			)
-		(uuid "39ab7045-a400-5db1-91bf-eb2007c57852")
+		(uuid "8928ac53-f3b6-54fa-b87d-473a4148c247")
 	)
 	(global_label "GND"
 		(shape bidirectional)
@@ -25296,7 +25263,7 @@
 				)
 				(justify right)
 			)
-		(uuid "2b6d6b5b-c6cb-5028-8b09-4b27fc6a8ff3")
+		(uuid "45de6f7d-dd55-5417-a767-3eebefe66267")
 	)
 	(global_label "+3V3U"
 		(shape bidirectional)
@@ -25307,7 +25274,7 @@
 				)
 				(justify left)
 			)
-		(uuid "afe4f942-6593-5557-ad09-4ea3f994b245")
+		(uuid "092000e7-81f1-5fa2-ba1b-7f234abd3596")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -25318,7 +25285,7 @@
 				)
 				(justify right)
 			)
-		(uuid "e8b763cb-c32e-503f-b44c-a4f15060af59")
+		(uuid "39ab7045-a400-5db1-91bf-eb2007c57852")
 	)
 	(global_label "MB.OFF"
 		(shape bidirectional)
@@ -25329,7 +25296,7 @@
 				)
 				(justify right)
 			)
-		(uuid "26dacca0-bd4b-5f8d-9e20-885215819c35")
+		(uuid "83023829-ca9e-5cb1-8b63-40479f69e455")
 	)
 	(global_label "MB.OFF"
 		(shape bidirectional)
@@ -25340,7 +25307,7 @@
 				)
 				(justify right)
 			)
-		(uuid "4c320a00-ce69-5b6d-a089-1ddf5df21124")
+		(uuid "9e4d3651-2e48-50ef-89f6-5b4a9c8e63cb")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -25351,7 +25318,7 @@
 				)
 				(justify right)
 			)
-		(uuid "14ad2bb0-63f9-5439-a481-544764008c43")
+		(uuid "9c2097f6-3c7d-53e3-a55f-21b80199a7b9")
 	)
 	(global_label "COM.RST"
 		(shape bidirectional)
@@ -25362,7 +25329,7 @@
 				)
 				(justify left)
 			)
-		(uuid "c0e90a78-5356-566b-8410-3dfe197d85d4")
+		(uuid "dc362a82-844f-5bf7-93be-9f5c37222978")
 	)
 	(global_label "XMOS.EN"
 		(shape bidirectional)
@@ -25373,7 +25340,7 @@
 				)
 				(justify left)
 			)
-		(uuid "90c9bb1b-bd41-50ae-83d5-a165175347ed")
+		(uuid "1df79a9b-5a78-5031-b1fc-f9ca0fb7daed")
 	)
 	(global_label "+3V3U"
 		(shape bidirectional)
@@ -25384,7 +25351,7 @@
 				)
 				(justify left)
 			)
-		(uuid "7afc6829-530a-5bbd-9680-9b87361075ca")
+		(uuid "2dbe4811-169e-509a-802e-7515a6bb2f69")
 	)
 	(global_label "GND"
 		(shape bidirectional)
@@ -25395,7 +25362,7 @@
 				)
 				(justify left)
 			)
-		(uuid "5447de31-d676-5ba0-b437-982319fca8c4")
+		(uuid "c0e90a78-5356-566b-8410-3dfe197d85d4")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -25406,7 +25373,7 @@
 				)
 				(justify right)
 			)
-		(uuid "6e5d23e8-1fe7-5409-b6cf-0cd7453507b1")
+		(uuid "90c9bb1b-bd41-50ae-83d5-a165175347ed")
 	)
 	(global_label "GND"
 		(shape bidirectional)
@@ -25417,7 +25384,7 @@
 				)
 				(justify left)
 			)
-		(uuid "f4e6974e-1fa3-5871-a006-72ae19ab987e")
+		(uuid "5687fdac-00b0-575f-91ea-15720fef28be")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -25428,7 +25395,7 @@
 				)
 				(justify right)
 			)
-		(uuid "77ee63f2-6969-544e-ae55-dcd378eb32a9")
+		(uuid "5447de31-d676-5ba0-b437-982319fca8c4")
 	)
 	(global_label "GND"
 		(shape bidirectional)
@@ -25439,7 +25406,7 @@
 				)
 				(justify left bottom)
 			)
-		(uuid "fca9d96e-22b8-5d94-8fa7-3cdeada76e63")
+		(uuid "1c369644-4ef5-5447-9f39-d0ceda3ba20c")
 	)
 	(global_label "+3V3"
 		(shape bidirectional)
@@ -25450,7 +25417,7 @@
 				)
 				(justify left bottom)
 			)
-		(uuid "3f00d2bb-24d5-52cd-b9a5-272ef5c338af")
+		(uuid "77ee63f2-6969-544e-ae55-dcd378eb32a9")
 	)
 	(global_label "GNDU"
 		(shape bidirectional)
@@ -25461,7 +25428,7 @@
 				)
 				(justify left bottom)
 			)
-		(uuid "d8b56bbc-2c08-5d64-982b-3de388680115")
+		(uuid "fca9d96e-22b8-5d94-8fa7-3cdeada76e63")
 	)
 	(global_label "+3V3U"
 		(shape bidirectional)
@@ -25472,7 +25439,7 @@
 				)
 				(justify left bottom)
 			)
-		(uuid "efee6d84-f46d-52d0-aa6d-c002a49a629a")
+		(uuid "3f00d2bb-24d5-52cd-b9a5-272ef5c338af")
 	)
 	(global_label "COM.VBUS"
 		(shape bidirectional)
@@ -25483,7 +25450,7 @@
 				)
 				(justify left bottom)
 			)
-		(uuid "cf718ed1-28d2-55c0-b9ec-53c75fcce304")
+		(uuid "d8b56bbc-2c08-5d64-982b-3de388680115")
 	)
 	(global_label "AUD.VBUS"
 		(shape bidirectional)
@@ -25494,7 +25461,7 @@
 				)
 				(justify left bottom)
 			)
-		(uuid "e8dfb682-9e89-586a-938f-0b28d0783ad2")
+		(uuid "efee6d84-f46d-52d0-aa6d-c002a49a629a")
 	)
 	(global_label "XMOS.5V0"
 		(shape bidirectional)
@@ -25505,7 +25472,7 @@
 				)
 				(justify left bottom)
 			)
-		(uuid "b3d28790-9caf-54e0-ac1f-d40f01748953")
+		(uuid "cf718ed1-28d2-55c0-b9ec-53c75fcce304")
 	)
 	(global_label "XMOS.1V0"
 		(shape bidirectional)
@@ -25516,7 +25483,7 @@
 				)
 				(justify left bottom)
 			)
-		(uuid "3c04ea46-f9e5-5cf9-b348-c4506a3b4b53")
+		(uuid "e8dfb682-9e89-586a-938f-0b28d0783ad2")
 	)
 	(global_label "XMOS.PLL.VDD"
 		(shape bidirectional)
@@ -25527,7 +25494,7 @@
 				)
 				(justify left bottom)
 			)
-		(uuid "31070717-d2e6-52b8-9a01-b5b62e7dba98")
+		(uuid "b3d28790-9caf-54e0-ac1f-d40f01748953")
 	)
 	(sheet_instances
 		(path "/"
