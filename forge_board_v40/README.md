@@ -127,6 +127,14 @@ Nie 1–3 und 3–5 gleichzeitig brücken, das verbindet 3,3 V mit Masse. Für d
 - **Wannenstecker:** U$8 (2×5, abgewinkelt). Das Gehäuse darf höchstens 15 mm breit sein (am Gerät gemessen). Eine übliche Wanne mit 20,3 mm stößt an die USB-B-Buchse der USB-Platine.
 - **Nicht bestückt:** X-CM-2 (IR).
 
+### Platz im Originalgehäuse
+
+Aus dem Gehäuse ausgemessen, Höhen ab Oberseite der Platine: bis zu den Rippen des Deckels 22,2 mm, unter der Platine 6,7 mm bis zu den Rippen des Bodens.
+
+- **C-NT-1** darf höchstens 22 mm hoch sein.
+- **Unter der Platine** liegen die Drosseln mit rund 6 mm am tiefsten. Die Beine von T-NT-4 müssen gekürzt sein.
+- Die Cinch-Buchsen haben ihre Achse 8,4 mm über der Platine.
+
 ## Prüfstand
 
 | Prüfung | Ergebnis |

@@ -13,6 +13,9 @@ Ordner kopieren, das Projekt umbenennen und die Schaltung ergänzen.
 - **Länge:** 45 mm ist nur ein Startwert. Den Platz im Gehäuse vor dem Entwurf messen, eine Halterung ist noch offen
   ([#13](https://github.com/forge-dsp-community/hardware/issues/13)).
 
+- **Bauhöhe:** Damit die Karte durch den Seitenausschnitt des Originalgehäuses passt, dürfen Bauteile rechnerisch höchstens 2,0 mm über Seite F und 2,9 mm unter Seite B hinausragen
+  (bei 15,9 mm Einbauhöhe der ExtensionPCB). Ein Rest von 0,3 mm Luft ist sinnvoll. Der Ausschnitt ist 39,3 mm breit.
+
 - **ID-EEPROM:** Jedes Modul trägt U1 (24xx256, 32 KB, SOIC-8) an I2C2, Adresse 0xAE. Daran erkennt die Firmware das Modul
   ([#16](https://github.com/forge-dsp-community/hardware/issues/16)). U1, R1, C1 und JP1 sind schon gezeichnet und bleiben auf jedem Modul.
   R1 hält den Schreibschutz aktiv, zum Schreiben der Kennung JP1 schließen. Nur Typen mit 2-Byte-Adressen verwenden, ein 24C02 passt nicht.

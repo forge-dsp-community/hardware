@@ -52,7 +52,7 @@ for nm in ('IN-SLOT', 'IN-SLOT-R'):
     F(nm, [rect(1, 0, -1.0, w, 0.95, shape='rect'), rect(2, 0, 1.0, w, 0.95, shape='rect')], None, desc='Lötkontakte Eingangskarte am Schlitz: 1 = O-, 2 = O+', attr='jp', silk=False)
 F('OUT-SLOT', [rect(i + 1, 0, 1.27 * i, 1.7, 0.72, shape='rect') for i in range(6)], None, desc='Lötkontakte I/V-Karte am Schlitz: I.2+, I.2-VREF, I.2-, I.1+, I.1-VREF, I.1-', attr='jp', silk=False)
 def hdr(p, d, w, n=4): return [rect(i + 1, 0, p * i, w, w, 'tht', d, 'rect' if i == 0 else 'circle', 0) for i in range(n)]
-F('HDR-2.54', hdr(2.54, 1.0, 1.6), None, 'Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x04_P2.54mm_Vertical.step', desc='Stiftleiste 1x04 2,54 mm', attr='tht', extra='hdr2.54')
+F('HDR-2.54', hdr(2.54, 1.0, 1.6), None, '${KIPRJMOD}/forge_ad_da.3dshapes/Drahtbruecke-X102.wrl', desc='Lötfeld 1x04 2,54 mm, ab Werk Drahtbrücke 1-2 auf der Oberseite', attr='tht', extra='hdr2.54')
 F('HDR-2.00', hdr(2.0, 0.8, 1.4), None, 'Connector_PinSocket_2.00mm.3dshapes/PinSocket_1x04_P2.00mm_Vertical.step', desc='Buchsenleiste 1x04 2,0 mm', attr='tht', extra='hdr2.0')
 # Randkontakt: Koordinaten = Platinenkoordinaten (Ursprung = Bezugspunkt der Platine)
 E = []
@@ -129,11 +129,13 @@ def text(name, f):
         elif k in ('smdF', 'smdB'): s = k[3]; o += '\t(pad "%s" smd %s %s %s (layers "%s.Cu" "%s.Mask")%s)\n' % (p['num'], p['shape'], at, size, s, s, rr)
         else: o += '\t(pad "%s" smd %s %s %s (layers "F.Cu" "F.Mask"%s)%s)\n' % (p['num'], p['shape'], at, size, '' if k == 'jp' or 'SLOT' in name else ' "F.Paste"', rr)
     if f['model']:
-        o += '\t(model "%s%s" (offset (xyz %g %g %g)) (scale (xyz 1 1 1)) (rotate (xyz %g %g %g)))\n' % (M3D, f['model'], *f['off'], *f['rot'])
+        o += '\t(model "%s%s" (offset (xyz %g %g %g)) (scale (xyz 1 1 1)) (rotate (xyz %g %g %g)))\n' % ('' if f['model'][0] == '$' else M3D, f['model'], *f['off'], *f['rot'])
     return o + ')\n'
 
 if __name__ == '__main__':
     d = os.path.join(sys.argv[1], LIB + '.pretty'); os.makedirs(d, exist_ok=True)
     for x in os.listdir(d): os.remove(os.path.join(d, x))
     for n, f in FPS.items(): open(os.path.join(d, n + '.kicad_mod'), 'w').write(text(n, f))
+    sys.path.insert(0, os.path.join(sys.argv[1], '../forge_board_v40/tools')); import modelle
+    modelle.write(os.path.join(sys.argv[1], LIB + '.3dshapes'), {'Drahtbruecke-X102': modelle.draht((0, 0, 2.54))})
     print(len(FPS), 'Footprints')

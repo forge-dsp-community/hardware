@@ -20,7 +20,7 @@ Original: Mark Duprau, `ad_da/eln_ad_da/V40` in [forge-dsp/pcbs](https://bitbuck
 | **JP1 (FS0)** | Mitte mit **H** verlöten | ADC im Dual-Rate-Betrieb für 96 kHz (Slave, FS2/1/0 = 001) |
 | **JP2 (FS1)** | Mitte mit **L** verlöten | wie oben |
 | **JP3 (HPFD)** | Mitte mit **L** verlöten | Hochpass der ADC an (H = aus) |
-| **X102** | Kurzschlussbrücke auf **1–2** | versorgt den AVCC-Puffer U203. Ohne Brücke hat der ES9018 keine Analogversorgung. Fremdspeisung an Pin 2 höchstens 5,5 V |
+| **X102** | Drahtbrücke auf **1–2**, auf der Oberseite eingelötet | versorgt den AVCC-Puffer U203. Ohne Brücke hat der ES9018 keine Analogversorgung. Fremdspeisung an Pin 2 höchstens 5,5 V |
 | JP4, JP5 | nichts tun | Regler sind in Kupfer eingeschaltet (1–2) |
 | JP6 | offen lassen | GND und AGND treffen sich auf dem Mainboard (SW102) |
 | R201–R204 | nicht bestücken | nur für einstellbare Regler |
