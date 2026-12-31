@@ -24,4 +24,5 @@
 	(pad "4" thru_hole oval (at -2.5 2.67) (size 1.3 2.3) (drill 0.8) (layers "*.Cu" "*.Mask"))
 	(pad "5" thru_hole oval (at 0 2.67) (size 1.3 2.3) (drill 0.8) (layers "*.Cu" "*.Mask"))
 	(pad "6" thru_hole oval (at 2.5 2.67) (size 1.3 2.3) (drill 0.8) (layers "*.Cu" "*.Mask"))
+	(model "${KIPRJMOD}/forge_board.3dshapes/TL2201.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

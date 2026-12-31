@@ -75,7 +75,7 @@ def text(name, f):
         elif k == 'tht': o += '\t(pad "%s" thru_hole %s %s %s %s (layers "*.Cu" "*.Mask")%s%s)\n' % (p['num'], p['shape'], at, size, dr, rr, ' (property pad_prop_castellated)' if p.get('cast') else '')
         elif k in ('smdF', 'smdB'): o += '\t(pad "%s" smd %s %s %s (layers "%s.Cu" "%s.Mask")%s)\n' % (p['num'], p['shape'], at, size, k[3], k[3], rr)
         else: o += '\t(pad "%s" smd %s %s %s (layers "F.Cu" "F.Mask"%s)%s)\n' % (p['num'], p['shape'], at, size, '' if f['attr'] == 'jp' else ' "F.Paste"', rr)
-    if f['model']: o += '\t(model "%s%s" (offset (xyz %g %g %g)) (scale (xyz 1 1 1)) (rotate (xyz %g %g %g)))\n' % (M3D, f['model'], *f['off'], *f['rot'])
+    if f['model']: o += '\t(model "%s%s" (offset (xyz %g %g %g)) (scale (xyz 1 1 1)) (rotate (xyz %g %g %g)))\n' % ('' if f['model'][0] == '$' else M3D, f['model'], *f['off'], *f['rot'])
     return o + ')\n'
 def write(d, used):
     os.makedirs(d, exist_ok=True)

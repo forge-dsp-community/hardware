@@ -34,5 +34,5 @@
 	(pad "MP" smd roundrect (at -1.35 4.79) (size 1.9 0.9) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.12))
 	(pad "MP" smd roundrect (at 1.35 -4.79) (size 1.9 0.9) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.12))
 	(pad "MP" smd roundrect (at 1.35 4.79) (size 1.9 0.9) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.12))
-	(model "${KICAD10_3DMODEL_DIR}/Connector_FFC-FPC.3dshapes/Hirose_FH12-16S-0.5SH_1x16-1MP_P0.50mm_Horizontal.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+	(model "${KIPRJMOD}/forge_board.3dshapes/FFC-16-stehend.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )
