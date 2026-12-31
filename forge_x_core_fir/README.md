@@ -2,6 +2,8 @@
 
 Steckkarte für den Platz der [DSP-Karte V3.0](../forge_x_core_v30). Ein ADSP-21565 ersetzt die beiden TAS3108 (DSP 2 und DSP 3) und kann zusätzlich FIR-Filter auf allen 8 Ausgängen rechnen. DSP 1 bleibt auf dem Mainboard.
 
+> **Wird nicht weiterverfolgt:** Für den ADSP-21565 gibt es keine dauerhaft kostenlose Entwicklungsumgebung, die Lizenz kostet rund 1.460 USD. Als Ersatz ist der TMS320C6747 von Texas Instruments vorgeschlagen, dafür gibt es noch keinen Entwurf. Dieser Ordner bleibt als Vorlage für Umriss, Stiftleisten und Skripte.
+>
 > **Stand:** Erster Entwurf aus einer Machbarkeitsprüfung. Schaltplan und Layout sind am Rechner geprüft. Die Karte ist **nicht gefertigt und nicht gemessen**, Firmware für den ADSP-21565 gibt es noch nicht. Bitte nicht bestellen, bevor die offenen Punkte unten geklärt sind.
 
 | Oberseite | Unterseite |
