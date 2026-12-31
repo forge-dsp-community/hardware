@@ -15,6 +15,7 @@ Hardware-Erweiterungen für Forge DSP 96ELN/96ELN-3/96LN und ETON CORE D8, entwo
 | [`forge_x_core_v30/`](forge_x_core_v30) | KiCad-Nachbau der DSP-Zusatzkarte V3.0 (96ELN, CORE D8) | [#33](https://github.com/forge-dsp-community/hardware/issues/33) |
 | [`forge_board_v40/`](forge_board_v40) | KiCad-Nachbau der Grundplatine V4.0 (96ELN) | [#36](https://github.com/forge-dsp-community/hardware/issues/36) |
 | [`forge_x_core_fir/`](forge_x_core_fir) | Entwurf einer DSP-Karte mit FIR-Filtern (TMS320C6747 mit SDRAM statt der zwei TAS3108), nicht gefertigt | – |
+| [`gehaeuse/`](gehaeuse) | Originalgehäuse als STEP (vier Teile), nach Scans gezeichnet, zum Prüfen von Bauhöhen und Ausschnitten | – |
 | [`tools/nachbau/`](tools/nachbau) | Skripte, die aus den Originalbildern KiCad-Projekte machen | – |
 
 Geplante Einschubmodule: Bluetooth ([#2](https://github.com/forge-dsp-community/hardware/issues/2)),
