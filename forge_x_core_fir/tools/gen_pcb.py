@@ -52,5 +52,5 @@ def logo(x, y, w, l=K.F_SilkS):
     m = -1 if l == K.B_SilkS else 1
     for o in LOGO:
         g = K.PCB_SHAPE(b); g.SetShape(K.SHAPE_T_POLY); g.SetLayer(l); g.SetFilled(True); g.SetWidth(0); g.SetPolyShape(ps([(x + m * p * w / 300, y + q * w / 300) for p, q in o])); HOLD.append(g); b.Add(g)
-logo(11.4, 4.1, 4.4); txt('CRONIX', 11.4, 7.9, 1); txt('X-CORE FIR ENTWURF', 7.2, 41.3, .8)
+logo(11.4, 4.1, 4.4); txt('Cronix', 11.4, 7.9, 1); txt('X-CORE FIR ENTWURF', 7.2, 41.3, .8)
 K.ZONE_FILLER(b).Fill(b.Zones()); b.Save(PROJ + '.kicad_pcb')
