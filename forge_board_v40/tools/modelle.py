@@ -38,6 +38,8 @@ def rj45():
     return q
 def draht(*b):                                          # Drahtbrücken an JP1: (x, y0, y1)
     return [t for x, a, e in b for t in (zyl(SIL, x, .95, .3, a - .3, e + .3), *(box(SIL, x - .3, y - .3, -1.8, x + .3, y + .3, .95) for y in (a, e)), *(box(SIL, x - .6, y - .6, .03, x + .6, y + .6, .4) for y in (a, e)))]
+def led(c, h=26.0):                                      # 3-mm-LED auf langen Beinen, Spitze bündig mit dem Gehäusedeckel (h über der Platine)
+    return [box(SIL, x - .25, -.25, -1.8, x + .25, .25, h - 5) for x in (-1.27, 1.27)] + [steh(c, 0, 0, 1.9, h - 5, h - 4), steh(c, 0, 0, 1.5, h - 4, h - 1.3), steh(c, 0, 0, 1.5, h - 1.3, h - .5, 1.1), steh(c, 0, 0, 1.1, h - .5, h, .3)]
 M = {
     'Drahtbruecken-I': draht((1.27, -3.81, -1.27), (-1.27, -3.81, -1.27), (-1.27, 1.27, 3.81)),
     'Massedraht': [steh((.80, .45, .25), 0, 0, .7, -2.3, 18.3)],         # 1,4 mm, für 15,9 mm Abstand der Aufsatzplatine
@@ -50,7 +52,7 @@ M = {
     'Stiftleiste-unten': leiste_unten(), 'Buchsenleiste-2x03-2mm': buchse(2, 3, 2.0, 4.5), 'Wanne-2x05': wanne(),
     'Stiftwanne-4': [box(BLK, -8.1, -11.0, .3, 8.1, -1.8, 8.0)] + [t for i in range(4) for x in ((i - 1.5) * 3.81,) for t in (box(GLD, x - .5, -.5, -1.8, x + .5, .5, 3.9), box(GLD, x - .5, -1.8, 2.9, x + .5, .5, 3.9))],
     'DCW08': [box(BLK, -10.15, -15.9, .5, 10.15, 15.9, 12.7)],
-    **{'LED-3mm-' + n: [steh(c, 0, 0, 1.9, .2, 1.2), steh(c, 0, 0, 1.5, 1.2, 3.9), steh(c, 0, 0, 1.5, 3.9, 4.7, 1.1), steh(c, 0, 0, 1.1, 4.7, 5.2, .3)] for n, c in (('gruen', (.1, .65, .15)), ('gelb', (.95, .78, .05)), ('rot', (.85, .05, .05)))},
+    **{'LED-3mm-' + n: led(c) for n, c in (('gruen', (.1, .65, .15)), ('gelb', (.95, .78, .05)), ('rot', (.85, .05, .05)))},
     'FFC-16-stehend': [box(WHT, -2.0, -5.6, .1, 2.0, 5.6, 4.2), box((.45, .25, .1), -1.3, -5.2, 4.2, .9, 5.2, 5.0)],
 }
 def aussen(p, f):
