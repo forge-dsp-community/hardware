@@ -1,0 +1,9 @@
+(version 1)
+# Randkontakt und Versorgungsflächen reichen wie im Original bis über die Platinenkante
+(rule "Randkontakt"
+	(condition "A.Reference == 'X100'")
+	(constraint edge_clearance (min -5mm)))
+# R201/R202 (nicht bestückt) teilen sich wie im Original ein Pad
+(rule "R201-R202"
+	(condition "A.Reference == 'R201' && B.Reference == 'R202'")
+	(constraint courtyard_clearance (min -5mm)))
