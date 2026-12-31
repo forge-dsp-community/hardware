@@ -55,6 +55,8 @@ Micro-USB (X105) ─────────────────────
 - **Bauhöhe auf Seite F:** Die Platine liegt rechnerisch 11,1 mm über dem Mainboard (Buchsenleiste 8,5 mm und Kunststoff der Stiftleiste 2,5 mm). Das höchste neue Teil hat 1,75 mm.
   Über den 9,7 mm hohen Toslink-Buchsen (am Gerät gemessen) dürfen Bauteile höchstens 1,0 mm hoch sein. Deshalb sind C25 und C27 flache Typen (höchstens 0,95 und 1,0 mm, GRM219R61C475KE15D und GRM219R61C226ME15L),
   L1 hat laut Hersteller höchstens 1,0 mm. Damit bleiben rund 0,4 mm. Übliche 0805-Kondensatoren mit 1,25 mm hätten nur rund 0,1 mm Luft, beim Bestücken also **nicht ersetzen**.
+- **Frontblende des Originalgehäuses** (ausgemessen): Die Platine ragt vorn in den Ausschnitt der Blende, deren Innenseite rechnerisch bei y = 2,5 mm liegt. Neben Micro-USB und Taster endet der Ausschnitt 0,7 mm
+  über der Platine. Auf Seite B dürfen dort keine höheren Bauteile stehen, L2 und C39 sitzen deshalb dahinter.
 - **Lagenaufbau:** JLC04161H-7628, vier Lagen: F, In1 = Masse der jeweiligen Seite, In2 = Versorgungen, B. Unter den High-Speed-Paaren ist In2 Masse.
   Die Paare (0,25 mm breit, 0,15 mm Abstand, rechnerisch etwa 90 Ω) liegen auf B ohne Lagenwechsel.
   **Impedanzkontrolle mitbestellen**, die Werte sind nicht vom Fertiger bestätigt.

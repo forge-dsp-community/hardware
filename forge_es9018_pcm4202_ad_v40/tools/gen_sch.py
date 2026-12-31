@@ -198,7 +198,7 @@ q = part('R203', 300, 324); r = part('R204', 300, 331.62); end('REF_3V3', *q['1'
 q = part('JP4', 164, 352, 'SJ3_12', tx=-12); lab('5V0_F', *q['1'], 'l'); lab('EN_REF', *q['2'], 'r'); end('AGND', *q['3'], 'd')
 q = part('D201', 200, 348, 'LED', tx=3.4); r = part('R211', 200, 355.62); lab('REF_3V3', *q['2'], 'u'); lab('LED.K', *q['1'], 'l'); end('AGND', *r['2'], 'd')
 box('X102', 226, 352, 'HDR4'); bank(['C211', 'C212'], 272, 354, flagit=True)
-text('Kurzschlussbrücke X102 1-2 muss gesteckt sein (Versorgung des Puffers,\nhöchstens 5,5 V). JP4 ist in Kupfer auf 1-2 gebrückt.\nLED leuchtet durch die Bohrung zur Oberseite. R203/R204 nicht bestücken.', 146, 380, 1.3)
+text('Drahtbrücke X102 1-2 muss eingelötet sein (Versorgung des Puffers,\nhöchstens 5,5 V). JP4 ist in Kupfer auf 1-2 gebrückt.\nLED leuchtet durch die Bohrung zur Oberseite. R203/R204 nicht bestücken.', 146, 380, 1.3)
 for i, (rr, c, nn) in enumerate((('R205', 'C209', 'REF_L'), ('R206', 'C210', 'REF_R'))):
     x = 338 + 32 * i; q = part(rr, x, 328); lab('REF_3V3', *q['1'], 'u'); r = part(c, x, 335.62); lab(nn, *q['2'], 'l'); end('AGND', *r['2'], 'd')
 box('U203', 418, 330, 'OPA2365'); bank(['C213'], 470, 328); bank(['C214'], 510, 328)
