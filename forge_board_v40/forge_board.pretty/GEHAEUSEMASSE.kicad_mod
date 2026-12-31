@@ -1,0 +1,10 @@
+(footprint "GEHAEUSEMASSE"
+	(version 20250926)
+	(generator "forge_fps")
+	(layer "F.Cu")
+	(descr "Lötfläche für den Draht zum Gehäuse")
+	(property "Reference" "REF**" (at 0 0 0) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
+	(property "Value" "GEHAEUSEMASSE" (at 0 4.85 0) (layer "F.Fab") (hide yes) (effects (font (size 0.5 0.5) (thickness 0.08))))
+	(attr smd exclude_from_pos_files exclude_from_bom)
+	(pad "1" smd rect (at 0 0) (size 7.4 7.7) (layers "F.Cu" "F.Mask"))
+)
