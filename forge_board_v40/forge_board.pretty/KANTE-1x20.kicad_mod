@@ -2,7 +2,7 @@
 	(version 20250926)
 	(generator "forge_fps")
 	(layer "F.Cu")
-	(descr "Kantenanschluss 1x20, Raster 2,0 mm, halbe Bohrungen zur Wandlerkarte")
+	(descr "Kantenanschluss 1x20, Raster 2,0 mm, halbe Bohrungen zur Wandlerkarte, darin die Buchsenleiste für die DSP-Karte")
 	(property "Reference" "REF**" (at 0 0 0) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
 	(property "Value" "KANTE-1x20" (at 0 21.055 0) (layer "F.Fab") (hide yes) (effects (font (size 0.5 0.5) (thickness 0.08))))
 	(attr smd exclude_from_pos_files exclude_from_bom)

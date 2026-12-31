@@ -177,7 +177,7 @@ pads = {str(i + 1): (XN[i] if XN[i] not in ('nRST.1.DEVICES', 'AD.OUT.4', 'nRST.
 pads.update({'21': ('GND', 0.127, 0.087), '22': ('3V3', 0.127, 2.796), '23': ('5V0', 0.127, 48.008), '24': (None, 0.127, 51.564),
              '25': ('AGND', 0.127, 56.221), '26': ('AGND', 53.044, 56.221), '27': (None, 53.044, 4.32)})
 P('X100', 'Randkontakt', 'EDGE', 'B', pads, '-')
-P('X101', 'DA von x_core', 'HDR-2.00', 'B', {str(i + 1): ('DA.X.%d' % (i + 1), 2.64, 39.12 + 2.0 * i) for i in range(4)}, 'Stiftleiste 1x04 2,0 mm')
+P('X101', 'DA von x_core', 'HDR-2.00', 'F', {str(i + 1): ('DA.X.%d' % (i + 1), 2.64, 39.12 + 2.0 * i) for i in range(4)}, 'Buchsenleiste 1x04 2,0 mm, 4,5 mm hoch')
 
 NCNAME = {('IC105', '23'): 'XO', ('IC105', '27'): 'NC', ('IC105', '28'): 'NC'}           # Pinnamen offener Pins
 NCNAME.update({('X100', str(i + 1)): n for i, n in enumerate(['OVF-AD', 'nRST.1', 'SDA.1', 'SCL.1', 'SCL.2', 'SDA.2', 'AD.OUT.3', 'AD.OUT.2', 'AD.OUT.1', 'AD.OUT.4', 'LOCK', 'nRST.2', 'MCLK', 'BCLK.IN', 'BCLK.OUT', 'LRCLK', 'DA.IN.1', 'DA.IN.2', 'DA.IN.3', 'DA.IN.4', 'GND', '3V3', '5V0', 'frei', 'AGND', 'AGND', 'frei'])})

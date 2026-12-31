@@ -53,7 +53,7 @@ Auch die Bauteilwerte, die im Original-Schaltplan nicht stehen (etwa die 100-nF-
 * Vias sind mit Lötstopp abgedeckt, außer den Messpunkten LOCK und A.MUTE.
 * Bauteilnamen sind aufgedruckt. C48 fand keinen Platz.
 
-Pin 2, 10, 12, 17–20 und 24 des Randkontakts sind wie im Original nicht angeschlossen. Die DAC-Daten kommen vom x_core-Modul über X101, der MCLK des ES9018 über das Koaxkabel an X103.
+Pin 2, 10, 12, 17–20 und 24 des Randkontakts sind wie im Original nicht angeschlossen. Die DAC-Daten kommen vom x_core-Modul über X101 (Buchsenleiste 1×4 auf der Oberseite, 4,5 mm hoch wie die 1×20-Leiste in X109 des [Mainboards](../forge_board_v40)), der MCLK des ES9018 über das Koaxkabel an X103.
 
 ## Prüfstand
 

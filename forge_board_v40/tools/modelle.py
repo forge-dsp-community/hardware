@@ -18,6 +18,15 @@ def leiste_unten():                                     # JP-IN: von unten geste
     for y in (-2.54, 0, 2.54):
         for x, z in ((1.27, -2.6), (-1.27, -5.1)): q += [box(SIL, x - .32, y - .32, z - .32, x + .32, y + .32, 1.2), box(GLD, x, y - .32, z - .32, 12.5, y + .32, z + .32)]
     return q + [box((.10, .30, .75), 6.6, 1.3, -6.4, 13.2, 3.78, -1.3)]
+def buchse(nx, ny, p, h):                               # stehende Buchsenleiste, Raster p, Höhe h
+    q = [box(BLK, -nx * p / 2, -ny * p / 2, .05, nx * p / 2, ny * p / 2, h)]
+    for x, y in ((p * (i - (nx - 1) / 2), p * (j - (ny - 1) / 2)) for i in range(nx) for j in range(ny)): q += [box(SIL, x - .25, y - .15, -2.6, x + .25, y + .15, .05), box(DRK, x - .35, y - .35, h, x + .35, y + .35, h + .01)]
+    return q
+def wanne():                                            # U$8: 2x5, abgewinkelt, Gehäuse 15 mm breit (am Gerät gemessen), übrige Maße wie die KiCad-Wanne
+    q = [box(BLK, 3.1, -7.5, .1, 4.9, 7.5, 9.1), box(BLK, 4.9, -7.5, .1, 12, -6.6, 9.1), box(BLK, 4.9, 6.6, .1, 12, 7.5, 9.1), box(BLK, 4.9, -6.6, .1, 12, 6.6, 1.3), box(BLK, 4.9, -6.6, 7.9, 12, -2.2, 9.1), box(BLK, 4.9, 2.2, 7.9, 12, 6.6, 9.1)]
+    for y in range(-2, 3):
+        for x, z in ((1.27, 3.4), (-1.27, 5.94)): q += [box(SIL, x - .32, y * 2.54 - .32, -2.8, x + .32, y * 2.54 + .32, z + .32), box(GLD, x, y * 2.54 - .32, z - .32, 11, y * 2.54 + .32, z + .32)]
+    return q
 def elko(d, h, mantel=SIL, balken=None):                # Balken = Minus (Pad 2, rechts)
     r = d / 2; q = [steh(BLK, 0, 0, r - .3, .1, .6), steh(mantel, 0, 0, r, .6, 1.8), steh(mantel, 0, 0, r - .25, 1.8, 2.3), steh(mantel, 0, 0, r, 2.3, h - .3), steh(SIL, 0, 0, r, h - .3, h, r - .3)]
     if balken: n = [math.radians(a) for a in range(-60, 61, 10)]; m = len(n); q.append((balken, [((r - .35) * math.cos(a), (r - .35) * math.sin(a), z) for z in (h - .02, h + .04) for a in n], [tuple(range(m)), tuple(range(m, 2 * m))] + [(i, (i + 1) % m, m + (i + 1) % m, m + i) for i in range(m)]))
@@ -37,7 +46,7 @@ M = {
     'SIP-8': [box(BLK, -7.05, -11.4, .4, 2.6, 11.4, 11)],
     'Trimmer': [box((.80, .72, .56), -3.2, -2.2, .1, 3.2, 2.2, 6.8), steh(GLD, 2.1, 1.35, .8, 6.8, 7.3), box(DRK, 1.4, 1.25, 7.3, 2.8, 1.45, 7.32)],
     'Elko-14': elko(13, 25, BLK), 'Elko-10': elko(10, 16, BLK), 'Elko-8': elko(8, 12.5, BLK), 'Elko-10-P': elko(10, 12.5, SIL, (.05, .45, .80)), 'Elko-6.3-P': elko(6.3, 9, SIL, (.50, .38, .70)),
-    'Stiftleiste-unten': leiste_unten(),
+    'Stiftleiste-unten': leiste_unten(), 'Buchsenleiste-2x03-2mm': buchse(2, 3, 2.0, 4.5), 'Wanne-2x05': wanne(),
     'Stiftwanne-4': [box(BLK, -8.1, -11.0, .1, 8.1, -1.8, 8.6)] + [t for i in range(4) for x in ((i - 1.5) * 3.81,) for t in (box(GLD, x - .5, -.5, -1.8, x + .5, .5, 3.9), box(GLD, x - .5, -1.8, 2.9, x + .5, .5, 3.9))],
     'DCW08': [box(BLK, -10.15, -15.9, .5, 10.15, 15.9, 12.7)],
     **{'LED-3mm-' + n: [steh(c, 0, 0, 1.9, .2, 1.2), steh(c, 0, 0, 1.5, 1.2, 3.9), steh(c, 0, 0, 1.5, 3.9, 4.7, 1.1), steh(c, 0, 0, 1.1, 4.7, 5.2, .3)] for n, c in (('gruen', (.1, .65, .15)), ('gelb', (.95, .78, .05)), ('rot', (.85, .05, .05)))},

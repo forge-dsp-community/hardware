@@ -19,7 +19,11 @@ Aufsatzplatine für die Grundplatine des Forge DSP, an Position 1 über X-EXT_AU
 
 - **Lage:** um 180° gedreht über Position 1, Seite F oben, Modulstecker zur Gehäuseseite. J4 sitzt genau auf dem GND-Lötpad der Grundplatine
   (links die Grundplatine V4.0, rechts mit der ExtensionPCB darüber; Bild der Grundplatine: Mark Duprau, CC BY-NC-SA 4.0).
-- **J1:** Pin n = Pin n von X-EXT_AUDIO (1 = GND, 2 = 3V3). Die Stiftleiste sitzt auf Seite B.
+- **Höhe:** Die Unterseite muss mindestens 15,9 mm über der Grundplatine liegen, also 2,6 mm über den 13,3 mm hohen RJ45-Buchsen (am Gerät gemessen).
+  Direkt auf den RJ45-Buchsen stößt J2, das 2,6 mm unter die Platine ragt, an den DC/DC-Wandler (laut Datenblatt 12,2 mm hoch). Mit 15,9 mm bleiben rechnerisch rund 0,6 mm.
+- **Masse an den RJ45-Buchsen (J7, J8):** Die abgeschrägten Kanten werden mit den Schirmgehäusen verlötet. Die 2,6 mm dazwischen überbrückt ein Blechstreifen oder Draht.
+- **J1:** Pin n = Pin n von X-EXT_AUDIO (1 = GND, 2 = 3V3). Die Stiftleiste sitzt auf Seite B und braucht mindestens 11 mm Stiftlänge unter der Platine
+  (7,4 mm bis zur 8,5 mm hohen Buchsenleiste und 3,7 mm Einstecktiefe). Eine übliche Stiftleiste (8,5 mm) reicht nicht.
 - **J5 zu X105 (FFC, 16-polig, 0,5 mm):** Pin n = Pin n. J5 hat die Kontakte unten, also zeigen die blanken Kontakte des Kabels zur Platine.
   In X105 (stehend) zeigen sie von der Verriegelungsklappe weg. Die Klappe zeigt geöffnet von der ExtensionPCB und Position 1 weg
   (am Gerät nachgesehen). Nötig ist also ein Kabel mit den **Kontakten an beiden Enden auf derselben Seite (Typ A)**, ohne Verdrehen verlegt.
