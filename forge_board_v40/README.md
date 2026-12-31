@@ -81,7 +81,7 @@ Im Original haben D1 und D2 Lötflächen für die Bauform SMC. Bestückt ist ab 
 - **DC/DC-Wandler:** Auf DC-NT-1A sitzt ein Mean Well **DCW08A-12** (9–18 V auf ±12 V, ±335 mA). Ein zweites Gerät hat den **DCW05A-12** (±230 mA), er passt auf denselben Platz. DC-NT-1B und DC-NT-2 (SIP-8) bleiben frei. Das Datenblatt des DCW08 nennt höchstens 100 µF Last je Ausgang, im Original-Schaltplan hängen 330 µF daran (C-NT-13, C-NT-15). Der Nachbau folgt dem Original, der Anlauf ist am Aufbau zu prüfen.
 - **SW102** ist im Gerät nicht bestückt. Er würde AGND und GND direkt verbinden, ohne ihn koppelt hier nur C-NT-24.
 - **R1, R2:** stehende Trimmer, Schraube oben (Bourns 3269W, 10 kΩ).
-- **LEDs:** LED103 grün, LED102 gelb, LED101 rot.
+- **LEDs:** LED103 grün, LED102 gelb, LED101 rot, 3 mm, bedrahtet. **Nicht auf die Platine aufsetzen:** Sie stehen auf langen Beinen, die Spitze liegt **26,0 mm über der Oberseite der Platine** und schließt bündig mit dem Gehäusedeckel ab (am Gerät gesehen, Höhe aus den Gehäusemaßen berechnet, etwa ±0,3 mm). Der Kragen sitzt dann rund 21 mm über der Platine. Die Bohrungen im Deckel haben 3,3 mm, die LEDs müssen also senkrecht stehen.
 - **Werte nach dem Gerät statt nach dem Original-Schaltplan:**
 
 | Teil | Schaltplan | Gerät und Nachbau |
