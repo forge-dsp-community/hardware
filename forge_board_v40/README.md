@@ -8,7 +8,7 @@ Hauptplatine des 96ELN mit PCB 4.0: Prozessor, erster DSP, zwei Abtastratenwandl
 |---|---|
 | ![Oberseite](images/forge_board_v40-3d-top.png) | ![Unterseite](images/forge_board_v40-3d-bottom.png) |
 
-In den Bildern fehlen Teile, für die KiCad kein 3D-Modell hat, zum Beispiel Cinch-, RJ45- und Toslink-Buchsen, Schalter und DC/DC-Wandler.
+Cinch-, RJ45- und Toslink-Buchsen, die Buchse X105, Schalter, Trimmer und DC/DC-Wandler sind in den Bildern vereinfachte Modelle aus `tools/modelle.py`: Lage und Umriss nach dem Original, Höhen geschätzt. Nicht dargestellt sind DC-NT-1A (Alternative zu DC-NT-1B) und die Stiftleisten JP-IN-1 bis 3.
 
 Original: Mark Duprau, `board/V40` („FORGE_BASE_II“) in [forge-dsp/pcbs](https://bitbucket.org/forge-dsp/pcbs), Lizenz CC BY-NC-SA 4.0. Der Nachbau steht unter derselben Lizenz.
 
@@ -49,6 +49,7 @@ Anders als im Original oder leicht zu übersehen:
 ### Bestückung
 
 - DC/DC-Wandler: **entweder** DC-NT-1A **oder** DC-NT-1B, dazu DC-NT-2. Die Plätze von 1A überlappen die anderen beiden.
+- Cinch-Eingänge: X-IN und die abgewinkelten Stiftleisten JP-IN liegen im Original übereinander. Nach den Umrissen passt nur eines von beiden.
 - R14 bleibt frei, R13 hält CTRL auf Masse. Unbestückt sind außerdem C6 bis C9, C11, R7 und R8.
 
 ### Lötbrücken
@@ -67,13 +68,14 @@ Anders als im Original oder leicht zu übersehen:
 | Prüfung | Ergebnis |
 |---|---|
 | ERC | keine Meldung |
-| DRC mit Schaltplanabgleich | keine offenen Verbindungen, keine Abstandsfehler. 35 Meldungen, die alle aus dem Original stammen (unten) |
+| DRC mit Schaltplanabgleich | keine offenen Verbindungen, keine Abstandsfehler. 38 Meldungen, die alle aus dem Original stammen (unten) |
+| Bauteillage | Umrisse, Drehung und Polung auf beiden Seiten gegen den Bestückungsdruck des Originals verglichen |
 | Netze | jedes Pad liegt auf dem Originalkupfer, die Netze lassen sich 1:1 zuordnen |
 | Kupfer | 98 / 99 / 99 / 99 % des Originalkupfers gedeckt (F / In1 / In2 / B) |
 
-Die 35 DRC-Meldungen:
+Die 38 DRC-Meldungen:
 
-- 30 mal überlappende Belegungsflächen: die wahlweise bestückten DC/DC-Wandler, Widerstände unter stehenden TO-220-Gehäusen, die liegenden Regler auf der Unterseite über den Stiften der Cinch-Buchsen und einige sehr eng stehende Teile
+- 33 mal überlappende Belegungsflächen: die wahlweise bestückten DC/DC-Wandler, Widerstände unter stehenden TO-220-Gehäusen, die liegenden Regler auf der Unterseite über den Stiften der Cinch-Buchsen und einige sehr eng stehende Teile
 - 4 mal freies Kupfer: Streifen am linken und rechten Rand, im Original ohne Verbindung
 - 1 Via ohne Fortsetzung am Ausgang SPDIFO des ersten CT7302
 
@@ -96,5 +98,5 @@ Die Lagendicke und das Kupfergewicht des Originals sind nicht überliefert.
 
 ## Dateien
 
-`forge_board_v40.kicad_*` ist das KiCad-10-Projekt, die übrigen `.kicad_sch` sind seine Blätter, `forge_board.kicad_sym` und `forge_board.pretty/` sind Symbole und Footprints, `stueckliste.csv` ist die Stückliste.
+`forge_board_v40.kicad_*` ist das KiCad-10-Projekt, die übrigen `.kicad_sch` sind seine Blätter, `forge_board.kicad_sym`, `forge_board.pretty/` und `forge_board.3dshapes/` sind Symbole, Footprints und eigene 3D-Modelle, `stueckliste.csv` ist die Stückliste.
 Alles wird aus `tools/board.py` erzeugt, Anleitung in [`tools/nachbau`](../tools/nachbau). Ein neuer Lauf überschreibt Handänderungen in KiCad.

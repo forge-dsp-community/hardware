@@ -20,5 +20,4 @@
 	(pad "4" thru_hole circle (at 1.27 0) (size 1.6 1.6) (drill 1) (layers "*.Cu" "*.Mask"))
 	(pad "5" thru_hole circle (at -1.27 2.54) (size 1.6 1.6) (drill 1) (layers "*.Cu" "*.Mask"))
 	(pad "6" thru_hole circle (at 1.27 2.54) (size 1.6 1.6) (drill 1) (layers "*.Cu" "*.Mask"))
-	(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_2x03_P2.54mm_Horizontal.step" (offset (xyz -1.27 2.54 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

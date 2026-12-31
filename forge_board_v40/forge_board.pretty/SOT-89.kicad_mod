@@ -24,5 +24,5 @@
 	(pad "2" smd roundrect (at 0 2) (size 0.75 1.4) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.12))
 	(pad "3" smd roundrect (at 1.5 2) (size 0.75 1.4) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.12))
 	(pad "2" smd rect (at 0 -1.35) (size 2.1 2.9) (layers "F.Cu" "F.Mask" "F.Paste"))
-	(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-89-3.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 90)))
+	(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-89-3.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 270)))
 )
