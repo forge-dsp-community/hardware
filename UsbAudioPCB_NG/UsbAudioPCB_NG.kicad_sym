@@ -3230,7 +3230,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "IS25LQ016B"
+	(symbol "IS25LP016D"
 		(pin_names
 			(offset 1.016)
 		)
@@ -3245,7 +3245,7 @@
 				)
 			)
 		)
-		(property "Value" "IS25LQ016B"
+		(property "Value" "IS25LP016D"
 			(at 0 -10.16 0)
 			(effects
 				(font
@@ -3271,7 +3271,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ISSI IS25LQ016B 16 Mbit QSPI flash, SOIC-8 150 mil"
+		(property "Description" "ISSI IS25LP016D 16 Mbit QSPI flash, SOIC-8 150 mil"
 			(at 0 0.00 0)
 			(effects
 				(font
@@ -3280,7 +3280,7 @@
 				(hide yes)
 			)
 		)
-		(symbol "IS25LQ016B_0_1"
+		(symbol "IS25LP016D_0_1"
 			(rectangle
 				(start -12.7 7.62)
 				(end 12.7 -7.62)
@@ -3293,7 +3293,7 @@
 				)
 			)
 		)
-		(symbol "IS25LQ016B_1_1"
+		(symbol "IS25LP016D_1_1"
 			(pin input line
 				(at -15.24 5.08 0)
 				(length 2.54)
@@ -3598,7 +3598,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "LM3674-ADJ"
+	(symbol "TPS62A01A"
 		(pin_names
 			(offset 1.016)
 		)
@@ -3613,7 +3613,7 @@
 				)
 			)
 		)
-		(property "Value" "LM3674-ADJ"
+		(property "Value" "TPS62A01A"
 			(at 0 -7.62 0)
 			(effects
 				(font
@@ -3639,7 +3639,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "TI LM3674 2 MHz 600 mA step-down, adjustable, SOT-23-5"
+		(property "Description" "TI TPS62A01A 2.4 MHz 1 A step-down, forced PWM, adjustable, SOT-563 (DRL)"
 			(at 0 0.00 0)
 			(effects
 				(font
@@ -3648,7 +3648,7 @@
 				(hide yes)
 			)
 		)
-		(symbol "LM3674-ADJ_0_1"
+		(symbol "TPS62A01A_0_1"
 			(rectangle
 				(start -7.62 5.08)
 				(end 7.62 -5.08)
@@ -3661,7 +3661,7 @@
 				)
 			)
 		)
-		(symbol "LM3674-ADJ_1_1"
+		(symbol "TPS62A01A_1_1"
 			(pin power_in line
 				(at -10.16 2.54 0)
 				(length 2.54)
@@ -3672,7 +3672,7 @@
 				)
 			)
 				)
-				(number "1"
+				(number "3"
 					(effects
 				(font
 					(size 1.27 1.27)
@@ -3690,7 +3690,7 @@
 				)
 			)
 				)
-				(number "3"
+				(number "4"
 					(effects
 				(font
 					(size 1.27 1.27)
@@ -3708,7 +3708,7 @@
 				)
 			)
 				)
-				(number "2"
+				(number "1"
 					(effects
 				(font
 					(size 1.27 1.27)
@@ -3726,7 +3726,7 @@
 				)
 			)
 				)
-				(number "5"
+				(number "2"
 					(effects
 				(font
 					(size 1.27 1.27)
@@ -3744,7 +3744,25 @@
 				)
 			)
 				)
-				(number "4"
+				(number "5"
+					(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+				)
+			)
+			(pin open_collector line
+				(at 10.16 -2.54 180)
+				(length 2.54)
+				(name "PG"
+					(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+				)
+				(number "6"
 					(effects
 				(font
 					(size 1.27 1.27)
@@ -3876,7 +3894,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "ADM1085"
+	(symbol "TPS3808G01"
 		(pin_names
 			(offset 1.016)
 		)
@@ -3891,7 +3909,7 @@
 				)
 			)
 		)
-		(property "Value" "ADM1085"
+		(property "Value" "TPS3808G01"
 			(at 0 -10.16 0)
 			(effects
 				(font
@@ -3917,7 +3935,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "ADI ADM1085 simple sequencer, active-high, SC70-6"
+		(property "Description" "TI TPS3808G01 supervisor, 0.405 V sense input, adjustable delay, open drain, SOT-23-6"
 			(at 0 0.00 0)
 			(effects
 				(font
@@ -3926,7 +3944,7 @@
 				(hide yes)
 			)
 		)
-		(symbol "ADM1085_0_1"
+		(symbol "TPS3808G01_0_1"
 			(rectangle
 				(start -10.16 7.62)
 				(end 10.16 -7.62)
@@ -3939,11 +3957,11 @@
 				)
 			)
 		)
-		(symbol "ADM1085_1_1"
+		(symbol "TPS3808G01_1_1"
 			(pin power_in line
 				(at -12.70 5.08 0)
 				(length 2.54)
-				(name "VCC"
+				(name "VDD"
 					(effects
 				(font
 					(size 1.27 1.27)
@@ -3961,7 +3979,25 @@
 			(pin input line
 				(at -12.70 2.54 0)
 				(length 2.54)
-				(name "VIN"
+				(name "SENSE"
+					(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+				)
+				(number "5"
+					(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+				)
+			)
+			(pin input line
+				(at -12.70 0.00 0)
+				(length 2.54)
+				(name "~{MR}"
 					(effects
 				(font
 					(size 1.27 1.27)
@@ -3976,35 +4012,17 @@
 			)
 				)
 			)
-			(pin input line
-				(at -12.70 0.00 0)
-				(length 2.54)
-				(name "ENIN"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-				(number "1"
-					(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-				)
-			)
 			(pin passive line
 				(at -12.70 -2.54 0)
 				(length 2.54)
-				(name "CEXT"
+				(name "CT"
 					(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 				)
-				(number "5"
+				(number "4"
 					(effects
 				(font
 					(size 1.27 1.27)
@@ -4030,17 +4048,17 @@
 			)
 				)
 			)
-			(pin output line
+			(pin open_collector line
 				(at 12.70 5.08 180)
 				(length 2.54)
-				(name "ENOUT"
+				(name "~{RESET}"
 					(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 				)
-				(number "4"
+				(number "1"
 					(effects
 				(font
 					(size 1.27 1.27)

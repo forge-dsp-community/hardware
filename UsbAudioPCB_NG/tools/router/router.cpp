@@ -2,7 +2,8 @@
 //   g++ -O3 -march=native -o router router.cpp && ./router in.txt out.txt [stage file] [iterations] [seed]
 // Nets with a plane (GND, GNDU, +3V3, +3V3U, XMOS.1V0) are done when each pad reaches a via inside the plane.
 // Each net stays in the copper regions of its galvanic side (REGIONS in placement.py), vias where all four layers belong to it.
-// Environment: MAXSTAGE=n stops after stage n, SKIP=n leaves stage n out (stage 1 is the mainboard side).
+// Environment: MAXSTAGE=n stops after stage n, SKIP=n leaves stage n out (stage 1 is the mainboard side),
+// DONE="net net" takes these nets as finished (partial rerouting, see keep.py).
 // Stage file: one stage per line, net names separated by blanks; nets of a finished stage stay fixed. The rest is the last stage.
 #include <bits/stdc++.h>
 using namespace std;
@@ -133,7 +134,7 @@ int main(int ac,char**av){ifstream f(av[1]);string t;Shape*last=nullptr;Zone*lz=
   for(auto&s:sh)if(s.mask!=7&&!s.npth){double a=0;for(size_t i=0,j=s.p.size()-1;i<s.p.size();j=i++)a+=(s.p[j].first+s.p[i].first)*(s.p[j].second-s.p[i].second)/2;
     if(fabs(a)<4.)around(s.p,0.27,[&](int x,int y,double X,double Y){if(dpoly(s.p,X,Y)<0.27)viaHoleBlk[y*NX+x]=1;});}
   for(auto&s:fixedCu)if(s.p.size()==2)around(s.p,0,[&](int x,int y,double X,double Y){if(dpoly(s.p,X,Y)<0.05)for(int l=0;l<NL;l++)if(s.mask>>l&1)fixedCells[s.net].push_back(id(l,x,y));});
-  set<int> fx;for(auto&s:fixedCu)if(s.p.size()==2&&nets[s.net].name.compare(0,3,"GND")&&nets[s.net].name[0]!='+'&&nets[s.net].name.compare(0,5,"XMOS."))fx.insert(s.net);
+  set<int> fx;if(getenv("DONE")){stringstream ds(getenv("DONE"));string w;while(ds>>w)for(auto&kv:nets)if(kv.second.name==w)fx.insert(kv.first);}for(auto&s:fixedCu)if(s.p.size()==2&&nets[s.net].name.compare(0,3,"GND")&&nets[s.net].name[0]!='+'&&nets[s.net].name.compare(0,5,"XMOS."))fx.insert(s.net);
   for(auto&kv:nets){auto&n=kv.second;for(auto&z:zones)if(z.net==kv.first&&(z.layer==9||z.layer==1))n.plane=true;}
   for(auto&kv:nets)if(kv.second.plane)planeOK[kv.first].assign(NC,0);
   for(int y=0;y<NY;y++)for(int x=0;x<NX;x++){double X=X0+x*G,Y=Y0+y*G;for(auto&z:zones){if(z.layer==0){if(nets[z.net].plane&&inside(z.p,X,Y)&&dpoly(z.p,X,Y,false)>0.3)planeOK[z.net][y*NX+x]=2;continue;}

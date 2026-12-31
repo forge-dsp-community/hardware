@@ -37,7 +37,7 @@ Micro-USB (X105) ─────────────────────
   microSD-Halters (Abstand zu X102 nur etwa 0,5 mm), ist die Trennung überbrückt. Auch der Metallrahmen des Tasters liegt nur Zehntelmillimeter neben X105, er ist selbst
   nirgends angeschlossen. Ein Streifen Kapton dazwischen beugt vor.
 - **Versorgung:** Hub, XMOS und CP2102N laufen aus dem VBUS: IC109 nimmt X102, wenn dort Spannung anliegt, sonst X105, und sperrt den Weg zurück.
-  IC118 macht daraus 3,3 V. Die 3V3 des Mainboards versorgt nur noch microSD, Taktwahl und eine Seite der Isolatoren.
+  IC118 macht daraus 3,3 V, IC110 daraus 1,0 V für den Kern des XMOS. Beide Wandler arbeiten auch bei kleiner Last mit fester Frequenz (2,4 MHz), weit über dem Hörbereich. Die 3V3 des Mainboards versorgt nur noch microSD, Taktwahl und eine Seite der Isolatoren.
 - **Forge ausgeschaltet:** IC119 hält XMOS und CP2102N im Reset, solange das Mainboard keine 3V3 hat. Am PC bleibt dann nur der Hub sichtbar. In das
   ausgeschaltete Mainboard kann nichts zurückspeisen. Das Original (V4.0i) lässt den XMOS aus demselben Grund auf die 3V3 des Mainboards warten.
 - **Flash des XMOS vom Mainboard aus:** nur ohne Host an X102, ohne microSD-Karte und mit USB-Versorgung an X105.
@@ -55,20 +55,40 @@ Micro-USB (X105) ─────────────────────
   **Impedanzkontrolle mitbestellen**, die Werte sind nicht vom Fertiger bestätigt.
 - **DRC:** Gemeldet werden 8 Überlappungen der Bauteilhöfe rund um X102, X103, X105 und SW101, die wie im Original eng beieinander liegen.
 
+## Bauteilwahl
+
+Stand 31.12.2026. Abgekündigte, auslaufende und knappe Teile sind durch aktuelle ersetzt:
+
+| Teil | bisher | jetzt | Grund |
+|---|---|---|---|
+| IC102 Flash | IS25LQ016B | IS25LP016D-JNLE | abgekündigt. Gleiche Anschlüsse, von XMOS für den Start freigegeben, gleiche Herstellerkennung 9Dh, die die Forge-Firmware prüft |
+| IC111 Reset des XMOS | ADM1085 | TPS3808G01DBVR | letzte Bestellung beim Hersteller am 29.7.2027. Reset unter 0,89 V Kernspannung, rund 13 ms Verzögerung |
+| IC110, IC118 Wandler | LM3674 | TPS62A01ADRLR | 1 A statt 0,6 A, feste Frequenz auch bei kleiner Last, deutlich besser lieferbar. Dazu 1 µH und 22 µF statt 2,2 µH und 10 µF, drei Kondensatoren entfallen |
+| L101 USB-Drossel | ACM2012-900-2P | DLW21SN900SQ2L | vom Hersteller nicht mehr für neue Entwicklungen empfohlen. Gleiche Lötflächen, 90 Ω |
+| P1 Ferrit am VBUS | BLM21BB050SN1 (5 Ω) | BLM21PG221SN1D (220 Ω) | filtert Störungen des Hosts deutlich besser |
+| Q101, Y101 | ohne Typ | OT322524MJBA4SL, X322524MOB4SI | beide −40 bis 85 °C |
+
+Bewusst geblieben sind der XU208 (ein Wechsel auf die neuere XU316 braucht andere Firmware und ein neues Layout) und die Isolatoren ISO77xx. Für IC103 und IC117 gibt es
+mit ISO6041H/ISO6042H neuere Typen auf denselben Lötflächen, für IC104 (sechs Kanäle) nicht in dieser Größe. Der ISO7742 (IC117) war am 31.12.2026
+weder bei LCSC noch bei DigiKey lagernd. Anschlussgleich sind ISO6042HDBQR, ISO6442DBQR und CA-IS3742HB. Typen mit Ruhepegel Low (Endung F oder L) passen dort nicht.
+
 ## Erzeugen
 
 Schaltplan und Platine entstehen aus Python-Skripten, Änderungen also dort machen und nicht in KiCad. In diesem Ordner, mit KiCad 10:
 
 - `tools/build.sh` baut alles neu, mit dem gespeicherten Router-Ergebnis, und prüft es mit ERC und DRC.
-- `ROUTE="12 15" tools/build.sh` routet neu (braucht `g++`, rund 1 min). Die Zahlen sind die Startwerte für Mainboard- und USB-Seite. Nicht jeder
-  findet eine vollständige Lösung, nach einer Änderung mehrere probieren. Das gespeicherte Ergebnis ist an CP2102N und IC119 von Hand nachgebessert.
+- Nach einer kleinen Änderung nur das Betroffene neu verlegen: `tools/router/keep.py` behält das übrige Kupfer, der Router braucht dann wenige Sekunden. Der Ablauf
+  steht am Anfang der Datei. So sind die Wandler und der Reset-Baustein entstanden.
+- `ROUTE="12 1" tools/build.sh` routet alles neu (braucht `g++`, rund 1 min). Die Zahlen sind die Startwerte für Mainboard- und USB-Seite. Nicht jeder
+  findet eine vollständige Lösung: Mit den jetzigen Bauteilen blieb auf der USB-Seite bei den Startwerten 1 bis 12 immer mindestens eine Verbindung offen.
+  Das gespeicherte Ergebnis ist an CP2102N und IC119 von Hand nachgebessert.
 
 | Datei in `tools/` | Inhalt |
 |---|---|
 | `parts.py` | Schaltung: Bauteile, Netze, Footprints |
 | `placement.py` | Positionen, Kupferflächen, Bereiche der beiden getrennten Seiten |
 | `gen_sch.py`, `gen_pcb.py` | erzeugen Schaltplan und Platine |
-| `route_fixed.py` | von Hand gelegte Leitungen: USB-Paare, Quarz und Versorgung am Hub |
+| `route_fixed.py` | von Hand gelegte Leitungen: USB-Paare, Quarz und Versorgung am Hub, Eingang von IC110 |
 | `router/` | Raster-Router (0,05 mm) für alle übrigen Netze, `result.txt` ist das geprüfte Ergebnis. Neu routen ergibt eine andere Lösung |
 | `render.sh` | Bilder in `images/`, gleicher Blickwinkel wie bei den anderen Platinen |
 | `models3d.py` | vereinfachte 3D-Körper für `3d/` (braucht `cadquery`) |

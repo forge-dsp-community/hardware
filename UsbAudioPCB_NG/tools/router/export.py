@@ -2,7 +2,7 @@
 import sys, pcbnew as K
 b = K.LoadBoard(sys.argv[1]); T = lambda v: K.ToMM(v) - 100
 L = {K.F_Cu: 0, K.In2_Cu: 1, K.B_Cu: 2}
-WIDTH = {'XMOS.SW': .5, 'V33U.SW': .5, 'VBUS.SYS': .3, 'XMOS.5V0': .3, 'AUD.VBUS': .3, 'COM.VBUS': .3, 'USB.SHIELD': .4, 'XMOS.PLL.VDD': .3, 'GND': .3, 'GNDU': .3, '+3V3': .3, '+3V3U': .3, 'XMOS.1V0': .3}
+WIDTH = {'XMOS.SW': .3, 'V33U.SW': .3, 'VBUS.SYS': .3, 'XMOS.5V0': .3, 'AUD.VBUS': .3, 'COM.VBUS': .3, 'USB.SHIELD': .4, 'XMOS.PLL.VDD': .3, 'GND': .3, 'GNDU': .3, '+3V3': .3, '+3V3U': .3, 'XMOS.1V0': .3}
 out = []; ids = {}
 def nid(n):
     if not n: return -1
