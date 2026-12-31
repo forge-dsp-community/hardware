@@ -38,7 +38,7 @@ Umriss, Bauteilplätze, Leiterbahnführung, Netze und Werte stammen aus den Orig
 
 Anders als im Original oder leicht zu übersehen:
 
-- **Werksdrähte:** Die Drähte, mit denen das Originalgerät ab Werk nachgebessert ist, sind hier Leiterbahnen ([unten](#werksdrähte)). Nur dort weicht das Kupfer bewusst vom Original ab.
+- **Werksdrähte:** Die Drähte, mit denen das Originalgerät ab Werk nachgebessert ist, sind hier Leiterbahnen ([unten](#werksdrähte)). Dort und bei den [Dioden des Schaltreglers](#dioden-und-snubber-am-schaltregler) weicht das Kupfer bewusst vom Original ab.
 - **Doppelplätze:** Wo das Original dieselbe Brücke in zwei Bauformen übereinander vorsieht (A/B), hat der Nachbau einen Platz.
 - **C-OZ-3** steht im Original-Schaltplan, hat auf der Originalplatine aber keinen Platz und fehlt deshalb auch hier.
 - **SCLKIN von DSP 1** ist auf der Originalplatine nicht angeschlossen, der Nachbau folgt dem Kupfer.
@@ -58,11 +58,22 @@ Bestimmt anhand von Fotos zweier Geräte, mit den Originalbildern zur Deckung ge
 | Bügel am Stromeingang | zusätzliche Diode in Reihe mit P-NT-6 | **D-NT-6** auf dem Platz von P-NT-6 |
 | braun, Unterseite | GND mit dem Gehäuse | bleibt ein Draht: Lötfläche **W3** (Gehäusemasse) |
 
-**D-NT-6:** Typ und Aufdruck sind nicht bekannt. Lage in Reihe und Stromrichtung sprechen für einen Verpolschutz, die Richtung ergibt sich daraus. Angenommen ist eine MBRA340 (Schottky, 3 A, 40 V). Das zweite Bauteil auf diesem Platz (schwarz, 1210, ohne Aufdruck) entfällt.
+**D-NT-6:** Typ und Aufdruck sind nicht bekannt. Lage in Reihe und Stromrichtung sprechen für einen Verpolschutz, die Richtung ergibt sich daraus. Angenommen ist eine MBRA340 (Schottky, 3 A, 40 V), derselbe Typ wie D1 und D2. Das zweite Bauteil auf diesem Platz (schwarz, 1210, ohne Aufdruck) entfällt.
 
 Der Draht von der Cinch-Buchse zu den Elkos auf der Oberseite ist eine nachgerüstete Audiomasse und gehört nicht zum Original.
 
-Die Dämpfungsglieder des Schaltreglers (3,3 Ω und Kondensator) sind im Gerät direkt an D1 und D2 gelötet, die Plätze R4, C2, R6 und C4 sind dort leer. Der Nachbau nutzt diese Plätze, elektrisch ist das dieselbe Verbindung.
+### Dioden und Snubber am Schaltregler
+
+Im Original haben D1 und D2 Lötflächen für die Bauform SMC. Bestückt ist ab Werk die kleinere MBRA340 (SMA, Aufdruck A34), daneben auf freigekratztem Kupfer und mit je einem Kondensator und einem Widerstand 3,3 Ω in Reihe parallel zur Diode (RC-Snubber gegen Schaltspitzen). Im Nachbau hat beides eigene Lötflächen an derselben Stelle:
+
+| Zweig | Diode | Snubber | Leer, wie im Gerät |
+|---|---|---|---|
+| 7,5 V | D2 | C4A, R6A | C4, R6 |
+| 3,3 V | D1 | C2A, R4A | C2, R4 |
+
+- **Kondensator:** Er trägt keinen Aufdruck. Der Nachbau nimmt 1 nF / 50 V C0G, den Wert der Plätze C2 und C4 im Original-Schaltplan. Dass im Gerät derselbe Wert sitzt, ist eine Annahme. Das Datenblatt des TPS54283 empfiehlt 330 pF bis 1 nF.
+- **Verlustleistung am Widerstand:** C · U² · f, bei 1 nF und 300 kHz sind das 62 mW bei 14,4 V und 77 mW bei 16 V. Bauform 0805 verträgt 125 mW.
+- **Durchkontaktierungen** zu den Drosseln L-NT-4 und L-NT-5: Statt sechs großer unter der Diode sind es je Zweig fünf mit 0,4 mm Bohrung daneben, damit beim maschinellen Löten kein Zinn abfließt.
 
 ### Bestückung
 
@@ -122,7 +133,7 @@ Nie 1–3 und 3–5 gleichzeitig brücken, das verbindet 3,3 V mit Masse. Für d
 | ERC | keine Meldung |
 | DRC mit Schaltplanabgleich | keine offenen Verbindungen, keine Abstandsfehler. 35 Meldungen, die alle aus dem Original stammen (unten) |
 | Bauteillage | Umrisse, Drehung und Polung auf beiden Seiten gegen den Bestückungsdruck des Originals und Fotos zweier Geräte verglichen |
-| Netze | jedes Pad liegt auf dem Originalkupfer, die Netze lassen sich bis auf die [Werksdrähte](#werksdrähte) 1:1 zuordnen |
+| Netze | jedes Pad liegt auf dem Originalkupfer, die Netze lassen sich bis auf die [Werksdrähte](#werksdrähte) und die [Snubber](#dioden-und-snubber-am-schaltregler) 1:1 zuordnen |
 | Kupfer | 98 / 99 / 99 / 99 % des Originalkupfers gedeckt (F / In1 / In2 / B) |
 
 Die 35 DRC-Meldungen:

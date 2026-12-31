@@ -14,6 +14,11 @@ def pads(p):
         a, b = tr(q['x'], q['y'], r, p['side'] == 'B'); w, h = q['w'], q['h']
         yield q, round(x + a, 4), round(y + b, 4), w, h, r + q.get('a', 0)
 def side(p): return 'B.Cu' if p['side'] == 'B' else 'F.Cu'
+def original(parts):
+    """Teile, wie sie auf der Originalplatine liegen: ohne die mit eigenem Platz (neu=(x, y, Drehung) in mm), Netze mit orig={Pad: Netz} auf dem alten Stand"""
+    for p in parts:
+        if 'neu' in p: p['at'] = p['neu']
+    return [dict(p, nets={**p['nets'], **p.get('orig', {})}) for p in parts if 'neu' not in p]
 def solve(rek, parts, crosses=None, classes=None, verbose=True, skip=(), tol=.2, extra=(), near=None):
     M, I = {}, {}; bad = []
     def put(M, I, n, l, why=''):

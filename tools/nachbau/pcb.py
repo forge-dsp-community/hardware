@@ -30,7 +30,7 @@ for ring in B.OUTLINE:
         else: seg(at, q); at = q
 SH = json.load(open(D + '/tools/.sheets.json')); FP = {}; NCN = getattr(B, 'NCNAME', {}); UN = {}
 for p in B.PARTS:
-    p['at'] = J['pos'][p['ref']]; p['sheet'] = SH[p['ref']][0]; fp = pn.FootprintLoad(D + '/' + LIB + '.pretty', p['fp']); fp.SetFPID(pn.LIB_ID(LIB, p['fp'])); x, y, r = p['at']
+    p['at'] = p.get('neu') or J['pos'][p['ref']]; p['sheet'] = SH[p['ref']][0]; fp = pn.FootprintLoad(D + '/' + LIB + '.pretty', p['fp']); fp.SetFPID(pn.LIB_ID(LIB, p['fp'])); x, y, r = p['at']
     b.Add(fp); fp.SetPosition(P(x, y))
     if p['side'] == 'B': fp.Flip(P(x, y), pn.FLIP_DIRECTION_TOP_BOTTOM)
     fp.SetOrientationDegrees(r); fp.SetReference(p['ref']); fp.SetValue(p['value']); fp.SetPath(pn.KIID_PATH(''.join('/' + uid(q) for q in ([p['sheet']] if p.get('sheet') else []) + ['sym' + p['ref']])))

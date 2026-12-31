@@ -22,11 +22,12 @@ SIZE = mm(2008, 1511)
 # ---- Gehäuse
 F('L-SRR1260', two(10.0, 3.3, 5.7), (12.5, 12.5), 'Inductor_SMD.3dshapes/L_Bourns_SRR1260.step', 'Speicherdrossel Bourns SRR1260', silk='corners')
 F('R1210', two(2.8, 1.65, 2.7), (3.2, 2.6), 'Resistor_SMD.3dshapes/R_1210_3225Metric.step', 'Widerstand oder Ferrit 1210')
-F('R1206', two(2.8, 1.65, 1.8), (3.2, 1.6), 'Resistor_SMD.3dshapes/R_1206_3216Metric.step', 'Widerstand, Kondensator oder Sicherung 1206')
+F('R1206', two(2.8, 1.65, 1.8), (3.2, 1.6), 'Resistor_SMD.3dshapes/R_1206_3216Metric.step', 'Widerstand 1206')
+F('C1206', two(2.8, 1.65, 1.8), (3.2, 1.6), 'Capacitor_SMD.3dshapes/C_1206_3216Metric.step', 'Kondensator 1206')
+F('F1206', two(2.8, 1.65, 1.8), (3.2, 1.6), 'Resistor_SMD.3dshapes/R_1206_3216Metric.step', 'Sicherung 1206')
 F('D-SMB', two(4.3, 2.2, 2.6), (4.6, 3.6), 'Diode_SMD.3dshapes/D_SMB.step', 'Diode SMB, Pad 1 = Kathode', 'bar')
 F('R2512', two(5.6, 1.95, 3.3), (6.3, 3.2), 'Resistor_SMD.3dshapes/R_2512_6332Metric.step', 'Widerstand 2512')
 F('D-SMA', two(4.1, 2.1, 2.2), (4.4, 2.7), 'Diode_SMD.3dshapes/D_SMA.step', 'Diode SMA, Pad 1 = Kathode', 'bar')
-F('D-SMC', two(7.4, 3.0, 4.0), (6.9, 5.9), 'Diode_SMD.3dshapes/D_SMA.step', 'Diode, Pads für SMC und SMA, Pad 1 = Kathode', 'bar', cy=0)
 F('LED0805', two(2.03, 1.15, 1.15), (2.0, 1.25), 'LED_SMD.3dshapes/LED_0805_2012Metric.step', 'LED 0805, Pad 1 = Kathode', 'bar')
 for q in ('gruen', 'gelb', 'rot'): F('LED-3MM-' + q, [pad(1, -1.27, 0, 1.6, 1.6, 'tht', .8, 'rect'), pad(2, 1.27, 0, 1.6, 1.6, 'tht', .8, 'circle')], (3.8, 3.8), '${KIPRJMOD}/forge_board.3dshapes/LED-3mm-%s.wrl' % q, 'LED 3 mm, Pad 1 = Kathode', attr='tht', extra=circ('F.SilkS', 0, 0, 2.25))
 for d, p, w, a in ((14, 5.08, 2.6, ''), (10, 5.08, 2.6, ''), (10, 5.08, 2.6, '-P'), (8, 3.5, 1.7, ''), (6.3, 2.54, 1.55, '-P')):   # -P: Polymer, blanker Becher
@@ -101,7 +102,7 @@ F('GEHAEUSEMASSE', [pad(1, 0, 0, 7.4, 7.7, shape='rect')], None, desc='Lötfläc
 NOREF = ('AUFLAGE', 'RAND-1', 'RAND-2', 'LOCH-3.2')
 # ---- Bauteile
 PARTS = []; NEAR = {}
-F_ = {'ELKO-14': 'CP', 'ELKO-10': 'CP', 'ELKO-8': 'CP', 'ELKO-10-P': 'CP', 'ELKO-6.3-P': 'CP', 'LED0805': 'LED', 'LED-3MM-gruen': 'LED', 'LED-3MM-gelb': 'LED', 'LED-3MM-rot': 'LED', 'D-SMA': 'DS', 'D-SMB': 'DS', 'D-SMC': 'DS', 'L-SRR1260': 'L', 'SJ2': 'SJ2', 'SJ2-zu': 'SJ2'}
+F_ = {'ELKO-14': 'CP', 'ELKO-10': 'CP', 'ELKO-8': 'CP', 'ELKO-10-P': 'CP', 'ELKO-6.3-P': 'CP', 'LED0805': 'LED', 'LED-3MM-gruen': 'LED', 'LED-3MM-gelb': 'LED', 'LED-3MM-rot': 'LED', 'D-SMA': 'DS', 'D-SMB': 'DS', 'L-SRR1260': 'L', 'SJ2': 'SJ2', 'SJ2-zu': 'SJ2'}
 def P(ref, value, fp, nets, mpn='', at=None, side='F', near=None, **k):
     PARTS.append(dict(ref=ref, value=value, fp=fp, side=side, nets={str(i + 1): n for i, n in enumerate(nets)} if not isinstance(nets, dict) else nets, mpn=mpn, at=at, sym=F_.get(fp) or ('L' if ref == 'L101' else 'SI' if ref[:2] == 'F-' else 'FB' if 'Ferrit' in value or '600R' in value else 'C' if ref[0] == 'C' and ref != 'CR-OZ-2' else 'R'), **k))
     if near: NEAR[ref] = near
@@ -142,7 +143,7 @@ Cs('C118', '10nF', 'DSP.VRPLL', 'DSP.AVSS'); Fb('P-DSP-1', 'DSP.AVSS', 'GND'); C
 for r, v in (('C115', '100nF'), ('C116', '10uF'), ('C121', '10uF'), ('C122', '100nF')): Cs(r, v, '3V3', near='IC102')
 Cs('C123', '100nF', '3V3', near='IC103'); Rs('R121', '10K', '3V3', 'DSP.SCL2'); Rs('R122', '10K', '3V3', 'DSP.SDA2'); Rs('R119', '3R3', 'I2C.1.SCL', 'DSP.SCL2'); Rs('R120', '3R3', 'I2C.1.SDA', 'DSP.SDA2')
 P('Q-OZ-1', '24,576 MHz', 'OSZI-5032', ['OZ1.VCC', 'GND', 'OZ1.FO', 'OZ1.VCC'], 'ASF1-24.576MHZ-N-K-S', at(990, 874)); Cs('C-OZ-1', '10nF', 'OZ1.VCC'); Fb('P-DSP-2', 'OZ1.VCC', '3V3'); Rs('CR-OZ-2', '0R0', 'OZ1.FO', 'DSP.MCLK.IN')
-P('X-MCLK', 'Taktplatine', 'SCHLITZ-MCLK', ['3V3', 'GND', 'GND', None, 'CLK.2', 'GND', 'I2C.1.SDA', 'I2C.1.SCL', 'GND', 'GND', '7V5'], '', at(918.5, 942, 0), nobom=True)
+P('X-MCLK', 'Taktplatine', 'SCHLITZ-MCLK', ['3V3', 'GND', 'GND', None, 'CLK.2', 'GND', 'I2C.1.SDA', 'I2C.1.SCL', 'GND', 'GND', '7V5'], '', at(918.5, 942, 0), nobom=True, orig={'11': '7V5.MCLK'})
 P('RN3', '4x47R', 'RN-4x1206', ['DSP.1.IN.1', 'DSP.1.IN.2', 'DSP.1.IN.3', 'DSP.1.IN.4', 'CT7302.1.SDATA', 'AD.3', 'AD.2', 'AD.1'], '743C083470JP', at(1222, 796.5, 90))
 for i, y in ((1, 720), (2, 738), (3, 756)): P('SJ-AD%d' % i, 'AD', 'SJ3-23', ('CT7302.2.SDATA', 'AD.%d' % i, 'AD.OUT.%d' % i), at=at(1226, y, 0), nobom=True)
 P('SJ-PLL', '24,576 MHz', 'SJ3-23', ('GND', 'DSP.PLL0', '3V3'), at=at(1132, 911.5, 0), side='B', nobom=True); P('SJ-CLK', 'offen', 'SJ2', ('CLK.2', 'OZ1.FO'), at=at(979.5, 925, 0), nobom=True)
@@ -209,12 +210,12 @@ for r, ns in (('DC-NT-1A', (4, 10, 12, 13, 15, 21, 24)), ('DC-NT-1B', (5,)), ('D
 P('IC-NT-3', 'LT1963A', 'TO-220-5', ['V+.IN', 'V+.IN', 'AGND', '+12V', 'V+.ADJ'], 'LT1963AET', at(928.5, 1157, 180), side='B'); P('IC-NT-4', 'LT3015', 'TO-220-5', ['V-.IN', 'AGND', 'V-.IN', 'V-.ADJ', '-12V'], 'LT3015ET', at(1159.5, 1157, 180), side='B')
 P('R2', '10K', 'TRIM-SMD', ['+12V', 'V+.ADJ', 'AGND'], '3269W-1-103GLF', at(929, 1273, 0)); P('R1', '10K', 'TRIM-SMD', ['-12V', 'V-.ADJ', 'AGND'], '3269W-1-103GLF', at(1160, 1273, 0))
 P('SW102', 'TL2201', 'TL2201', ['AGND', 'GND', None, 'AGND', 'GND', None], 'TL2201EEZA', at(1038.5, 1311.5, 0), dnp=True)
-P('F-NT-1', '3A', 'R1206', ('+14V', 'VIN2'), ''); P('D-NT-1', 'RS1A', 'D-SMA', ('VIN2', 'GND'), 'RS1A'); P('D-NT-6', 'MBRA340', 'D-SMA', ('VIN3', 'VIN2'), 'MBRA340T3G', at(172, 300, 90))
+P('F-NT-1', '3A', 'F1206', ('+14V', 'VIN2'), ''); P('D-NT-1', 'RS1A', 'D-SMA', ('VIN2', 'GND'), 'RS1A'); P('D-NT-6', 'MBRA340', 'D-SMA', ('VIN3', 'VIN2'), 'MBRA340T3G', at(172, 300, 90))
 P('L-NT-1', '47uH', 'L-SRR1260', ('VIN3', 'VIN4'), 'SRR1260-470M', at(277, 277, 0), side='B'); P('C-NT-1', '1500uF/25V', 'ELKO-14', ('VSW', 'GND'), '', at(285.5, 379))
 Rs('R-NT-1', '4K7', 'NT4.G', 'VIN4', at=at(425, 365, 270)); Rs('R-NT-2', '220R', 'NT4.G', 'NT1.C')
 Rs('R-NT-3', '10K', 'NT.EIN', 'NT1.B'); Cs('C-NT-2', '1uF', 'NT1.B', near='D-NT-3'); Rs('R-NT-23', '4K7', 'NT1.B', 'GND', near='T-NT-1'); Rs('R-NT-13', '10K', 'CPU.PWR.CTRL.OFF', 'GND', at=at(326, 228))
 Rs('R-NT-24', '10K', 'NT.EXT', 'NT5.B'); Rs('R-NT-25', '4K7', 'NT5.B', 'GND'); Rs('R-NT-26', '560R', 'NT5.C', 'NT.PWR.CTRL.K')
-Rs('R-NT-7', '4K7', 'NT3.G', 'VSW', at=at(274, 276.5)); Rs('R-NT-8', '220R', 'NT3.G', 'NT2.C'); P('F-NT-2', '100mA PTC', 'R1206', ('NT3.D', 'PWR.OUT'), ''); Rs('R-NT-9', '4K7', 'CPU.PWR.CTRL.OUT', 'NT2.B', at=at(569, 624)); Rs('R-NT-10', '100K', 'NT2.B', 'GND')
+Rs('R-NT-7', '4K7', 'NT3.G', 'VSW', at=at(274, 276.5)); Rs('R-NT-8', '220R', 'NT3.G', 'NT2.C'); P('F-NT-2', '100mA PTC', 'F1206', ('NT3.D', 'PWR.OUT'), ''); Rs('R-NT-9', '4K7', 'CPU.PWR.CTRL.OUT', 'NT2.B', at=at(569, 624)); Rs('R-NT-10', '100K', 'NT2.B', 'GND')
 P('L-NT-2', '330uH', 'L-SRR1260', ('VSW', 'NT.VF'), 'SRR1260-331M', at(283, 990), side='B'); R4('P-NT-5A', '0R0', 'NT.VF', 'DC.VIN')
 for r, a, b, y in (('P-NT-1', 'NT.V+', 'V+.RAW', 1177), ('P-NT-2', 'NT.0V', 'AGND', 1235), ('P-NT-3', 'NT.V-', 'V-.RAW', 1294)): R4(r, '0R0', a, b, 569, y)
 P('C-NT-13', '330uF/25V', 'ELKO-10', ('V+.RAW', 'AGND'), '', at(671, 1179, 270)); P('C-NT-15', '330uF/25V', 'ELKO-10', ('AGND', 'V-.RAW'), '', at(671, 1311, 270))
@@ -225,17 +226,18 @@ Cs('C-NT-20', '100nF', '+12V', 'AGND', near='IC-NT-3'); Cs('C-NT-22', '100nF', '
 P('LED-NT-4', 'grün', 'LED0805', ('LNT4.K', '+12V'), ''); Rs('R-NT-15', '2K0', 'LNT4.K', 'AGND'); P('LED-NT-5', 'grün', 'LED0805', ('LNT5.K', 'AGND'), ''); Rs('R-NT-16', '2K0', 'LNT5.K', '-12V')
 P('C-NT-24', '10uF', 'R1210', ('AGND', 'GND'), '', at(1247.5, 1107.5))
 Cs('C3', '82nF', 'U11.B1', 'U11.BC1'); Rs('R5', '10R', 'U11.BC1', 'SW1'); Cs('C1', '82nF', 'U11.B2', 'U11.BC2'); Rs('R3', '10R', 'U11.BC2', 'SW2'); Cs('C5', '4,7uF', 'U11.BP', at=at(292, 573))
-for r in ('C12', 'C13'): P(r, '10uF/50V', 'R1206', ('VSW', 'GND'), '')
-P('D2', 'MBRA340', 'D-SMC', ('SW1', 'GND'), 'MBRA340T3G', at(265, 690, 0)); P('D1', 'MBRA340', 'D-SMC', ('SW2', 'GND'), 'MBRA340T3G', at(265, 504, 0))
-Cs('C4', '1nF', 'SW1', 'U11.S1'); Rs('R6', '3R3', 'U11.S1', 'GND'); Cs('C2', '1nF', 'SW2', 'U11.S2'); Rs('R4', '3R3', 'U11.S2', 'GND')
+for r in ('C12', 'C13'): P(r, '10uF/50V', 'C1206', ('VSW', 'GND'), '')
+P('D2', 'MBRA340', 'D-SMA', ('SW1', 'GND'), 'MBRA340T3G', neu=(14.25, 48.95, 0)); P('D1', 'MBRA340', 'D-SMA', ('SW2', 'GND'), 'MBRA340T3G', neu=(14.25, 34.95, 0))        # im Gerät neben den SMC-Pads des Originals
+Cs('C4', 'frei', 'SW1', 'U11.S1', dnp=True); Rs('R6', 'frei', 'U11.S1', 'GND', dnp=True); Cs('C2', 'frei', 'SW2', 'U11.S2', dnp=True); Rs('R4', 'frei', 'U11.S2', 'GND', dnp=True)
+Cs('C4A', '1nF', 'SW1', 'U11.S1A', neu=(12.85, 51.25, 0)); Rs('R6A', '3R3', 'U11.S1A', 'GND', neu=(16.2, 51.25, 0)); Cs('C2A', '1nF', 'SW2', 'U11.S2A', neu=(12.85, 32.65, 0)); Rs('R4A', '3R3', 'U11.S2A', 'GND', neu=(16.2, 32.65, 0))        # Snubber dicht an der Diode, wie im Gerät
 P('L-NT-5', '33uH', 'L-SRR1260', ('SW1', '7V5'), 'SRR1260-330M', at(277, 680, 0), side='B'); P('L-NT-4', '22uH', 'L-SRR1260', ('SW2', '3V3.RAW'), 'SRR1260-220M', at(277, 510, 0), side='B')
 Rs('R12', '20K', '7V5', 'U11.F1', at=at(482, 697)); Rs('R11', '2K37', 'U11.F1', 'GND'); Cs('C7', 'frei', 'U11.F1', 'U11.K1', dnp=True); Rs('R7', 'frei', 'U11.K1', 'GND', dnp=True)
-Rs('R10', '20K', '3V3.RAW', 'U11.F2'); Rs('R9', '6K34', 'U11.F2', 'GND'); Cs('C6', 'frei', 'U11.F2', 'U11.K2', dnp=True); Rs('R8', 'frei', 'U11.K2', 'GND', dnp=True)
+Rs('R10', '20K', '3V3.RAW', 'U11.F2', orig={'1': '3V3'}); Rs('R9', '6K34', 'U11.F2', 'GND'); Cs('C6', 'frei', 'U11.F2', 'U11.K2', dnp=True); Rs('R8', 'frei', 'U11.K2', 'GND', dnp=True)
 P('LED-NT-1', 'grün', 'LED0805', ('LNT1.K', '7V5'), ''); Rs('R-NT-28', '1K0', 'LNT1.K', 'GND'); P('LED-NT-3', 'grün', 'LED0805', ('LNT3.K', '3V3'), ''); Rs('R-NT-17', '270R', 'LNT3.K', 'GND')
-P('D-NT-5', 'MBRS140', 'D-SMB', ('NT.PO', '7V5'), 'MBRS140T3G', at(173, 831)); P('F-CM-1', '500mA PTC', 'R1206', ('NT.PO', 'PWR.ON'), ''); R4('P-NT-5', '0R0', '3V3.RAW', '3V3', 400, 430); R4('P-NT-7', '0R0', '7V5', '5VIN')
-P('C8', 'frei', 'R1206', ('3V3', 'GND'), '', dnp=True); P('C9', 'frei', 'R1206', ('3V3', 'GND'), '', dnp=True); R4('R-NT-5', '100R', '3V3', 'GND', 551, 519); P('C10', '100uF', 'R1206', ('7V5', 'GND'), ''); P('C11', 'frei', 'R1206', ('7V5', 'GND'), '', dnp=True)
+P('D-NT-5', 'MBRS140', 'D-SMB', ('NT.PO', '7V5'), 'MBRS140T3G', at(173, 831)); P('F-CM-1', '500mA PTC', 'F1206', ('NT.PO', 'PWR.ON'), ''); R4('P-NT-5', '0R0', '3V3.RAW', '3V3', 400, 430); R4('P-NT-7', '0R0', '7V5', '5VIN')
+P('C8', 'frei', 'C1206', ('3V3', 'GND'), '', dnp=True); P('C9', 'frei', 'C1206', ('3V3', 'GND'), '', dnp=True); R4('R-NT-5', '100R', '3V3', 'GND', 551, 519); P('C10', '100uF', 'C1206', ('7V5', 'GND'), ''); P('C11', 'frei', 'C1206', ('7V5', 'GND'), '', dnp=True)
 P('C-NT-10', '270uF/16V Polymer', 'ELKO-10-P', ('7V5', 'GND'), '', at(391.5, 655)); P('C-NT-26', '270uF/16V Polymer', 'ELKO-10-P', ('3V3.RAW', 'GND'), '', at(391.5, 520)); P('C-NT-11', '100uF/50V', 'ELKO-8', ('NT.VF', 'GND'), '', at(244, 843)); P('C-NT-4', '470uF/16V Polymer', 'ELKO-10-P', ('5V0', 'GND'), '', at(499, 778))
-P('C-NT-27', '10uF/50V', 'R1206', ('5VIN', 'GND'), ''); P('C-NT-6', '10uF/50V', 'R1206', ('5VIN', 'GND'), ''); Cs('C-NT-7', '100nF', '5VIN'); Cs('C-NT-9', '100nF', '5V0'); P('LED-NT-2', 'grün', 'LED0805', ('LNT2.K', '5V0'), ''); Rs('R-NT-18', '560R', 'LNT2.K', 'GND')
+P('C-NT-27', '10uF/50V', 'C1206', ('5VIN', 'GND'), ''); P('C-NT-6', '10uF/50V', 'C1206', ('5VIN', 'GND'), ''); Cs('C-NT-7', '100nF', '5VIN'); Cs('C-NT-9', '100nF', '5V0'); P('LED-NT-2', 'grün', 'LED0805', ('LNT2.K', '5V0'), ''); Rs('R-NT-18', '560R', 'LNT2.K', 'GND')
 Rs('P-NT-8', '0R0', '3V3', 'ICSP3.IN'); Cs('C-NT-5', '100nF', 'ICSP3.IN'); Cs('C-NT-25', '10uF', 'ICSP3.IN'); Cs('C-NT-3', '10uF', '1V2', near='IC-SP-3'); Cs('C-NT-8', '10uF', '1V2', near='IC-SP-3')
 Rs('R13', '0R0', 'DC.CTRL', 'GND', at=at(455.5, 1160.5, 270), side='B'); Rs('R14', 'frei', '7V5', 'DC.CTRL', at=at(455.5, 1109.5, 270), side='B', dnp=True)
 NEAR.update({'C105': 'IC-DS-3', 'C115': 'IC102', 'C116': 'IC102', 'C121': 'IC102', 'C122': 'IC102', 'C123': 'IC102'})
@@ -244,7 +246,7 @@ for i, y in enumerate((150, 255)): P('H%d' % (i + 1), 'M3', 'M3-GND', ['GND'], '
 P('H3', 'M3', 'LOCH-3.2', {}, '', at(857.5, 312, 0), nobom=True)
 for i, (x, y, n) in enumerate(((1300, 466, 'GND'), (1925, 466, 'AGND'), (1300, 1129, 'AGND'), (1925, 1129, 'AGND'))): P('AL%d' % (i + 1), 'Eckpad', 'AUFLAGE', [n], '', at(x, y, 0), nobom=True)
 for i, (x, y, r, n) in enumerate(((1340, 466, 90, 'GND'), (1300, 507, 0, '3V3'), (1300, 1041, 0, '5V0'), (1300, 1083, 0, 'GND'), (1340, 1129, 90, 'AGND'), (1894, 1129, 0, 'AGND'), (1925, 1089, 0, 'AGND'), (1925, 507, 0, 'AGND'))): P('KR%d' % (i + 1), 'Randkontakt', 'RAND-1' if x == 1894 else 'RAND-2', [n], '', at(x, y, r), nobom=True)
-P('W1', '7V5 MCLK', 'LOETPUNKT', ['7V5'], '', at(941, 1042, 0), nobom=True); P('W2', '7V5', 'LOETPUNKT', ['7V5'], '', at(283, 774, 0), nobom=True); P('W3', 'Gehäusemasse', 'GEHAEUSEMASSE', ['GND'], '', at(331, 1134, 0), side='B', nobom=True)
+P('W1', '7V5 MCLK', 'LOETPUNKT', ['7V5'], '', at(941, 1042, 0), nobom=True, orig={'1': '7V5.MCLK'}); P('W2', '7V5', 'LOETPUNKT', ['7V5'], '', at(283, 774, 0), nobom=True); P('W3', 'Gehäusemasse', 'GEHAEUSEMASSE', ['GND'], '', at(331, 1134, 0), side='B', nobom=True)
 # ---- Abgleich mit dem Original
 EXTRA = [((883, 466.5), (883, 490), 'F'), ((980, 828), (1002.5, 828), 'F')]      # Padpaare, deren Kreuz unter anderem Druck liegt
 for d in (0, 193.3): EXTRA += [((880 + d, y - 10), (880 + d, y + 10), 'F') for y in (541, 580, 619, 658)] + [((x - 10 + d, 514), (x + 10 + d, 514), 'F') for x in (977, 1016)] + [((1026.5 + d, 582), (1046 + d, 582), 'F')]
@@ -263,7 +265,7 @@ def fix(r):
         if math.hypot(v['x'] - 40.005, v['y'] - 43.561) < .1: v['x'] -= .12; v['y'] -= .06
 
 def aenderung(J):
-    """Drähte, mit denen das Original ab Werk nachgebessert ist, als Leiterbahn. Einzige Abweichung vom Originalkupfer"""
+    """Drähte, mit denen das Original ab Werk nachgebessert ist, als Leiterbahn. Dazu die Dioden des Schaltreglers mit Snubber. Sonst keine Abweichung vom Originalkupfer"""
     for k in ('vias', 'tracks', 'zones'):
         for q in J[k]: q['net'] = {'7V5.MCLK': '7V5'}.get(q['net'], q['net'])
     drin = lambda p, x0, y0, x1, y1: mm(x0, y0)[0] <= p[0] <= mm(x1, y1)[0] and mm(x0, y0)[1] <= p[1] <= mm(x1, y1)[1]
@@ -271,6 +273,8 @@ def aenderung(J):
     def zug(net, layer, w, *p):
         for a, b in zip(p, p[1:]): J['tracks'].append(dict(layer=layer, net=net, w=w, a=mm(*a), b=mm(*b)))
     zug('3V3.RAW', 'F.Cu', .254, (471, 492), (432, 492), (405, 465))                                             # Kupferdraht: Rückführung direkt vom Ausgangselko C-NT-26
+    for n, y in (('U11.S1A', 51.25), ('U11.S2A', 32.65)): J['tracks'].append(dict(layer='F.Cu', net=n, w=1.0, a=[13.8, y], b=[15.2, y]))
+    J['vias'] = [q for q in J['vias'] if q['net'] not in ('SW1', 'SW2')] + [dict(x=10.7, y=round(y + .85 * i, 3), dia=.7, drill=.4, net=n) for n, y in (('SW1', 48.15), ('SW2', 32.3)) for i in range(5)]    # neben statt unter den Pads
     zug('7V5', 'B.Cu', .8, (283, 774), (283, 769), (302, 750), (406, 750), (558, 902), (574, 902), (730, 1058), (925, 1058), (941, 1042))    # roter Draht W2-W1
     zug('VSW', 'F.Cu', 1.2, (180, 548), (200, 566), (201, 574))                                                   # Drahtbrücke am Eingang des Schaltreglers
 
@@ -378,8 +382,8 @@ def schematic(d):
     d.box('D-NT-4', 340, 100, 'D3'); V('R-NT-24 R-NT-25', 118, 108); T('T-NT-5', 'NPN', 158, 108); V('R-NT-26', 174, 108); T('T-NT-2', 'NPN', 212, 108); V('R-NT-9 R-NT-10 R-NT-8 R-NT-7', 226, 108); T('T-NT-3', 'PMOS23', 296, 108); V('F-NT-2', 96, 108)
     IC('TPS54283', '1:PVDD1:p 14:PVDD2:p 5:~{EN1}:i 6:~{EN2}:i 9:ILIM2:x 10:SEQ:n 11:BP:x', '2:BOOT1:x 3:SW1:x 7:FB1:i 13:BOOT2:x 12:SW2:x 8:FB2:i 4:GND:p 15:EP:p', 22.86)
     IC('LDO3', '3:IN:p 1:GND:p', '2:OUT:P', 12.7); IC('LDO3b', '2:IN:p 1:GND:p', '3:OUT:P', 12.7)
-    d.frame('Schaltregler 7,5 V und 3,3 V', 14, 144, 402, 284); d.box('U$11', 48, 172, 'TPS54283'); caps('C12 C13', 98, 172); V('C5 R5 C3 D2 C4 R6 L-NT-5', 124, 172, 13.97); V('R12 R11 C7 R7', 224, 172, 13.97); caps('C-NT-10 C10 C11', 290, 172, 13.97); V('LED-NT-1 R-NT-28 D-NT-5 F-CM-1', 336, 172, 15.24); flags(('7V5',), 30, 208)
-    V('R3 C1 D1 C2 R4 L-NT-4', 138, 236, 13.97); V('P-NT-5 R10 R9 C6 R8', 224, 236, 13.97); caps('C-NT-26', 300, 236); caps('C8 C9', 324, 236, 13.97); V('R-NT-5 LED-NT-3 R-NT-17', 352, 236, 15.24)
+    d.frame('Schaltregler 7,5 V und 3,3 V', 14, 144, 402, 284); d.box('U$11', 48, 172, 'TPS54283'); caps('C12 C13', 98, 172); V('C5 R5 C3 D2 C4A R6A L-NT-5 C4 R6', 124, 172, 11.43); V('R12 R11 C7 R7', 224, 172, 13.97); caps('C-NT-10 C10 C11', 290, 172, 13.97); V('LED-NT-1 R-NT-28 D-NT-5 F-CM-1', 336, 172, 15.24); flags(('7V5',), 30, 208)
+    V('R3 C1 D1 C2A R4A L-NT-4 C2 R4', 124, 236, 11.43); V('P-NT-5 R10 R9 C6 R8', 224, 236, 13.97); caps('C-NT-26', 300, 236); caps('C8 C9', 324, 236, 13.97); V('R-NT-5 LED-NT-3 R-NT-17', 352, 236, 15.24)
     # ---- 9
     d.sheet('netzteil_analog', 'Netzteil analog')
     d.frame('5 V für die Bedieneinheit', 14, 14, 206, 74); V('P-NT-7', 30, 44); caps('C-NT-27 C-NT-6 C-NT-7', 52, 44); d.box('IC-NT-2', 106, 40, 'LDO3'); caps('C-NT-9 C-NT-4', 144, 44); V('LED-NT-2 R-NT-18', 176, 44)
