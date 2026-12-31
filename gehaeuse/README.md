@@ -22,7 +22,7 @@ Die Blenden sitzen außen auf den Stirnflächen der beiden Hälften.
 | Stelle | Gezeichnet | Herkunft |
 |---|---|---|
 | Schraubkanäle an den Stirnseiten (je 4) für die Blenden | M3, Kernloch 2,5 mm | M3 am Gerät festgestellt |
-| 2 Löcher neben dem Seitenausschnitt im Deckel | M2, Kernloch 1,6 mm | M2 am Gerät festgestellt. **Offen:** Im Scan sind die Löcher rund 2,1 mm weit offen, das passt eher zum Kernloch von M2,5 |
+| 2 Löcher neben dem Seitenausschnitt im Deckel | M2,5, Kernloch 2,05 mm | Scan: rund 2,1 mm weit offen. Nicht mit einer Schraube am Gerät geprüft |
 | Ecklöcher der Blenden | 3,5 mm, Senkung 5,2 mm | Scan |
 | Löcher zwischen den Cinch-Buchsen | 3,2 bis 3,4 mm, Senkung 5,2 mm | Scan |
 | 4 offene Schlitze in den Flanschen des Unterteils | 6,5 mm breit, 9,3 mm tief, Mitte 25,2 mm von jedem Ende | Scan |
