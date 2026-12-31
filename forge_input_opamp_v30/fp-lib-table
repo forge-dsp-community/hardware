@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "forge_input")(type "KiCad")(uri "${KIPRJMOD}/forge_input.pretty")(options "")(descr "Forge Eingangskarte V3.0 - Nachbau"))
+)
