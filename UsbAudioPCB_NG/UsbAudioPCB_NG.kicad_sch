@@ -17370,7 +17370,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7µF/16V"
+		(property "Value" "4.7µF/16V GRM219R61C475KE15D"
 			(at 584.20 190.19 0)
 			(effects
 				(font
@@ -17577,7 +17577,7 @@
 				)
 			)
 		)
-		(property "Value" "22µF/10V"
+		(property "Value" "22µF/16V GRM219R61C226ME15L"
 			(at 721.36 190.19 0)
 			(effects
 				(font

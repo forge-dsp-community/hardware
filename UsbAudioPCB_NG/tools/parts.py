@@ -370,10 +370,10 @@ part('IC110', 'UA:TPS62A01A', 'TPS62A01ADRLR', 'Package_TO_SOT_SMD:SOT-563', 'C5
      _3=X33,                   # PORT: buck input from +3V3U (was XMOS.5V0 = USB VBUS)
      _4='XMOS.3V3.PG', _1=GNDU, _2='XMOS.SW', _5='XMOS.FB', _6='')
 part('L1', 'Device:L', '1µH LQM2HPN1R0MG0L', 'Inductor_SMD:L_1008_2520Metric', '', 'B', _1='XMOS.SW', _2=X09)
-C('C25', '4.7µF/16V', X33, GNDU, fp=C0805)
+C('C25', '4.7µF/16V GRM219R61C475KE15D', X33, GNDU, fp=C0805)      # C25, C27: at most 1.0 mm high, they sit above the Toslink housings (9.7 mm) of the mainboard
 R('R123', '10K 1%', X09, 'XMOS.FB')      # 0.6 V x (1 + 10/20) = 0.90 V
 R('R124', '20K 1%', 'XMOS.FB', GNDU)
-C('C27', '22µF/10V', X09, GNDU, fp=C0805)
+C('C27', '22µF/16V GRM219R61C226ME15L', X09, GNDU, fp=C0805)
 # PORT: TPS3808 instead of the ADM1085 (last time buy). SENSE = core supply (reset below 0.81 V), delay about 13 ms (C28)
 part('IC111', 'UA:TPS3808G01', 'TPS3808G01DBVR', 'Package_TO_SOT_SMD:SOT-23-6', 'C19653', 'B',
      _6=X33, _5='XMOS.VDD.DIV', _3='XMOS.EN', _4='XMOS.CEXT', _2=GNDU, _1='XMOS.POR')
