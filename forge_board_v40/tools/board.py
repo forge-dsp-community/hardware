@@ -98,6 +98,7 @@ F('RAND-1', [dict(pad(1, 0, 0, 1.4, 1.4, 'tht', .7, 'circle'), cast=1)], None, d
 F('M3-GND', [pad(1, 0, 0, 4.7, 4.7, 'tht', 3.2, 'circle')], None, desc='Befestigung M3, mit Masse verbunden', attr='jp')
 F('LOETPUNKT', [pad(1, 0, 0, 1.7, 1.7, 'tht', 1.1, 'circle')], None, desc='Lötpunkt für einen Draht', attr='jp')
 F('LOCH-3.2', [pad('', 0, 0, 3.2, 3.2, 'npth', 3.2, 'circle')], (6, 6), None, 'Befestigungsloch M3', attr='jp', crtyd=())
+F('MASSEDRAHT', [pad(1, 0, 0, 2.3, 2.3, 'tht', 1.6, 'rect')], None, '${KIPRJMOD}/forge_board.3dshapes/Massedraht.wrl', 'Bohrung für den 1,4 mm dicken Massedraht zur Aufsatzplatine', attr='jp')
 F('GEHAEUSEMASSE', [pad(1, 0, 0, 7.4, 7.7, shape='rect')], None, desc='Lötfläche für den Draht zum Gehäuse', attr='jp')
 NOREF = ('AUFLAGE', 'RAND-1', 'RAND-2', 'LOCH-3.2')
 # ---- Bauteile
@@ -247,6 +248,7 @@ P('H3', 'M3', 'LOCH-3.2', {}, '', at(857.5, 312, 0), nobom=True)
 for i, (x, y, n) in enumerate(((1300, 466, 'GND'), (1925, 466, 'AGND'), (1300, 1129, 'AGND'), (1925, 1129, 'AGND'))): P('AL%d' % (i + 1), 'Eckpad', 'AUFLAGE', [n], '', at(x, y, 0), nobom=True)
 for i, (x, y, r, n) in enumerate(((1340, 466, 90, 'GND'), (1300, 507, 0, '3V3'), (1300, 1041, 0, '5V0'), (1300, 1083, 0, 'GND'), (1340, 1129, 90, 'AGND'), (1894, 1129, 0, 'AGND'), (1925, 1089, 0, 'AGND'), (1925, 507, 0, 'AGND'))): P('KR%d' % (i + 1), 'Randkontakt', 'RAND-1' if x == 1894 else 'RAND-2', [n], '', at(x, y, r), nobom=True)
 P('W1', '7V5 MCLK', 'LOETPUNKT', ['7V5'], '', at(941, 1042, 0), nobom=True, orig={'1': '7V5.MCLK'}); P('W2', '7V5', 'LOETPUNKT', ['7V5'], '', at(283, 774, 0), nobom=True); P('W3', 'Gehäusemasse', 'GEHAEUSEMASSE', ['GND'], '', at(331, 1134, 0), side='B', nobom=True)
+P('W4', 'Masse zur Aufsatzplatine', 'MASSEDRAHT', ['GND'], '', neu=(19.177, 67.352, 0), nobom=True)        # im Original ein Via mit 1,4 mm Bohrung, darin steckt der Draht
 # ---- Abgleich mit dem Original
 EXTRA = [((883, 466.5), (883, 490), 'F'), ((980, 828), (1002.5, 828), 'F')]      # Padpaare, deren Kreuz unter anderem Druck liegt
 for d in (0, 193.3): EXTRA += [((880 + d, y - 10), (880 + d, y + 10), 'F') for y in (541, 580, 619, 658)] + [((x - 10 + d, 514), (x + 10 + d, 514), 'F') for x in (977, 1016)] + [((1026.5 + d, 582), (1046 + d, 582), 'F')]
@@ -256,7 +258,7 @@ REK = dict(arm=3, heal={'In1.Cu': 6, 'In2.Cu': 6}, cut=[('F.Cu', (1235, y - 8), 
            + [('In1.Cu', (844, 542), (844, 591)), ('In1.Cu', (844, 591), (846, 592)), ('In2.Cu', (760, 825), (760, 829)), ('In2.Cu', (1002, 952), (1002, 971)), ('B.Cu', (1038, 577), (1043, 576)), ('B.Cu', (1038, 576), (1042, 576)), ('B.Cu', (1113, 581), (1116, 587)), ('B.Cu', (1116, 587), (1118, 592))])  # im Bild abgerissene Trennlinien
 SILKW = 1.05; ITER = {'F.Cu': 2}; PLANES = ('GND', 'AGND', '3V3'); EDGE = .23
 SOLIDFP = ('TQFP-64',)                                  # Pads, die nur über einen schmalen Steg an der Fläche hängen: voll anbinden
-SOLID = ('X-EXT_AUDIO.1', 'X-EXT_AUDIO.2', 'X-CM-2.3', 'U$8.6', 'IC-CM-1.1', 'IC-CM-2.1', 'C107.1', 'R101.1', 'X-PDI.6', 'SW102.2', 'DC-NT-1A.16', 'DC-NT-1B.6', 'DC-NT-1B.7', 'P-NT-5A.1', 'L-NT-2.2', 'C108.1', 'C109.1', 'C-CM-1.1', 'C-CM-2.1', 'AL1.1', 'X-MCLK.11', 'W1.1', 'C12.1', 'C13.1', 'U$11.1', 'U$11.14', 'D-NT-6.1', 'D-NT-6.2', 'F-NT-1.1', 'F-NT-1.2', 'D-NT-1.1', 'W3.1')
+SOLID = ('W4.1', 'X-EXT_AUDIO.1', 'X-EXT_AUDIO.2', 'X-CM-2.3', 'U$8.6', 'IC-CM-1.1', 'IC-CM-2.1', 'C107.1', 'R101.1', 'X-PDI.6', 'SW102.2', 'DC-NT-1A.16', 'DC-NT-1B.6', 'DC-NT-1B.7', 'P-NT-5A.1', 'L-NT-2.2', 'C108.1', 'C109.1', 'C-CM-1.1', 'C-CM-2.1', 'AL1.1', 'X-MCLK.11', 'W1.1', 'C12.1', 'C13.1', 'U$11.1', 'U$11.14', 'D-NT-6.1', 'D-NT-6.2', 'F-NT-1.1', 'F-NT-1.2', 'D-NT-1.1', 'W3.1')
 TEXTS = [('F', 'FORGE BASE V4.0', 80, 60, 1.6, 40), ('F', 'MARK DUPRAU\nCC BY-NC-SA 4.0\nKiCad-Nachbau', 80, 66, 1.0, 40)]
 def fix(r):
     """Vias: eines ohne jeden Anschluss entfällt, eines rückt von der Lötbrücke SJ-OPT2 ab"""
@@ -274,7 +276,7 @@ def aenderung(J):
         for a, b in zip(p, p[1:]): J['tracks'].append(dict(layer=layer, net=net, w=w, a=mm(*a), b=mm(*b)))
     zug('3V3.RAW', 'F.Cu', .254, (471, 492), (432, 492), (405, 465))                                             # Kupferdraht: Rückführung direkt vom Ausgangselko C-NT-26
     for n, y in (('U11.S1A', 51.25), ('U11.S2A', 32.65)): J['tracks'].append(dict(layer='F.Cu', net=n, w=1.0, a=[13.8, y], b=[15.2, y]))
-    J['vias'] = [q for q in J['vias'] if q['net'] not in ('SW1', 'SW2')] + [dict(x=10.7, y=round(y + .85 * i, 3), dia=.7, drill=.4, net=n) for n, y in (('SW1', 48.15), ('SW2', 32.3)) for i in range(5)]    # neben statt unter den Pads
+    J['vias'] = [q for q in J['vias'] if q['net'] not in ('SW1', 'SW2') and q['drill'] < 1.2] + [dict(x=10.7, y=round(y + .85 * i, 3), dia=.7, drill=.4, net=n) for n, y in (('SW1', 48.15), ('SW2', 32.3)) for i in range(5)]    # neben statt unter den Pads; das Via mit 1,4 mm Bohrung ist jetzt W4
     zug('7V5', 'B.Cu', .8, (283, 774), (283, 769), (302, 750), (406, 750), (558, 902), (574, 902), (730, 1058), (925, 1058), (941, 1042))    # roter Draht W2-W1
     zug('VSW', 'F.Cu', 1.2, (180, 548), (200, 566), (201, 574))                                                   # Drahtbrücke am Eingang des Schaltreglers
 
@@ -309,7 +311,7 @@ def schematic(d):
     d.text('Alle Netze sind blattübergreifende Netznamen. Die Bezeichner sind die des Originals; A/B-Plätze (gleiche Brücke in zwei Bauformen übereinander) sind zu einem Platz zusammengefasst.', 25, 28, 1.6)
     d.frame('Mechanik', 25, 200, 290, 280)
     d.S('BOHR', '(circle (center 0 0) (radius 1.5) (stroke (width 0.2) (type default)) (fill (type none)))', {}, 'H', True); d.S('PAD1', d.rc(-1, -3.2, 1, -1.2), {'1': ('~', 0, 1.27, 'u', PA, 2.54)}, 'H', True)
-    for i, r in enumerate(('H1', 'H2', 'AL1', 'AL2', 'AL3', 'AL4', 'W1', 'W2', 'W3')): q = d.part(r, 36 + 23.0 * i, 230, 'PAD1'); end(by[r]['nets']['1'], *q['1'], 'd')
+    for i, r in enumerate(('H1', 'H2', 'AL1', 'AL2', 'AL3', 'AL4', 'W1', 'W2', 'W3', 'W4')): q = d.part(r, 36 + 23.0 * i, 230, 'PAD1'); end(by[r]['nets']['1'], *q['1'], 'd')
     d.part('H3', 256, 230, 'BOHR'); d.text('W1 und W2: Die 7,5 V für die Taktplatine kommen im Original über einen Draht, hier über eine Leiterbahn auf der Unterseite.\nW3: Lötfläche für den Draht zum Gehäuse (Gehäusemasse).\nAL1 bis AL4: durchkontaktierte Ecken des Ausschnitts zum Anlöten der Wandlerkarte (KR1 bis KR8 auf dem Blatt der DSPs: halbe Bohrungen für ihre Versorgung).', 30, 262, 1.4)
     # ---- 1
     d.sheet('prozessor', 'Prozessor')
