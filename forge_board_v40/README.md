@@ -8,7 +8,7 @@ Hauptplatine des 96ELN mit PCB 4.0: Prozessor, erster DSP, zwei Abtastratenwandl
 |---|---|
 | ![Oberseite](images/forge_board_v40-3d-top.png) | ![Unterseite](images/forge_board_v40-3d-bottom.png) |
 
-Cinch-, RJ45- und Toslink-Buchsen, die Buchse X105, Schalter, Trimmer und DC/DC-Wandler sind in den Bildern vereinfachte Modelle aus `tools/modelle.py`: Lage und Umriss nach dem Original, Höhen geschätzt. Nicht dargestellt sind DC-NT-1A (Alternative zu DC-NT-1B) und die Stiftleisten JP-IN-1 bis 3.
+Cinch-, RJ45- und Toslink-Buchsen, die Buchse X105, Schalter, Trimmer, LEDs, Elkos und DC/DC-Wandler sind in den Bildern vereinfachte Modelle aus `tools/modelle.py`: Lage und Umriss nach dem Original, Höhen geschätzt. Unbestückte Plätze sind leer. Die LEDs sind im Gerät glasklar, hier zeigen sie ihre Leuchtfarbe.
 
 Original: Mark Duprau, `board/V40` („FORGE_BASE_II“) in [forge-dsp/pcbs](https://bitbucket.org/forge-dsp/pcbs), Lizenz CC BY-NC-SA 4.0. Der Nachbau steht unter derselben Lizenz.
 
@@ -34,28 +34,63 @@ Original: Mark Duprau, `board/V40` („FORGE_BASE_II“) in [forge-dsp/pcbs](htt
 
 ## Was ist Original, was ist gewählt?
 
-Umriss, Bauteilplätze, Leiterbahnführung, Netze und Werte stammen aus den Originalbildern und dem Original-Schaltplan. Von uns gewählt sind die Herstellernummern, der Wert der kleinen Ferrite (600 Ω bei 100 MHz), D-NT-5 (MBRS140) und C10 (100 µF).
+Umriss, Bauteilplätze, Leiterbahnführung, Netze und Werte stammen aus den Originalbildern und dem Original-Schaltplan. Von uns gewählt sind die Herstellernummern, der Wert der kleinen Ferrite (600 Ω bei 100 MHz), D-NT-5 (MBRS140), D-NT-6 (MBRA340) und C10 (100 µF).
 
 Anders als im Original oder leicht zu übersehen:
 
-- **Draht für 7,5 V:** Die Versorgung der Taktplatine hat im Original keine Leiterbahn. Ein Draht führt von W2 zu W1. Ohne ihn läuft die Taktplatine nicht.
+- **Werksdrähte:** Die Drähte, mit denen das Originalgerät ab Werk nachgebessert ist, sind hier Leiterbahnen ([unten](#werksdrähte)). Nur dort weicht das Kupfer bewusst vom Original ab.
 - **Doppelplätze:** Wo das Original dieselbe Brücke in zwei Bauformen übereinander vorsieht (A/B), hat der Nachbau einen Platz.
 - **C-OZ-3** steht im Original-Schaltplan, hat auf der Originalplatine aber keinen Platz und fehlt deshalb auch hier.
 - **SCLKIN von DSP 1** ist auf der Originalplatine nicht angeschlossen, der Nachbau folgt dem Kupfer.
 - **R-IN-3, 6, 9, 12, 15, 18** (22 Ω, 2 W) sitzen auf der Unterseite.
-- **IC-NT-3 und IC-NT-4** (±12 V) liegen flach auf der Unterseite.
+- **IC-NT-2** (5 V), **IC-NT-3 und IC-NT-4** (±12 V) liegen flach auf der Unterseite und geben ihre Wärme über Wärmeleitpads ans Gehäuse ab. Bei IC-NT-2 lässt sich das aus den Lötstellen und dem Pad auf den Fotos schließen, das Bauteil selbst ist verdeckt. Die Fahnen führen Spannung und müssen isoliert bleiben.
 - **Nachträgliche Änderungen** des Originals (`TOP_CHANGES`, `BOTTOM_CHANGES`) sind nicht übernommen.
+
+### Werksdrähte
+
+Bestimmt anhand von Fotos zweier Geräte, mit den Originalbildern zur Deckung gebracht.
+
+| Draht im Gerät | Verbindet | Im Nachbau |
+|---|---|---|
+| rot, Unterseite | W2 mit W1: 7,5 V zur Taktplatine | Leiterbahn 0,8 mm auf der Unterseite |
+| dünner Kupferdraht | R10 mit dem Ausgangselko C-NT-26: Rückführung der 3,3 V vor statt hinter P-NT-5 | Leiterbahn, die alte Verbindung hinter P-NT-5 entfällt |
+| Bügel neben C12 | C12 mit den Durchkontaktierungen des Eingangs (VSW) | breite Leiterbahn, Pads ohne Wärmestege |
+| Bügel am Stromeingang | zusätzliche Diode in Reihe mit P-NT-6 | **D-NT-6** auf dem Platz von P-NT-6 |
+| braun, Unterseite | GND mit dem Gehäuse | bleibt ein Draht: Lötfläche **W3** (Gehäusemasse) |
+
+**D-NT-6:** Typ und Aufdruck sind nicht bekannt. Lage in Reihe und Stromrichtung sprechen für einen Verpolschutz, die Richtung ergibt sich daraus. Angenommen ist eine MBRA340 (Schottky, 3 A, 40 V). Das zweite Bauteil auf diesem Platz (schwarz, 1210, ohne Aufdruck) entfällt.
+
+Der Draht von der Cinch-Buchse zu den Elkos auf der Oberseite ist eine nachgerüstete Audiomasse und gehört nicht zum Original.
+
+Die Dämpfungsglieder des Schaltreglers (3,3 Ω und Kondensator) sind im Gerät direkt an D1 und D2 gelötet, die Plätze R4, C2, R6 und C4 sind dort leer. Der Nachbau nutzt diese Plätze, elektrisch ist das dieselbe Verbindung.
 
 ### Bestückung
 
-- DC/DC-Wandler: **entweder** DC-NT-1A **oder** DC-NT-1B, dazu DC-NT-2. Die Plätze von 1A überlappen die anderen beiden.
-- Cinch-Eingänge: X-IN und die abgewinkelten Stiftleisten JP-IN liegen im Original übereinander. Nach den Umrissen passt nur eines von beiden.
+- **DC/DC-Wandler:** Auf DC-NT-1A sitzt ein Mean Well **DCW08A-12** (9–18 V auf ±12 V, ±335 mA). Ein zweites Gerät hat den **DCW05A-12** (±230 mA), er passt auf denselben Platz. DC-NT-1B und DC-NT-2 (SIP-8) bleiben frei. Das Datenblatt des DCW08 nennt höchstens 100 µF Last je Ausgang, im Original-Schaltplan hängen 330 µF daran (C-NT-13, C-NT-15). Der Nachbau folgt dem Original, der Anlauf ist am Aufbau zu prüfen.
+- **SW102** ist im Gerät nicht bestückt. Er würde AGND und GND direkt verbinden, ohne ihn koppelt hier nur C-NT-24.
+- **R1, R2:** stehende Trimmer, Schraube oben (Bourns 3269W, 10 kΩ).
+- **LEDs:** LED103 grün, LED102 gelb, LED101 rot.
+- **Werte nach dem Gerät statt nach dem Original-Schaltplan:**
+
+| Teil | Schaltplan | Gerät und Nachbau |
+|---|---|---|
+| C-NT-10, C-NT-26 | 330 µF / 16 V | 270 µF / 16 V, Polymer |
+| C-NT-4 | 150 µF / 25 V | 470 µF / 16 V, Polymer |
+| C-NT-21, C-NT-23 | 560 µF / 35 V | 470 µF / 16 V, Polymer |
+| C-NT-17, C-NT-19 | 10 µF / 25 V | 56 µF / 25 V, Polymer (Aufdruck SEPF) |
+| L-NT-1 | 68 µH | 47 µH (Aufdruck 470) |
+| IC105 | TLP281-4 | TLP291-4 |
+
+- **Elkos:** Die Polymer-Typen haben einen blanken Aluminiumbecher. C-NT-1 (Nichicon, 1500 µF / 25 V), C-NT-11, C-NT-13 und C-NT-15 sind gewöhnliche Elkos mit schwarzem Mantel.
+- **JP-IN-1 bis 3** sind von der **Unterseite** gesteckt und zeigen zum Rand, X-IN sitzt darüber auf der Oberseite. Auf den Fotos steckt je eine Brücke auf 5–6.
+- **Q-OZ-2** ist leer, der Takt für die CT7302 kommt über das Koaxkabel an MCLK-SPDIF. Q-OZ-1 ist auf den Fotos verdeckt.
 - R14 bleibt frei, R13 hält CTRL auf Masse. Unbestückt sind außerdem C6 bis C9, C11, R7 und R8.
 
 ### Lötbrücken
 
 | Brücke | Ab Werk | Bedeutung |
 |---|---|---|
+| JP1 (sec.spdif) | Stellung I | Optischer Port 2: **I** Eingang, **O** Ausgang, **B** Port 1 durchschleifen (unten) |
 | SJ-PLL | nach 3V3 | PLL-Einstellung von DSP 1 für 24,576 MHz |
 | SJ-CLK | offen | geschlossen kommt der DSP-Takt von der Taktplatine. Dann darf Q-OZ-1 nicht laufen |
 | SJ-AD1–3 | 2-3 | Analogeingänge der Wandlerkarte. 1-2 nimmt statt dessen den zweiten CT7302 |
@@ -63,19 +98,36 @@ Anders als im Original oder leicht zu übersehen:
 | SJ-DS3 | offen | EEPROM-Adresse, geschlossen liegt A0 auf 3V3 |
 | SJ-OPT1–5 | offen | Optionen für die Firmware, geschlossen liegt der Eingang auf Masse |
 
+JP1 ist ein Lötfeld für **Drahtbrücken**, keine Stiftleiste. Die Brücken werden von Hand gesetzt, ohne sie ist Port 2 ohne Funktion. Die Legende O/B/I steht daneben auf der Platine.
+
+| Stellung | Brücken | Modul an Port 2 |
+|---|---|---|
+| **I** (ab Werk) | 2–4, 1–3, 5–7 | Empfänger |
+| **O** | 1–2, 3–5, 7–8 | Sender |
+| **B** | 1–2, 3–5, 6–7 | Sender |
+
+Nie 1–3 und 3–5 gleichzeitig brücken, das verbindet 3,3 V mit Masse. Für den Umbau auf Ausgang sind noch Kondensatoren zu entfernen: [mods/spdif-out](../mods/spdif-out).
+
+### Leisten
+
+- **Buchsenleisten:** X-COM und JP2 (USB-Platine), X-EXT_AUDIO (Aufsatzplatine) und X108. Die Aufsteckplatinen haben die Stifte.
+- **Stiftleisten:** X-PDI (Programmierstecker) und JP-IN-1 bis 3 (abgewinkelt, von unten).
+- **Wannenstecker:** U$8 (2×5, abgewinkelt).
+- **Nicht bestückt:** X-CM-2 (IR).
+
 ## Prüfstand
 
 | Prüfung | Ergebnis |
 |---|---|
 | ERC | keine Meldung |
-| DRC mit Schaltplanabgleich | keine offenen Verbindungen, keine Abstandsfehler. 38 Meldungen, die alle aus dem Original stammen (unten) |
-| Bauteillage | Umrisse, Drehung und Polung auf beiden Seiten gegen den Bestückungsdruck des Originals verglichen |
-| Netze | jedes Pad liegt auf dem Originalkupfer, die Netze lassen sich 1:1 zuordnen |
+| DRC mit Schaltplanabgleich | keine offenen Verbindungen, keine Abstandsfehler. 35 Meldungen, die alle aus dem Original stammen (unten) |
+| Bauteillage | Umrisse, Drehung und Polung auf beiden Seiten gegen den Bestückungsdruck des Originals und Fotos zweier Geräte verglichen |
+| Netze | jedes Pad liegt auf dem Originalkupfer, die Netze lassen sich bis auf die [Werksdrähte](#werksdrähte) 1:1 zuordnen |
 | Kupfer | 98 / 99 / 99 / 99 % des Originalkupfers gedeckt (F / In1 / In2 / B) |
 
-Die 38 DRC-Meldungen:
+Die 35 DRC-Meldungen:
 
-- 33 mal überlappende Belegungsflächen: die wahlweise bestückten DC/DC-Wandler, Widerstände unter stehenden TO-220-Gehäusen, die liegenden Regler auf der Unterseite über den Stiften der Cinch-Buchsen und einige sehr eng stehende Teile
+- 30 mal überlappende Belegungsflächen: die wahlweise bestückten DC/DC-Wandler, Widerstände unter stehenden TO-220-Gehäusen, die liegenden Regler auf der Unterseite über den Stiften der Cinch-Buchsen und einige sehr eng stehende Teile
 - 4 mal freies Kupfer: Streifen am linken und rechten Rand, im Original ohne Verbindung
 - 1 Via ohne Fortsetzung am Ausgang SPDIFO des ersten CT7302
 
@@ -92,8 +144,8 @@ Die Lagendicke und das Kupfergewicht des Originals sind nicht überliefert.
 ## Am Aufbau zu prüfen
 
 1. Unbestückte Platine: Passform im Gehäuse, Buchsen, Steckplätze und Ausschnitt für die Wandlerkarte.
-2. Netzteil zuerst allein bestücken und mit Strombegrenzung einschalten: 7,5 V, 5 V, 3,3 V, 1,2 V. Mit R1 und R2 die −12 V und +12 V einstellen, bevor eine Karte steckt.
-3. Draht W2 nach W1 setzen.
+2. Netzteil zuerst allein bestücken und mit Strombegrenzung einschalten: 7,5 V, 5 V, 3,3 V, 1,2 V. Mit R1 und R2 die Analogspannungen einstellen, bevor eine Karte steckt. Volle ±12 V sind nicht erreichbar: Der Wandler liefert ±12 V, davon gehen der Abfall an 4,7 Ω (R-NT-11, R-NT-12) und am Regler ab. Den Sollwert am Originalgerät messen.
+3. 7,5 V an W1 messen, bevor die Taktplatine steckt. W3 mit dem Gehäuse verbinden.
 4. Prozessor über X-PDI programmieren, dann DSP 1, beide CT7302 und beide EEPROMs am I²C-Bus suchen.
 
 ## Dateien

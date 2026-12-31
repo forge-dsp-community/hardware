@@ -14,5 +14,5 @@
 	(pad "2" thru_hole oval (at -1.905 0) (size 1.6 3.1) (drill 1.1) (layers "*.Cu" "*.Mask"))
 	(pad "3" thru_hole oval (at 1.905 0) (size 1.6 3.1) (drill 1.1) (layers "*.Cu" "*.Mask"))
 	(pad "4" thru_hole oval (at 5.715 0) (size 1.6 3.1) (drill 1.1) (layers "*.Cu" "*.Mask"))
-	(model "${KICAD10_3DMODEL_DIR}/Connector_Phoenix_MC.3dshapes/PhoenixContact_MC_1,5_4-G-3.81_1x04_P3.81mm_Horizontal.step" (offset (xyz 5.715 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 180)))
+	(model "${KIPRJMOD}/forge_board.3dshapes/Stiftwanne-4.wrl" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

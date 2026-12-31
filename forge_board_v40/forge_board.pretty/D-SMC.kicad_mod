@@ -17,5 +17,5 @@
 	(fp_line (start -5.4 -2) (end -5.4 2) (stroke (width 0.15) (type solid)) (layer "F.SilkS"))
 	(pad "1" smd roundrect (at -3.7 0) (size 3 4) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.12))
 	(pad "2" smd roundrect (at 3.7 0) (size 3 4) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.12))
-	(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMC.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+	(model "${KICAD10_3DMODEL_DIR}/Diode_SMD.3dshapes/D_SMA.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

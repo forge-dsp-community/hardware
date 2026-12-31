@@ -4,7 +4,7 @@ M3D = '${KICAD10_3DMODEL_DIR}/'
 FPS = {}
 def pad(num, x, y, w, h, kind='smd', drill=0.0, shape='roundrect', rr=0.12): return dict(num=str(num), x=round(x, 4), y=round(y, 4), w=w, h=h, kind=kind, drill=drill, shape=shape, rr=rr)
 def F(name, pads, body, model=None, desc='', pin1=None, attr='smd', cy=0.05, off=(0, 0, 0), rot=(0, 0, 0), silk='', tie=None, extra='', center=(0, 0), crtyd=None):
-    """silk: '' | 'sides' (Striche über/unter dem Gehäuse) | 'box' | 'corners';  attr: smd | tht | jp (kein Bauteil)"""
+    """silk: '' | 'sides' (Striche über/unter dem Gehäuse) | 'box' | 'corners';  attr: smd | tht | jp, thtjp (kein Bauteil)"""
     FPS[name] = dict(pads=pads, body=body, model=model, desc=desc, pin1=pin1, attr=attr, cy=cy, off=off, rot=rot, silk=silk, tie=tie, extra=extra, center=center, crtyd=crtyd); return name
 def two(p, w, h): return [pad(1, -p / 2, 0, w, h), pad(2, p / 2, 0, w, h)]
 def dual(n, pitch, row, w, h, **k):
@@ -48,7 +48,7 @@ def text(name, f):
     s = .5 if f['body'] and max(f['body']) < 3 else .8
     o = '(footprint "%s"\n\t(version 20250926)\n\t(generator "forge_fps")\n\t(layer "F.Cu")\n\t(descr "%s")\n' % (name, f['desc'])
     o += '\t(property "Reference" "REF**" (at %g %g 0) (layer "F.Fab") (effects (font (size %g %g) (thickness %g))))\n\t(property "Value" "%s" (at 0 %g 0) (layer "F.Fab") (hide yes) (effects (font (size 0.5 0.5) (thickness 0.08))))\n' % (*f['center'], s, s, s * .15, name, y1 + 1)
-    o += '\t%s\n' % {'smd': '(attr smd)', 'tht': '(attr through_hole)', 'jp': '(attr smd exclude_from_pos_files exclude_from_bom)'}[f['attr']]
+    o += '\t%s\n' % {'smd': '(attr smd)', 'tht': '(attr through_hole)', 'thtjp': '(attr through_hole exclude_from_pos_files exclude_from_bom)', 'jp': '(attr smd exclude_from_pos_files exclude_from_bom)'}[f['attr']]
     if f['tie']: o += '\t(net_tie_pad_groups "%s")\n' % f['tie']
     if f['body']:
         cx, cy = f['center']; bx0, by0, bx1, by1 = cx - f['body'][0] / 2, cy - f['body'][1] / 2, cx + f['body'][0] / 2, cy + f['body'][1] / 2; c = f['cy']
