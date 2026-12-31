@@ -2,4 +2,4 @@
 import sys, os, importlib
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), sys.argv[1] + '/tools']
 import board as B; from rek import Rek; import match
-r = Rek(os.environ['FORGE_PCBS'] + '/' + B.SRC, B.PREFIX, B.LAYERS, B.ORG, **getattr(B, 'REK', {})); print(match.solve(r, B.PARTS, **getattr(B, 'SOLVE', {}))[0]); print([(p['ref'], p['at']) for p in B.PARTS])
+r = Rek(os.environ['FORGE_PCBS'] + '/' + B.SRC, B.PREFIX, B.LAYERS, B.ORG, **getattr(B, 'REK', {})); Q = match.original(B.PARTS); print(match.solve(r, Q, **getattr(B, 'SOLVE', {}))[0]); print([(p['ref'], p['at']) for p in Q])

@@ -29,6 +29,9 @@ Einstellungen in `board.py` für schwierige Bilder und große Platinen:
 | `REK = dict(arm=, heal={Lage: px}, cut=[...])` | Größe der Bauteilkreuze, abgerissene Trennlinien automatisch schließen, einzelne Trennlinien von Hand nachziehen |
 | `SOLVE = dict(near=, extra=)` | Teil gehört in die Nähe eines anderen, Padpaare deren Kreuz unter anderem Druck liegt |
 | `cast=1` an einem Pad | halbe Bohrung an der Platinenkante, wird innen angeschlossen |
+| `neu=(x, y, Drehung)` an einem Teil | Platz in mm, den es im Original nicht gibt. Das Teil bleibt bei der Netzprüfung außen vor |
+| `orig={Pad: Netz}` an einem Teil | Netz des Pads auf der Originalplatine, wenn der Nachbau bewusst abweicht |
+| `aenderung(J)` | ändert das nachgezogene Kupfer an diesen Stellen |
 | `ITER = {Lage: n}` | Zahl der Durchläufe beim Nachziehen einer Lage (Vorgabe 4) |
 | `SOLID`, `SOLIDFP` | Pads ohne Wärmestege, wenn sie nur an einem schmalen Steg der Fläche hängen |
 

@@ -1,10 +1,10 @@
-(footprint "R1206"
+(footprint "F1206"
 	(version 20250926)
 	(generator "forge_fps")
 	(layer "F.Cu")
-	(descr "Widerstand, Kondensator oder Sicherung 1206")
+	(descr "Sicherung 1206")
 	(property "Reference" "REF**" (at 0 0 0) (layer "F.Fab") (effects (font (size 0.8 0.8) (thickness 0.12))))
-	(property "Value" "R1206" (at 0 1.9 0) (layer "F.Fab") (hide yes) (effects (font (size 0.5 0.5) (thickness 0.08))))
+	(property "Value" "F1206" (at 0 1.9 0) (layer "F.Fab") (hide yes) (effects (font (size 0.5 0.5) (thickness 0.08))))
 	(attr smd)
 	(fp_line (start -2.275 -0.95) (end 2.275 -0.95) (stroke (width 0.05) (type solid)) (layer "F.CrtYd"))
 	(fp_line (start 2.275 -0.95) (end 2.275 0.95) (stroke (width 0.05) (type solid)) (layer "F.CrtYd"))
