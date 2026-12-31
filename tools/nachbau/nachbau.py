@@ -13,7 +13,7 @@ if len(sys.argv) > 2:
     from rek import Rek; import match, layout
     r = Rek(os.environ['FORGE_PCBS'] + '/' + B.SRC, B.PREFIX, B.LAYERS, B.ORG, **getattr(B, 'REK', {})); getattr(B, 'fix', lambda r: None)(r)
     ok, M, I = match.solve(r, B.PARTS, **getattr(B, 'SOLVE', {})); assert ok or 'force' in sys.argv, 'Netze passen nicht zum Original'
-    L = layout.Layout(B, r, I, B.SIZE); J = L.run(); J['pos'] = {p['ref']: p['at'] for p in B.PARTS}
+    L = layout.Layout(B, r, I, B.SIZE); lagen = [a for a in sys.argv if a.endswith('.Cu')]; J = L.run(lagen, json.load(open(D + '/tools/layout.json')) if lagen else None); J['pos'] = {p['ref']: p['at'] for p in B.PARTS}
     print('Vias', len(J['vias']), 'Netze ohne Bauteil', sorted({v['net'] for v in J['vias'] if v['net'].startswith('N$')}))
     s = json.dumps(J, indent=0); open(D + '/tools/layout.json', 'w').write(re.sub(r'\n(?![{}\]"])', '', s))
 sch.begin(B)

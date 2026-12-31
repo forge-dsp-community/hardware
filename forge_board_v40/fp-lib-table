@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "forge_board")(type "KiCad")(uri "${KIPRJMOD}/forge_board.pretty")(options "")(descr "Grundplatine V4.0, Nachbau"))
+)

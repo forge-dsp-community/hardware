@@ -38,9 +38,9 @@ def _astar(cost, sx, sy, goal):
     return [np.int64(-1)]
 def disk(mm): r = int(round(mm * S)); return cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * r + 1, 2 * r + 1))
 class O:                                                # Anschluss oder Hindernis; a = Drehung des Rechtecks
-    __slots__ = 'net x y w h layers kind round drill a id sm'.split()
-    def __init__(s, net, x, y, w, h, layers, kind, rnd=False, drill=0, a=0, id=None):
-        s.net, s.x, s.y, s.w, s.h, s.layers, s.kind, s.round, s.drill, s.a, s.id = net, x, y, w, h, layers, kind, rnd, drill, a, id
+    __slots__ = 'net x y w h layers kind round drill a id sm cast ax ay'.split()       # ax, ay = Anschlusspunkt
+    def __init__(s, net, x, y, w, h, layers, kind, rnd=False, drill=0, a=0, id=None, cast=False):
+        s.net, s.x, s.y, s.w, s.h, s.layers, s.kind, s.round, s.drill, s.a, s.id = net, x, y, w, h, layers, kind, rnd, drill, a, id; s.cast, s.ax, s.ay = cast, x, y
         r = math.radians(a); s.sm = (abs(w * math.cos(r)) + abs(h * math.sin(r))) / 2, (abs(w * math.sin(r)) + abs(h * math.cos(r))) / 2
 VIA = {9: (.65, .3), 10: (.7, .35), 11: (.75, .4), 12: (.85, .5), 13: (.95, .6), 14: (1.0, .6), 15: (1.1, .7), 16: (1.2, .8), 17: (1.3, .8)}
 class Layout:
@@ -55,7 +55,7 @@ class Layout:
                     l = rek.net(lay[0], x, y) if q['kind'] != 'tht' else next((rek.find(v['key']) for v in rek.th if math.hypot(v['x'] - x, v['y'] - y) < .3), None)
                     if l is not None and l not in s.names: s.names[l] = net
                 d = q['drill']; d = min(d) if isinstance(d, (tuple, list)) else d
-                s.OB.append(O(None if q['kind'] == 'npth' else net, x, y, w, h, lay, 'npth' if q['kind'] == 'npth' else 'pad', q['shape'] == 'circle', d, r % 180, (p['ref'], q['num'])))
+                s.OB.append(O(None if q['kind'] == 'npth' else net, x, y, w, h, lay, 'npth' if q['kind'] == 'npth' else 'pad', q['shape'] == 'circle', d, r % 180, (p['ref'], q['num']), bool(q.get('cast'))))
         th = [(o.x, o.y, o.w, o.h) for o in s.OB if o.drill]
         for v in rek.vias + rek.th:
             if any(abs(v['x'] - a) < max(.35, w / 2 - .2) and abs(v['y'] - b) < max(.35, h / 2 - .2) for a, b, w, h in th): continue
@@ -63,7 +63,14 @@ class Layout:
             n = s.names.get(rek.find(v['key'])) or G(rek.find(v['key'])); d, dr = getattr(B, 'VIA', VIA).get(v['w'], (round(v['w'] / PPM - .1, 2), max(.3, round(v['dr'] / PPM, 1))))
             x, y = v['x'], v['y']
             s.VIAS.append(dict(x=x, y=y, dia=d, drill=dr, net=n)); s.OB.append(O(n, x, y, d, d, s.LAY, 'via', True, dr))
+        for i, a in enumerate(s.VIAS):                  # Bohrungen mindestens 0,22 mm auseinander
+            for c in s.VIAS[:i]:
+                while math.hypot(a['x'] - c['x'], a['y'] - c['y']) - (a['drill'] + c['drill']) / 2 < .22 and max(a['drill'], c['drill']) > .3: v = a if a['drill'] > c['drill'] else c; v['drill'] = round(v['drill'] - .05, 2)
         s.edge = s._edge(); s.YY, s.XX = np.mgrid[0:s.H, 0:s.W].astype(np.float32) / S
+        for o in s.OB:                                  # Pads auf der Kante: innen anschließen
+            if o.cast:
+                sl, m = s.shape(o, -.12, (0, s.H, 0, s.W)); m = m & (s.edge[sl] > getattr(B, 'EDGE', .22) + TW / 2 + .03)
+                if m.any(): d = np.hypot(s.XX[sl] - o.x, s.YY[sl] - o.y); d[~m] = 9; i = np.unravel_index(d.argmin(), d.shape); o.ax, o.ay = float(s.XX[sl][i]), float(s.YY[sl][i])
         s.lab, s.net = {}, {}
         for L in s.LAY:
             M = np.float32([[S / PPM, 0, -rek.org[0] * S / PPM], [0, S / PPM, -rek.org[1] * S / PPM]])
@@ -87,11 +94,12 @@ class Layout:
             if o.a: r = math.radians(o.a); X, Y = X * math.cos(r) - Y * math.sin(r), X * math.sin(r) + Y * math.cos(r)
             m = np.hypot(np.maximum(abs(X) - o.w / 2, 0), np.maximum(abs(Y) - o.h / 2, 0)) < g
         return (slice(y0 - w[0], y1 - w[0]), slice(x0 - w[2], x1 - w[2])), m
-    def run(s, workers=4):
+    def run(s, lagen=(), alt=None, workers=4):
+        """lagen: nur diese neu rechnen, die übrigen aus alt übernehmen"""
         global _S
         _S = s
-        with mp.get_context('fork').Pool(workers) as p: res = p.map(_layer, s.LAY)
-        T, Z = [], []
+        with mp.get_context('fork').Pool(workers) as p: res = p.map(_layer, [L for L in s.LAY if not lagen or L in lagen])
+        T, Z = [[q for q in alt[k] if lagen and q['layer'] not in lagen] if alt else [] for k in ('tracks', 'zones')]
         for L, t, z, bad in res:
             T += t; Z += z; print(' ', L, 'Bahnen', len(t), 'Flächen', len(z), 'offen', len(bad))
             for b in bad: print('     !!', b)
@@ -146,7 +154,7 @@ class Layout:
             return b
         def route(j, relax=0):
             w, m, zm = j['w'], j['m'], j['zm']; h, wd_ = m.shape; groups = []
-            pt = lambda o: (min(max(int(round(o.x * S)) - w[2], 0), wd_ - 1), min(max(int(round(o.y * S)) - w[0], 0), h - 1))
+            pt = lambda o: (min(max(int(round(o.ax * S)) - w[2], 0), wd_ - 1), min(max(int(round(o.ay * S)) - w[0], 0), h - 1))
             zl, k = nd.label(zm); touch = set()
             for o in j['term']:
                 x, y = pt(o); q = s.shape(o, 0, w)
@@ -188,7 +196,7 @@ class Layout:
         name = lambda o: '%s@%.1f,%.1f' % (o.id and '.'.join(o.id) or 'Via', o.x, o.y) if isinstance(o, O) else 'Fläche'
         L_touch = lambda a, b: a.kind == 'pad' and b.kind == 'via' and abs(a.x - b.x) < a.sm[0] and abs(a.y - b.y) < a.sm[1] or b.kind == 'pad' and a.kind == 'via' and abs(a.x - b.x) < b.sm[0] and abs(a.y - b.y) < b.sm[1]
         js = sorted((j for j in jobs if j['term']), key=lambda j: (j['zm'].any(), len(j['term']), j['m'].sum()))
-        for it in range(4):
+        for it in range(getattr(s.B, 'ITER', {}).get(L, 4)):
             ROUT.clear(); again = [j for j in js if not route(j)]
             if not again: break
             js = again + [j for j in js if not any(j is a for a in again)]
@@ -197,11 +205,14 @@ class Layout:
             if not route(j, 1): del ROUT[n:]; route(j, 2)
         def snap(n, a):
             for o in obs:
-                if o.net == n and abs(o.x - a[0]) < .04 and abs(o.y - a[1]) < .04: return (round(o.x, 3), round(o.y, 3))
+                if o.net == n and abs(o.ax - a[0]) < .04 and abs(o.ay - a[1]) < .04: return (round(o.ax, 3), round(o.ay, 3))
             return (round(a[0], 3), round(a[1], 3))
         T = []
         for n, wd, a, c in ROUT:
-            a, c = snap(n, a), snap(n, c)
+            A, C = snap(n, a), snap(n, c); a, c = [round(v, 3) for v in a], [round(v, 3) for v in c]
+            if math.hypot(a[0] - c[0], a[1] - c[1]) < 1.5: a, c = A, C      # lange Stücke nicht schräg ziehen, sondern im Pad anstückeln
+            for u, v in ((A, a), (c, C)):
+                if tuple(u) != tuple(v): T.append(dict(layer=L, net=n, w=wd, a=u, b=v))
             if a != c: T.append(dict(layer=L, net=n, w=wd, a=a, b=c))
         return L, T, zones, bad
 def _layer(L): return _S.layer(L)
