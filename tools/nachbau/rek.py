@@ -54,10 +54,11 @@ def _flood(d, m):
             if 0 <= Y < H and 0 <= X < W and d[Y, X] > 0 and not seen[Y, X]: seen[Y, X] = True; n += 1; heapq.heappush(q, (-d[Y, X], np.int64(n), np.int64(Y * W + X)))
     return w
 class Rek:
-    def __init__(s, d, prefix, layers, org, lsuf=None, pads='PADS', vias='VIAS', bridges={}, cut=(), seeds={}):
+    def __init__(s, d, prefix, layers, org, lsuf=None, pads='PADS', vias='VIAS', bridges={}, cut=(), seeds={}, arm=4, heal={}):
         """layers: {'F.Cu': 'TOP', ...};  bridges {Lage: px}: Brücken bis zu dieser Fläche auftrennen (Spalte schmaler als ein Bildpunkt);  cut: [(Lage, (x, y), (x, y))];
-           seeds {Lage: [Linienzug, ...]}: Leiterbahnen, deren Spalt zur Fläche im Bild stellenweise zugelaufen ist, per Wasserscheide trennen; letzter Eintrag = Liste von Punkten der Fläche"""
-        s.d, s.prefix, s.org, s.layers = d, prefix, org, layers
+           seeds {Lage: [Linienzug, ...]}: Leiterbahnen, deren Spalt zur Fläche im Bild stellenweise zugelaufen ist, per Wasserscheide trennen; letzter Eintrag = Liste von Punkten der Fläche;
+           heal {Lage: px}: im Bild unterbrochene, 1 Bildpunkt breite Isolationsspalte über Lücken bis zu dieser Länge schließen"""
+        s.d, s.prefix, s.org, s.layers, s.arm = d, prefix, org, layers, arm
         im = lambda n: np.asarray(Image.open(os.path.join(d, prefix + n + '.png')).convert('RGB')).astype(int)
         s.cu = {}; s.lab = {}; s.n = {}
         for L, suf in layers.items():
@@ -65,6 +66,7 @@ class Rek:
             if L in bridges: s._unbridge(L, bridges[L])
             for q in cut: 
                 if q[0] == L: t = np.zeros(s.cu[L].shape, np.uint8); cv2.line(t, q[1], q[2], 1, 1); s.cu[L] &= t == 0
+            if L in heal: s._heal(L, heal[L])
             if L in seeds: s._split(L, seeds[L])
             s.lab[L], s.n[L] = nd.label(s.cu[L])
         s.H, s.W = s.cu['F.Cu'].shape; s.comp = im('')
@@ -82,6 +84,20 @@ class Rek:
         k = np.zeros(a.shape, np.uint8)
         for q in lines[:-1]: cv2.polylines(k, [np.int32(q)], False, 1, 1, cv2.LINE_4)   # Mittellinie lückenlos
         s.cu[L] = a & ((w > 0) | (k > 0))
+    def _heal(s, L, D):
+        W = ~s.cu[L]; k = np.ones((3, 3), np.uint8); fat = cv2.morphologyEx(W.astype(np.uint8), cv2.MORPH_OPEN, k) > 0; n8 = nd.convolve(W.astype(int), k, mode='constant') - 1
+        E = np.argwhere(W & ~fat & (n8 <= 1)); wide = np.argwhere(W & ~nd.binary_erosion(W)); t = np.zeros(W.shape, np.uint8)
+        from scipy.spatial import cKDTree
+        T = cKDTree(wide)
+        for y, x in E:                                  # Spaltende: in gerader Fortsetzung zum nächsten Spaltpunkt; Einzelpunkt: nach beiden Seiten
+            q = W[max(0, y - 1):y + 2, max(0, x - 1):x + 2].copy(); d = None
+            if n8[y, x] == 1: j = np.argwhere(q); j = j + (max(0, y - 1), max(0, x - 1)); j = j[(j != (y, x)).any(1)][0]; d = np.array((y - j[0], x - j[1]))
+            c = sorted((np.hypot(*(wide[j] - (y, x))), j) for j in T.query_ball_point((y, x), D)); c = [q for q in c if q[0] > 1.5]
+            for _ in range(2 if d is None else 1):
+                q = next((wide[j] for r, j in c if d is None or (wide[j] - (y, x)) @ d > .5 * r * np.hypot(*d)), None)
+                if q is None: break
+                cv2.line(t, (int(x), int(y)), (int(q[1]), int(q[0])), 1, 1); d = np.array((y, x)) - q
+        s.cu[L] &= t == 0
     def _unbridge(s, L, mx):
         a = s.cu[L]; o = cv2.morphologyEx(a.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)) > 0; lab, n = nd.label(a & ~o)
         k = nd.sum_labels(np.ones_like(lab), lab, np.arange(n + 1)) <= mx; k[0] = False; s.cu[L] = a & ~k[lab]
@@ -149,5 +165,5 @@ class Rek:
         ys, xs = np.nonzero(D)
         for y, x in zip(ys, xs):
             r = [run(y, x, *k) for k in ((-1, 0), (1, 0), (0, -1), (0, 1))]
-            if min(r) >= 4 and max(r) - min(r) <= 1 and not D[y - 1, x - 1] and not D[y + 1, x + 1] and not D[y - 1, x + 1] and not D[y + 1, x - 1]: out.append((int(x), int(y), max(r)))
+            if min(r) >= s.arm and max(r) - min(r) <= 1 and not D[y - 1, x - 1] and not D[y + 1, x + 1] and not D[y - 1, x + 1] and not D[y + 1, x - 1]: out.append((int(x), int(y), max(r)))
         return out
