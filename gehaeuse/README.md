@@ -33,6 +33,6 @@ Die Blenden sitzen außen auf den Stirnflächen der beiden Hälften.
 - **Gemessen:** Dicke der Blenden 3 mm.
 - **Angenommen:** Die Senkungen sind als 90°-Kegel gezeichnet. Form und Tiefe sind im Scan nicht zu erkennen.
 - **Nicht gezeichnet:** Gewindegänge und Gewindetiefe (die Kernlöcher der Schraubkanäle gehen durch), die abgeschrägten Außenkanten der Blenden, die Beschriftung.
-- Das runde Loch mit 8,7 mm in der Ausgangsblende ist im vorliegenden Gerät vorhanden, wurde aber vielleicht nachträglich gebohrt.
+- **Weggelassen:** Die gescannte Ausgangsblende hat zusätzlich ein rundes Loch mit 8,7 mm (x = 172,4 mm, z = 19,6 mm). Es wurde nachträglich gebohrt und gehört nicht zum Original.
 
 Zum Nachfertigen die offenen Punkte vorher am Gehäuse prüfen.
