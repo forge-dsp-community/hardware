@@ -56,6 +56,7 @@ Bestimmt anhand von Fotos zweier Geräte, mit den Originalbildern zur Deckung ge
 | dünner Kupferdraht | R10 mit dem Ausgangselko C-NT-26: Rückführung der 3,3 V vor statt hinter P-NT-5 | Leiterbahn, die alte Verbindung hinter P-NT-5 entfällt |
 | Bügel neben C12 | C12 mit den Durchkontaktierungen des Eingangs (VSW) | breite Leiterbahn, Pads ohne Wärmestege |
 | Bügel am Stromeingang | zusätzliche Diode in Reihe mit P-NT-6 | **D-NT-6** auf dem Platz von P-NT-6 |
+| dick (1,4 mm), Oberseite | GND mit der Aufsatzplatine an X-EXT_AUDIO | Bohrung **W4** an der Stelle des Originals (dort ein Via mit 1,4 mm), auf 1,6 mm vergrößert, damit der Draht hineinpasst |
 | braun, Unterseite | GND mit dem Gehäuse | bleibt ein Draht: Lötfläche **W3** (Gehäusemasse) |
 
 **D-NT-6:** Typ und Aufdruck sind nicht bekannt. Lage in Reihe und Stromrichtung sprechen für einen Verpolschutz, die Richtung ergibt sich daraus. Angenommen ist eine MBRA340 (Schottky, 3 A, 40 V), derselbe Typ wie D1 und D2. Das zweite Bauteil auf diesem Platz (schwarz, 1210, ohne Aufdruck) entfällt.

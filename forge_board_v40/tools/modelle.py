@@ -40,6 +40,7 @@ def draht(*b):                                          # Drahtbrücken an JP1: 
     return [t for x, a, e in b for t in (zyl(SIL, x, .95, .3, a - .3, e + .3), *(box(SIL, x - .3, y - .3, -1.8, x + .3, y + .3, .95) for y in (a, e)), *(box(SIL, x - .6, y - .6, .03, x + .6, y + .6, .4) for y in (a, e)))]
 M = {
     'Drahtbruecken-I': draht((1.27, -3.81, -1.27), (-1.27, -3.81, -1.27), (-1.27, 1.27, 3.81)),
+    'Massedraht': [steh((.80, .45, .25), 0, 0, .7, -2.3, 18.3)],         # 1,4 mm, für 15,9 mm Abstand der Aufsatzplatine
     'Cinch-Doppel': cinch(), 'RJ45-Doppel': rj45(),
     'Toslink': [box(BLK, -4.85, -12.3, .1, 4.85, 1.3, 9.7), box(GRY, -3.6, -12.4, 1.8, 3.6, -12.3, 8.4)],
     'TL2201': [box(BLK, -4.25, -4.25, .3, 4.25, 4.25, 8.5), steh(BLK, 0, 0, 1.5, 8.5, 10.5), steh(BLK, 0, 0, 3.6, 10.5, 14)],
