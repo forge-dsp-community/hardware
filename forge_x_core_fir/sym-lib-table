@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "forge_x_core_fir") (type "KiCad") (uri "${KIPRJMOD}/forge_x_core_fir.kicad_sym") (options "") (descr "Diese Platine"))
+)
