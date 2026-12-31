@@ -20,6 +20,6 @@
 "U202","MCP1700T-1202E/MB","MCP1700T-1202E/MB","forge_ad_da:SOT-89","1"
 "U203","OPA2365AID","OPA2365AIDR","forge_ad_da:SOIC-8","1"
 "U204","TPS7A2033PDBV","TPS7A2033PDBVR","forge_ad_da:SOT-23-5","1"
-"X101","DA von x_core","Stiftleiste 1x04 2,0 mm","forge_ad_da:HDR-2.00","1"
+"X101","DA von x_core","Buchsenleiste 1x04 2,0 mm, 4,5 mm hoch","forge_ad_da:HDR-2.00","1"
 "X102","V+ AVCC","Stiftleiste 1x04 2,54 mm + Kurzschlussbrücke auf 1-2","forge_ad_da:HDR-2.54","1"
 "X103","X-MCLK-DA","U.FL-R-SMT-1(10)","forge_ad_da:U.FL","1"

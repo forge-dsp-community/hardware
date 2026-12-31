@@ -53,7 +53,7 @@ for nm in ('IN-SLOT', 'IN-SLOT-R'):
 F('OUT-SLOT', [rect(i + 1, 0, 1.27 * i, 1.7, 0.72, shape='rect') for i in range(6)], None, desc='Lötkontakte I/V-Karte am Schlitz: I.2+, I.2-VREF, I.2-, I.1+, I.1-VREF, I.1-', attr='jp', silk=False)
 def hdr(p, d, w, n=4): return [rect(i + 1, 0, p * i, w, w, 'tht', d, 'rect' if i == 0 else 'circle', 0) for i in range(n)]
 F('HDR-2.54', hdr(2.54, 1.0, 1.6), None, 'Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x04_P2.54mm_Vertical.step', desc='Stiftleiste 1x04 2,54 mm', attr='tht', extra='hdr2.54')
-F('HDR-2.00', hdr(2.0, 0.8, 1.4), None, 'Connector_PinHeader_2.00mm.3dshapes/PinHeader_1x04_P2.00mm_Vertical.step', desc='Stiftleiste 1x04 2,0 mm', attr='tht', extra='hdr2.0')
+F('HDR-2.00', hdr(2.0, 0.8, 1.4), None, 'Connector_PinSocket_2.00mm.3dshapes/PinSocket_1x04_P2.00mm_Vertical.step', desc='Buchsenleiste 1x04 2,0 mm', attr='tht', extra='hdr2.0')
 # Randkontakt: Koordinaten = Platinenkoordinaten (Ursprung = Bezugspunkt der Platine)
 E = []
 def area(n, x0, y0, x1, y1):

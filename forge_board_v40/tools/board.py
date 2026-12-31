@@ -62,9 +62,9 @@ def legende():                                          # O/B/I neben JP1, Punkt
     return o + ''.join(circ('F.SilkS', *z(*p), .1, .14, 'yes') for p in ((352, 420), (398, 420), (352, 517), (445, 517), (398, 615), (445, 615)))
 F('LOETFELD-2x04', hdr(2, 4, 2.54, 1.0, 1.6, 'row'), (5.08, 10.16), '${KIPRJMOD}/forge_board.3dshapes/Drahtbruecken-I.wrl', 'Lötfeld 2x4 für Drahtbrücken, keine Stiftleiste. Ab Werk 2-4, 1-3, 5-7', attr='thtjp', silk='box', extra=legende())
 for n, b in (('2x05', 5), ('2x03', 3)):
-    F('WTL-' + n, hdr(2, b, 2.54, 1.0, 1.6, 'row'), (5.08, 2.54 * b), 'Connector_IDC.3dshapes/IDC-Header_2x05_P2.54mm_Horizontal.step' if b == 5 else '${KIPRJMOD}/forge_board.3dshapes/Stiftleiste-unten.wrl', 'Wannenstecker 2x05 abgewinkelt, Raster 2,54 mm' if b == 5 else 'Stiftleiste %s abgewinkelt, von unten bestückt, Raster 2,54 mm' % n, attr='tht', off=(-1.27, (b - 1) * 1.27, 0) if b == 5 else (0, 0, 0))
+    F('WTL-' + n, hdr(2, b, 2.54, 1.0, 1.6, 'row'), (5.08, 2.54 * b), '${KIPRJMOD}/forge_board.3dshapes/Wanne-2x05.wrl' if b == 5 else '${KIPRJMOD}/forge_board.3dshapes/Stiftleiste-unten.wrl', 'Wannenstecker 2x05 abgewinkelt, Raster 2,54 mm, Gehäuse 15 mm breit' if b == 5 else 'Stiftleiste %s abgewinkelt, von unten bestückt, Raster 2,54 mm' % n, attr='tht', off=(0, 0, 0))
 F('SJ3-23', [pad(1, -1.1, 0, .5, 1.1), pad(2, 0, 0, 1.35, 1.1), pad(3, 1.1, 0, .5, 1.1)], (2.8, 1.2), None, 'Lötbrücke 3-fach, 2-3 ab Werk geschlossen (Steg auftrennbar)', attr='jp', tie='2, 3', extra=line('F.Cu', (.4, 0), (1.0, 0), .2), crtyd=())
-F('STL2-2x03', hdr(2, 3, 2.0, .8, 1.35, 'row'), (4.0, 6.0), 'Connector_PinSocket_2.00mm.3dshapes/PinSocket_2x03_P2.00mm_Vertical.step', 'Buchsenleiste 2x03, Raster 2,0 mm', attr='tht', silk='box', off=(1.0, 2.0, 0))
+F('STL2-2x03', hdr(2, 3, 2.0, .8, 1.35, 'row'), (4.0, 6.0), '${KIPRJMOD}/forge_board.3dshapes/Buchsenleiste-2x03-2mm.wrl', 'Buchsenleiste 2x03, Raster 2,0 mm, Höhe 4,5 mm', attr='tht', silk='box')
 F('KL-1x04-381', [pad(i + 1, (i - 1.5) * 3.81, 0, 1.6, 3.1, 'tht', 1.1, 'rect' if i == 0 else 'oval') for i in range(4)], (16.2, 9.2), '${KIPRJMOD}/forge_board.3dshapes/Stiftwanne-4.wrl', 'Stiftwanne 1x04 abgewinkelt, Raster 3,81 mm', attr='tht', center=(0, -3.6), silk='', crtyd=())
 TO = lambda n, w: [pad(i + 1, (i - 1) * 2.54, 0, w, 2.6, 'tht', 1.05, 'rect' if i == 0 else 'oval') for i in range(3)]
 F('TO-220-3', TO(3, 1.6), (10.2, 4.5), 'Package_TO_SOT_THT.3dshapes/TO-220-3_Vertical.step', 'TO-220-3 stehend, zum Kühlkörper', attr='tht', off=(-2.54, 0, 0), center=(0, -.95))
@@ -85,7 +85,7 @@ for k in range(16): q.append(pad(k + 1, 1.5 if k % 2 == 0 else -1.44, (7.5 - k) 
 F('FFC-16', q + [pad('MP', x, y * 4.79, 1.9, .9) for x in (-1.35, 1.35) for y in (-1, 1)], (4.6, 11.5), '${KIPRJMOD}/forge_board.3dshapes/FFC-16-stehend.wrl', 'FFC-Buchse 16-polig, Raster 0,5 mm, stehend (Hirose FH12-16S-0.5SV)', silk='')
 q = []                                                  # gemeinsame Pads mit der Wandlerkarte: halbe Bohrungen an der Kante, dazu Pads nach links
 for k in range(20): q += [dict(pad(k + 1, .17, (9.5 - k) * 2.0, 1.4, 1.4, 'tht', .6, 'circle'), cast=1), dict(pad(k + 1, -.68, (9.5 - k) * 2.0 + .68, .95, .75, 'smdF', shape='oval'), a=45)]
-F('KANTE-1x20', q, None, desc='Kantenanschluss 1x20, Raster 2,0 mm, halbe Bohrungen zur Wandlerkarte', attr='jp')
+F('KANTE-1x20', q, None, desc='Kantenanschluss 1x20, Raster 2,0 mm, halbe Bohrungen zur Wandlerkarte, darin die Buchsenleiste für die DSP-Karte', attr='jp')
 def slot(name, L, R, desc):
     """Schlitz für eine Steckkarte: Pads auf der Unterseite; Ursprung = Schlitzmitte oben (px-Maße)"""
     F(name, [pad(n, Q(x), Q(y), Q(w), Q(h), 'smdB', shape='rect') for n, x, y, w, h in L + R], None, desc=desc, attr='jp')

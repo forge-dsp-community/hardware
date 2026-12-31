@@ -121,9 +121,10 @@ Nie 1–3 und 3–5 gleichzeitig brücken, das verbindet 3,3 V mit Masse. Für d
 
 ### Leisten
 
-- **Buchsenleisten:** X-COM und JP2 (USB-Platine), X-EXT_AUDIO (Aufsatzplatine) und X108. Die Aufsteckplatinen haben die Stifte.
+- **Buchsenleisten:** X-COM und JP2 (USB-Platine), X-EXT_AUDIO (Aufsatzplatine) und X108 (DSP-Karte). Die Aufsteckplatinen haben die Stifte.
+- **Buchsenleiste in X109:** 1×20, Raster 2,0 mm, 4,5 mm hoch (am Gerät gemessen). Sie steckt in den halben Bohrungen zwischen Mainboard und AD/DA-Träger, wird beim Zusammenlöten der beiden Platinen mit verlötet und nimmt X1 der DSP-Karte auf. Deshalb steht sie nicht in der Stückliste dieser Platine. Für X108 ist dieselbe Höhe angenommen, damit die Karte gerade sitzt.
 - **Stiftleisten:** X-PDI (Programmierstecker) und JP-IN-1 bis 3 (abgewinkelt, von unten).
-- **Wannenstecker:** U$8 (2×5, abgewinkelt).
+- **Wannenstecker:** U$8 (2×5, abgewinkelt). Das Gehäuse darf höchstens 15 mm breit sein (am Gerät gemessen). Eine übliche Wanne mit 20,3 mm stößt an die USB-B-Buchse der USB-Platine.
 - **Nicht bestückt:** X-CM-2 (IR).
 
 ## Prüfstand
