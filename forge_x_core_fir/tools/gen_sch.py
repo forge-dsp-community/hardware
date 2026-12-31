@@ -96,7 +96,7 @@ def pins_of(body):
 # ---------------- placement: groups in columns, shelf packing per group
 ROOT = U()
 items, nc_items, labels = [], [], []
-GROUPS = [('DSP, Takt, SPI-Flash', 'U1'), ('Stiftleisten zum Mainboard, EEPROMs', 'X1'), ('Versorgung und Reset', 'U5'), ('Entwicklung', 'X5')]
+GROUPS = [('DSP, SDRAM, Takt', 'U1'), ('SPI-Flash', 'U2'), ('Stiftleisten zum Mainboard, EEPROMs', 'X1'), ('Versorgung und Reset', 'U5'), ('Entwicklung', 'X5')]
 starts = {g[1]: i for i, g in enumerate(GROUPS)}
 group_of, cur = {}, 0
 for p in P:
@@ -109,7 +109,7 @@ x0 = 20.32
 for gi, (title, _) in enumerate(GROUPS):
     parts = [p for p in P if group_of[p['ref']] == gi]
     gx, y, col_w, x = x0, 30.48, 0, x0
-    row_h, shelf_w = 0, 230
+    row_h, shelf_w = 0, 420 if gi == 0 else 230
     texts.append((title, x0, 22.86))
     for p in parts:
         full, body = lib_sym(p['sym'])
@@ -152,7 +152,7 @@ for p in P:
 # power flags on the supply nets fed from outside or through a ferrite
 flag_full, flag_body = lib_sym('power:PWR_FLAG')
 fx = 20.32
-for k, net in enumerate(['GND', '3V3', '1V0']):
+for k, net in enumerate(['GND', '3V3', '1V2', 'PLL.VDD', 'PLL.GND', 'OSC.GND']):
     x, y = fx + k * 30.48, H - 25.4
     items.append(f'\t(symbol\n\t\t(lib_id "{flag_full}")\n\t\t(at {x:.2f} {y:.2f} 0)\n\t\t(unit 1)\n\t\t(body_style 1)\n\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(in_pos_files yes)\n\t\t(dnp no)\n\t\t(uuid "{U()}")\n'
                  + prop('Reference', f'#FLG{k + 1:02d}', x, y - 5, True) + '\n' + prop('Value', 'PWR_FLAG', x, y - 3) + '\n'
@@ -160,14 +160,14 @@ for k, net in enumerate(['GND', '3V3', '1V0']):
                  + f'\n\t\t(pin "1"\n\t\t\t(uuid "{U()}")\n\t\t)\n\t\t(instances\n\t\t\t(project "{PROJ}"\n\t\t\t\t(path "/{ROOT}"\n\t\t\t\t\t(reference "#FLG{k + 1:02d}")\n\t\t\t\t\t(unit 1)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t)')
     labels.append(f'\t(global_label "{net}"\n\t\t(shape bidirectional)\n\t\t(at {x} {y} 0)\n\t\t{eff(justify="left bottom")}\n\t\t(uuid "{U()}")\n\t)')
 
-note = ('ENTWURF, nicht gefertigt. Ein ADSP-21565 ersetzt die beiden TAS3108 der Karte x_core V3.0 (Original: Mark Duprau, CC BY-NC-SA 4.0).\\nVerbindungen über Netzlabels.')
+note = ('ENTWURF, nicht gefertigt. Ein TMS320C6747 mit SDRAM ersetzt die beiden TAS3108 der Karte x_core V3.0 (Original: Mark Duprau, CC BY-NC-SA 4.0).\\nVerbindungen über Netzlabels.')
 texts.append((note, 20.32, H - 10.16))
-txt = [f'\t(text "{s}"\n\t\t(exclude_from_sim no)\n\t\t(at {x} {y} 0)\n\t\t{eff(size=2.54 if i < 4 else 1.27, justify="left bottom")}\n\t\t(uuid "{U()}")\n\t)'
+txt = [f'\t(text "{s}"\n\t\t(exclude_from_sim no)\n\t\t(at {x} {y} 0)\n\t\t{eff(size=2.54 if i < 5 else 1.27, justify="left bottom")}\n\t\t(uuid "{U()}")\n\t)'
        for i, (s, x, y) in enumerate(texts)]
 
 libs = '\n'.join('\t\t' + b.replace('\n', '\n\t') for _, b in sorted(cache.values()))
 out = (f'(kicad_sch\n\t(version 20260306)\n\t(generator "eeschema")\n\t(generator_version "10.0")\n\t(uuid "{ROOT}")\n'
-       f'\t(paper "User" {W} {H})\n\t(title_block\n\t\t(title "Forge DSP-Karte mit FIR (ADSP-21565) - Entwurf")\n\t\t(comment 1 "Stiftleisten und Umriss nach x_core V3.0, Mark Duprau, CC BY-NC-SA 4.0")\n\t)\n'
+       f'\t(paper "User" {W} {H})\n\t(title_block\n\t\t(title "Forge DSP-Karte mit FIR (TMS320C6747) - Entwurf")\n\t\t(comment 1 "Stiftleisten und Umriss nach x_core V3.0, Mark Duprau, CC BY-NC-SA 4.0")\n\t)\n'
        f'\t(lib_symbols\n{libs}\n\t)\n' + '\n'.join(txt + items + nc_items + labels) +
        '\n\t(sheet_instances\n\t\t(path "/"\n\t\t\t(page "1")\n\t\t)\n\t)\n\t(embedded_fonts no)\n)\n')
 open(f'{PROJ}.kicad_sch', 'w').write(out)
