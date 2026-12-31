@@ -78,26 +78,26 @@ SYMBOLS = {
         [('2', 'A1', 'bidirectional'), ('5', 'A2', 'bidirectional'), ('1', 'OE1', 'input'), ('7', 'OE2', 'input'), ('4', 'GND', 'power_in')],
         [('3', 'B1', 'bidirectional'), ('6', 'B2', 'bidirectional'), ('8', 'VCC', 'power_in')],
         'TI SN74CB3Q3305 dual FET bus switch, active-high OE'),
-    'IS25LQ016B': (
+    'IS25LP016D': (
         [('1', '~{CS}', 'input'), ('6', 'SCK', 'input'), ('5', 'SI/IO0', 'bidirectional'), ('2', 'SO/IO1', 'bidirectional'), ('4', 'GND', 'power_in')],
         [('3', '~{WP}/IO2', 'bidirectional'), ('7', '~{HOLD}/IO3', 'bidirectional'), ('8', 'VCC', 'power_in')],
-        'ISSI IS25LQ016B 16 Mbit QSPI flash, SOIC-8 150 mil'),
+        'ISSI IS25LP016D 16 Mbit QSPI flash, SOIC-8 150 mil'),
     'TPD2E001': (
         [('1', 'VCC', 'passive'), ('4', 'GND', 'passive'), ('2', 'NC', 'no_connect')],
         [('3', 'IO1', 'passive'), ('5', 'IO2', 'passive')],
         'TI TPD2E001 2-channel ESD protection, SOT-553 (DRL)'),
-    'LM3674-ADJ': (
-        [('1', 'VIN', 'power_in'), ('3', 'EN', 'input'), ('2', 'GND', 'power_in')],
-        [('5', 'SW', 'power_out'), ('4', 'FB', 'input')],
-        'TI LM3674 2 MHz 600 mA step-down, adjustable, SOT-23-5'),
+    'TPS62A01A': (
+        [('3', 'VIN', 'power_in'), ('4', 'EN', 'input'), ('1', 'GND', 'power_in')],
+        [('2', 'SW', 'power_out'), ('5', 'FB', 'input'), ('6', 'PG', 'open_collector')],
+        'TI TPS62A01A 2.4 MHz 1 A step-down, forced PWM, adjustable, SOT-563 (DRL)'),
     'STM1061': (
         [('3', 'VCC', 'power_in'), ('2', 'GND', 'power_in')],
         [('1', '~{OUT}', 'open_collector')],
         'ST STM1061 voltage detector, open drain, SOT-23-3 (threshold for 3.3 V rail)'),
-    'ADM1085': (
-        [('6', 'VCC', 'power_in'), ('3', 'VIN', 'input'), ('1', 'ENIN', 'input'), ('5', 'CEXT', 'passive'), ('2', 'GND', 'power_in')],
-        [('4', 'ENOUT', 'output')],
-        'ADI ADM1085 simple sequencer, active-high, SC70-6'),
+    'TPS3808G01': (
+        [('6', 'VDD', 'power_in'), ('5', 'SENSE', 'input'), ('3', '~{MR}', 'input'), ('4', 'CT', 'passive'), ('2', 'GND', 'power_in')],
+        [('1', '~{RESET}', 'open_collector')],
+        'TI TPS3808G01 supervisor, 0.405 V sense input, adjustable delay, open drain, SOT-23-6'),
     'SN74LVC1G04': (
         [('2', 'A', 'input'), ('3', 'GND', 'power_in'), ('1', 'NC', 'no_connect')],
         [('4', 'Y', 'output'), ('5', 'VCC', 'power_in')],
@@ -175,7 +175,7 @@ def C(ref, val, a, b, lcsc='', fp=C0603): part(ref, 'Device:C', val, fp, lcsc, _
 # the 47346-0001 of the original coincide, so both fit; on the original the shell pads were torn off with the socket.
 part('X105', 'UA:USB_MICRO_B', 'Molex 105017-0001', 'Connector_USB:USB_Micro-B_Molex-105017-0001', 'C136000', 'B',
      _1='COM.VBUS', _2='COM.D-', _3='COM.D+', _4='', _5=GNDU, SH='USB.SHIELD')     # PORT: shell with the shield of X102
-part('SC101', 'UA:TPD2E001', 'TPD2E001DRLR', 'Package_TO_SOT_SMD:SOT-553', '', 'B',
+part('SC101', 'UA:TPD2E001', 'TPD2E001DRLR', 'Package_TO_SOT_SMD:SOT-553', 'C150526', 'B',
      _1='COM.VBUS', _2='', _3='COM.D+', _4=GNDU, _5='COM.D-')
 C('C103', '4.7µF/16V', 'COM.VBUS', GNDU, fp=C0805)
 part('D101', 'Device:D_TVS', 'SD05C', 'Diode_SMD:D_SOD-323', 'C85200', 'B', _1='COM.VBUS', _2=GNDU)   # PORT: VBUS surge protection
@@ -223,7 +223,7 @@ for i in range(1, 7): C(f'C{i}', '100nF', X33, GNDU)
 for i in range(7, 18): C(f'C{i}', '100nF', X10, GNDU)
 R('R3', '4R7', X10, 'XMOS.PLL.VDD')
 C('C20', '100nF', 'XMOS.PLL.VDD', GNDU)
-part('Q101', 'UA:OSC_4PIN', '24.000MHz', 'Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm', '', 'B',
+part('Q101', 'UA:OSC_4PIN', '24.000MHz OT322524MJBA4SL', 'Oscillator:Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm', 'C717686', 'B',
      _4=X33, _1=X33, _2=GNDU, _3='XMOS.CLK.OSC')
 C('C21', '100nF', X33, GNDU)
 R('R4', '50R', 'XMOS.CLK.OSC', 'XMOS.CLK')       # PORT: E24 51R would also do
@@ -243,7 +243,7 @@ R('R122', '330R', 'XMOS.LED2', 'LED2.A')
 part('X106', 'UA:UFL', '22.5792MHz IN', 'Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical', 'C88373', 'B', _1='MCLK.22M', _2=GND)
 part('X107', 'UA:UFL', '24.576MHz IN', 'Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical', 'C88373', 'B', _1='MCLK.24M', _2=GND)
 # clock select on the mainboard side: only the selected master clock crosses the barrier
-part('IC113', 'UA:SN74CB3Q3305', 'SN74CB3Q3305DCUR', 'Package_SO:VSSOP-8_2.3x2mm_P0.5mm', '', 'B',
+part('IC113', 'UA:SN74CB3Q3305', 'SN74CB3Q3305DCUR', 'Package_SO:VSSOP-8_2.3x2mm_P0.5mm', 'C2653303', 'B',
      _1='ISO.MCLK.SEL', _2='MCLK.22M', _3='ISO.MCLK', _4=GND, _5='MCLK.24M', _6='ISO.MCLK', _7='MCLK.SEL.N', _8=V33)
 C('C32', '100nF', V33, GND)
 part('IC112', 'UA:SN74LVC1G04', '74LVC1G04DBV', 'Package_TO_SOT_SMD:SOT-23-5', '', 'B',
@@ -254,7 +254,7 @@ part('IC104', 'UA:ISO7761', 'ISO7761DBQR', ISO, 'C5216450', 'F',
      _16=V33, _15='ISO.SDATA', _14='ISO.BCLK', _13='ISO.LRCK', _12='ISO.SPDIF', _11='ISO.MCLK.SEL', _10='ISO.MCLK', _9=GND)
 C('C30', '100nF', V33U, GNDU, fp=C0402)
 C('C31', '100nF', V33, GND, fp=C0402)
-part('IC102', 'UA:IS25LQ016B', 'IS25LQ016B-JNLE', 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm', '', 'B',
+part('IC102', 'UA:IS25LP016D', 'IS25LP016D-JNLE', 'Package_SO:SOIC-8_3.9x4.9mm_P1.27mm', 'C2653501', 'B',
      _1='XQ.CS', _2='XQ.D1', _3='XQ.D2', _4=GNDU, _5='XQ.D0', _6='XQ.CLK', _7='XQ.D3', _8=V33U)
 C('C29', '100nF', V33U, GNDU)
 R('R12', '1K', V33U, 'XQ.CS')
@@ -283,30 +283,28 @@ part('X102', 'UA:USB_B', 'USB-B 61729-0010BLF', 'Connector_USB:USB_B_OST_USB-B1H
 # cable shield, RF still drained), ESD with 0.7 pF instead of TPD2E001, common-mode choke in front of the hub
 R('R115', '1M', 'USB.SHIELD', GNDU, fp=R0402)
 C('C113', '4.7nF/1kV X7R', 'USB.SHIELD', GNDU, 'C3905080', fp=C0805)     # 8 kV ESD (150 pF) charges it to about 250 V
-part('SC102', 'Power_Protection:TPD2EUSB30', 'TPD2EUSB30DRTR', 'Package_TO_SOT_SMD:Texas_DRT-3', '', 'B',
+part('SC102', 'Power_Protection:TPD2EUSB30', 'TPD2EUSB30DRTR', 'Package_TO_SOT_SMD:Texas_DRT-3', 'C97502', 'B',
      _1='USB.B.DP', _2='USB.B.DM', _3=GNDU)
-part('L101', 'UA:CMC_2012', 'ACM2012-900-2P', 'Inductor_SMD:L_CommonModeChoke_Coilank_ACM2012', '', 'B',
+part('L101', 'UA:CMC_2012', 'DLW21SN900SQ2L', 'Inductor_SMD:L_CommonModeChoke_Coilank_ACM2012', 'C97856', 'B',
      _1='USB.B.DM', _4='USB.UP.DM', _2='USB.B.DP', _3='USB.UP.DP')   # both windings are equal, this way the pairs do not cross
 C('C18', '100nF', 'AUD.VBUS', GNDU)
 part('D102', 'Device:D_TVS', 'SD05C', 'Diode_SMD:D_SOD-323', 'C85200', 'B', _1='AUD.VBUS', _2=GNDU)   # PORT: VBUS surge protection
-part('P1', 'Device:FerriteBead', 'BLM21BB050SN1', 'Inductor_SMD:L_0805_2012Metric', '', 'B', _1='AUD.VBUS', _2=X50)
+part('P1', 'Device:FerriteBead', 'BLM21PG221SN1D', 'Inductor_SMD:L_0805_2012Metric', 'C85840', 'B', _1='AUD.VBUS', _2=X50)
 C('C19', '100nF', X50, GNDU)
 # PORT (hardware#18): the USB side lives on the VBUS of the host. IC109 takes X102 (headunit) first, else X105 (laptop),
 # and blocks the way back into the other host. IC118 makes 3.3 V from it.
-part('IC109', 'UA:TPS2116', 'TPS2116DRLR', 'Package_TO_SOT_SMD:SOT-583-8', '', 'B',
+part('IC109', 'UA:TPS2116', 'TPS2116DRLR', 'Package_TO_SOT_SMD:SOT-583-8', 'C3235557', 'B',
      _3=X50, _5=X50, _4='VBUS.PR1', _6='COM.VBUS', _1=GNDU, _2='VBUS.SYS', _7='VBUS.SYS', _8='')
 R('R127', '22K', X50, 'VBUS.PR1', fp=R0402)          # X102 is used above 3.2 V (3.5 V worst case)
 R('R129', '10K', 'VBUS.PR1', GNDU, fp=R0402)
 C('C22', '4.7µF/16V', 'VBUS.SYS', GNDU, fp=C0805)
-part('IC118', 'UA:LM3674-ADJ', 'LM3674MF-ADJ', 'Package_TO_SOT_SMD:SOT-23-5', '', 'B',
-     _1='VBUS.SYS', _3='VBUS.SYS', _2=GNDU, _5='V33U.SW', _4='V33U.FB')
-part('L2', 'Device:L', '2.2µH LQM2HPN2R2MG0L', 'Inductor_SMD:L_1008_2520Metric', '', 'B', _1='V33U.SW', _2=V33U)
-R('R130', '562K 1%', V33U, 'V33U.FB', fp=R0402)      # values of the datasheet for 3.3 V
-R('R131', '100K 1%', 'V33U.FB', GNDU, fp=R0402)
-C('C37', '6.8pF', V33U, 'V33U.FB', fp=C0402)
-C('C38', '33pF', 'V33U.FB', GNDU, fp=C0402)
-C('C39', '10µF/10V', V33U, GNDU, fp=C0805)
-# XMOS runs only with a host on X102 and the Forge switched on: ENIN of IC111 from VBUS (threshold about 1.2 V), pulled
+part('IC118', 'UA:TPS62A01A', 'TPS62A01ADRLR', 'Package_TO_SOT_SMD:SOT-563', 'C5181455', 'B',
+     _3='VBUS.SYS', _4='VBUS.SYS', _1=GNDU, _2='V33U.SW', _5='V33U.FB', _6='')
+part('L2', 'Device:L', '1µH LQM2HPN1R0MG0L', 'Inductor_SMD:L_1008_2520Metric', '', 'B', _1='V33U.SW', _2=V33U)
+R('R130', '100K 1%', V33U, 'V33U.FB', fp=R0402)      # 0.6 V x (1 + 100/22.1) = 3.31 V
+R('R131', '22.1K 1%', 'V33U.FB', GNDU, fp=R0402)
+C('C39', '22µF/10V', V33U, GNDU, fp=C0805)
+# XMOS runs only with a host on X102 and the Forge switched on: ~MR of IC111 from VBUS (low below 1.0 V, high above 2.3 V), pulled
 # down by IC119 while the mainboard is off, otherwise it is held in reset
 R('R13', '10K', X50, 'XMOS.EN')
 R('R5', '22K', 'XMOS.EN', GNDU)
@@ -314,19 +312,20 @@ C('C23', '4.7µF/16V', X33, GNDU, fp=C0805)
 part('IC108', 'UA:STM1061', 'STM1061N27WX6F', 'Package_TO_SOT_SMD:SOT-23', '', 'B', _3=X33, _2=GNDU, _1='XMOS.3V3.PG')
 R('R125', '2K2', X33, 'XMOS.3V3.PG')
 C('C24', '100nF', X33, GNDU)
-part('IC110', 'UA:LM3674-ADJ', 'LM3674MF-ADJ', 'Package_TO_SOT_SMD:SOT-23-5', '', 'B',
-     _1=X33,                   # PORT: buck input from +3V3U (was XMOS.5V0 = USB VBUS)
-     _3='XMOS.3V3.PG', _2=GNDU, _5='XMOS.SW', _4='XMOS.FB')
-part('L1', 'Device:L', '2.2µH LQM2HPN2R2MG0L', 'Inductor_SMD:L_1008_2520Metric', '', 'B', _1='XMOS.SW', _2=X10)
+part('IC110', 'UA:TPS62A01A', 'TPS62A01ADRLR', 'Package_TO_SOT_SMD:SOT-563', 'C5181455', 'B',
+     _3=X33,                   # PORT: buck input from +3V3U (was XMOS.5V0 = USB VBUS)
+     _4='XMOS.3V3.PG', _1=GNDU, _2='XMOS.SW', _5='XMOS.FB', _6='')
+part('L1', 'Device:L', '1µH LQM2HPN1R0MG0L', 'Inductor_SMD:L_1008_2520Metric', '', 'B', _1='XMOS.SW', _2=X10)
 C('C25', '4.7µF/16V', X33, GNDU, fp=C0805)
-C('C26', '330pF', X10, 'XMOS.FB')
-R('R123', '10K', X10, 'XMOS.FB')
-R('R124', '10K', 'XMOS.FB', GNDU)
-C('C27', '10µF/10V', X10, GNDU, fp=C0805)
-part('IC111', 'UA:ADM1085', 'ADM1085AKSZ', 'Package_TO_SOT_SMD:SOT-363_SC-70-6', '', 'B',
-     _6=X33, _3='XMOS.1V0.DIV', _1='XMOS.EN', _5='XMOS.CEXT', _2=GNDU, _4='XMOS.POR')
-R('R8', '3K9', X10, 'XMOS.1V0.DIV')
-R('R9', '10K', 'XMOS.1V0.DIV', GNDU)
+R('R123', '10K 1%', X10, 'XMOS.FB')      # 0.6 V x (1 + 10/15) = 1.00 V
+R('R124', '15K 1%', 'XMOS.FB', GNDU)
+C('C27', '22µF/10V', X10, GNDU, fp=C0805)
+# PORT: TPS3808 instead of the ADM1085 (last time buy). SENSE = core supply (reset below 0.89 V), delay about 13 ms (C28)
+part('IC111', 'UA:TPS3808G01', 'TPS3808G01DBVR', 'Package_TO_SOT_SMD:SOT-23-6', 'C19653', 'B',
+     _6=X33, _5='XMOS.1V0.DIV', _3='XMOS.EN', _4='XMOS.CEXT', _2=GNDU, _1='XMOS.POR')
+R('R132', '10K', X33, 'XMOS.POR', fp=R0402)          # open drain output
+R('R8', '12K 1%', X10, 'XMOS.1V0.DIV')
+R('R9', '10K 1%', 'XMOS.1V0.DIV', GNDU)
 C('C28', '2.2nF', 'XMOS.CEXT', GNDU)
 
 # ---------------- PORT: USB hub on the USB B socket (hardware#4): port 1 = XMOS, port 2 = CP2102N, which
@@ -342,7 +341,7 @@ C('C107', '100nF', V33U, GNDU, fp=C0402)             # pin 1
 C('C114', '100nF', V33U, GNDU, fp=C0402)             # pin 18
 C('C108', '1µF', 'HUB.CRFILT', GNDU, fp=C0402)
 R('R103', '12K 1%', 'HUB.RBIAS', GNDU, fp=R0402)
-part('Y101', 'Device:Crystal_GND24', '24.000MHz CL12pF', 'Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm', '', 'B',
+part('Y101', 'Device:Crystal_GND24', '24.000MHz X322524MOB4SI', 'Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm', 'C70590', 'B',
      _1='HUB.XI', _3='HUB.XO', _2=GNDU, _4=GNDU)
 C('C109', '18pF', 'HUB.XI', GNDU, fp=C0402)
 C('C110', '18pF', 'HUB.XO', GNDU, fp=C0402)
@@ -366,7 +365,9 @@ R('R114', '0R', 'MUX.S', GNDU, fp=R0402, dnp=True)      # fit: serial port alway
 # IC119 holds the CP2102N and the XMOS in reset while the mainboard has no supply (output of IC117 is then high), so
 # serial port and sound card disappear with the Forge as before (the original V4.0i makes the XMOS wait for the 3.3 V
 # of the mainboard, too). Nothing can feed the switched-off mainboard: the isolators have no path across.
-part('IC117', 'UA:ISO7742', 'ISO7742DBQR', ISO, '', 'F',
+# IC117: same pins and default high as well: ISO6042HDBQR, ISO6442DBQR (TI), CA-IS3742HB (Chipanalog). Not the types with
+# default low (suffix F, L): MB.OFF has to go high without the mainboard. IC103: ISO6041HDBQR, ISO6441DBQR.
+part('IC117', 'UA:ISO7742', 'ISO7742DBQR', ISO, 'C2868557', 'F',
      _1=V33, _3='EXT.USB.TX', _4=GND, _5='EXT.USB.RX', _6='EXT.USB.DTR_DSR', _7=V33, _2=GND, _8=GND,
      _16=V33U, _14='COM.RXD', _13='MB.OFF', _12='COM.TXD', _11='COM.DTR', _10=V33U, _9=GNDU, _15=GNDU)
 C('C40', '100nF', V33, GND, fp=C0402)
