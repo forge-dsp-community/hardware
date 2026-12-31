@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "forge_x_core")(type "KiCad")(uri "${KIPRJMOD}/forge_x_core.kicad_sym")(options "")(descr "Forge DSP-Karte x_core V3.0 - Nachbau"))
+)

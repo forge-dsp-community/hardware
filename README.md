@@ -10,6 +10,10 @@ Hardware-Erweiterungen für Forge DSP 96ELN/96ELN-3/96LN und ETON CORE D8, entwo
 | [`UsbAudioPCB_NG/`](UsbAudioPCB_NG) | **Weiterentwicklung** dieser Platine mit USB-Hub und galvanischer Trennung | [#13](https://github.com/forge-dsp-community/hardware/issues/13), [#17](https://github.com/forge-dsp-community/hardware/issues/17), [#23](https://github.com/forge-dsp-community/hardware/issues/23) |
 | [`forge_es9018_iv_opa_v30/`](forge_es9018_iv_opa_v30) | KiCad-Rekonstruktion der I/V-Ausgangsplatine V3.0 (96ELN) | – |
 | [`forge_es9018_pcm4202_ad_v40/`](forge_es9018_pcm4202_ad_v40) | KiCad-Nachbau der AD/DA-Trägerplatine V4.0 (96ELN, CORE D8) | [#29](https://github.com/forge-dsp-community/hardware/issues/29) |
+| [`forge_input_opamp_v30/`](forge_input_opamp_v30) | KiCad-Nachbau der Eingangskarte V3.0 (96ELN, CORE D8) | [#33](https://github.com/forge-dsp-community/hardware/issues/33) |
+| [`forge_board_clock_v40/`](forge_board_clock_v40) | KiCad-Nachbau der Taktplatine V4.0 (96ELN, CORE D8) | [#33](https://github.com/forge-dsp-community/hardware/issues/33) |
+| [`forge_x_core_v30/`](forge_x_core_v30) | KiCad-Nachbau der DSP-Zusatzkarte V3.0 (96ELN, CORE D8) | [#33](https://github.com/forge-dsp-community/hardware/issues/33) |
+| [`tools/nachbau/`](tools/nachbau) | Skripte, die aus den Originalbildern KiCad-Projekte machen | – |
 
 Geplante Einschubmodule: Bluetooth ([#2](https://github.com/forge-dsp-community/hardware/issues/2)),
 CAN über MCP2515 ([firmware#73](https://github.com/forge-dsp-community/firmware/issues/73)).
@@ -32,5 +36,8 @@ README ihres Ordners.
 | UsbAudioPCB_NG | ![UsbAudioPCB_NG Seite F](UsbAudioPCB_NG/images/UsbAudioPCB_NG-3d-top.png) | ![UsbAudioPCB_NG Seite B](UsbAudioPCB_NG/images/UsbAudioPCB_NG-3d-bottom.png) |
 | I/V-Ausgang V3.0 | ![V3.0 Seite F](forge_es9018_iv_opa_v30/images/forge_es9018_iv_opa_v30-3d-top.png) | ![V3.0 Seite B](forge_es9018_iv_opa_v30/images/forge_es9018_iv_opa_v30-3d-bottom.png) |
 | AD/DA-Träger V4.0 | ![AD/DA V4.0 Seite F](forge_es9018_pcm4202_ad_v40/images/forge_es9018_pcm4202_ad_v40-3d-top.png) | ![AD/DA V4.0 Seite B](forge_es9018_pcm4202_ad_v40/images/forge_es9018_pcm4202_ad_v40-3d-bottom.png) |
+| Eingangskarte V3.0 | ![Eingangskarte V3.0 Seite F](forge_input_opamp_v30/images/forge_input_opamp_v30-3d-top.png) | ![Eingangskarte V3.0 Seite B](forge_input_opamp_v30/images/forge_input_opamp_v30-3d-bottom.png) |
+| Taktplatine V4.0 | ![Taktplatine V4.0 Seite F](forge_board_clock_v40/images/forge_board_clock_v40-3d-top.png) | ![Taktplatine V4.0 Seite B](forge_board_clock_v40/images/forge_board_clock_v40-3d-bottom.png) |
+| DSP-Karte V3.0 | ![DSP-Karte V3.0 Seite F](forge_x_core_v30/images/forge_x_core_v30-3d-top.png) | ![DSP-Karte V3.0 Seite B](forge_x_core_v30/images/forge_x_core_v30-3d-bottom.png) |
 
 3D-Renderings aus KiCad, alle im selben Blickwinkel.

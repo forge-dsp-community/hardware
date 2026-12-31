@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "forge_clock")(type "KiCad")(uri "${KIPRJMOD}/forge_clock.kicad_sym")(options "")(descr "Forge Taktplatine V4.0 - Nachbau"))
+)

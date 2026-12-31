@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "forge_input")(type "KiCad")(uri "${KIPRJMOD}/forge_input.kicad_sym")(options "")(descr "Forge Eingangskarte V3.0 - Nachbau"))
+)
