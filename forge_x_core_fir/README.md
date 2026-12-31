@@ -31,7 +31,7 @@ Umriss und Stiftleisten stammen von der Originalkarte `x_core/V30`, Mark Duprau,
 | X5 | cTI-20, 2 × 10, Stiftabstand 1,27 mm, Reihenabstand 2,54 mm | JTAG für XDS110 oder XDS200 |
 | TP1–TP3 | Testflächen | UART und GND |
 
-Die Karte hat 6 Kupferlagen und braucht vom Mainboard nur 3,3 V. MCLK und das alte Koaxkabel werden nicht benutzt.
+Die Karte hat 6 Kupferlagen. Als Versorgung genügen die 3,3 V vom Mainboard. Audio mit BCLK und LRCLK, I²C und Reset kommen wie bisher über die Stiftleisten. Der Systemtakt MCLK wird nicht gebraucht, weil der DSP einen eigenen Quarz hat. Deshalb entfällt auch die U.FL-Buchse X3 der alten Karte, über die sich MCLK wahlweise per Koaxkabel zuführen ließ.
 
 Auf den Platz von U9 passen auch größere SDRAMs mit derselben Belegung, zum Beispiel AS4C4M32S, IS42S32800J und W9812G2KB. Die Datenleitungen sind innerhalb der Bytes vertauscht und die Bytes untereinander auch. Das ist bei SDRAM zulässig und macht die Leitungen kürzer.
 
